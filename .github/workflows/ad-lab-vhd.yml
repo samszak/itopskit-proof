@@ -1,0 +1,164 @@
+name: ad-lab-vhd
+
+# The same goal as ad-lab.yml, without a single Windows Setup screen:
+# Microsoft's Windows Server 2025 evaluation VHDX is already installed, so the runner mounts it,
+# writes the first-boot scripts and an answer file into the image, and boots it under QEMU with KVM.
+# Inside the guest: OOBE answers itself, phase1 promotes the machine to the first DC of lab.local,
+# continue.ps1 builds a small directory and runs every script in the Active Directory pack,
+# uploading each transcript to the collector on the host.
+on:
+  # Manual only. Put your copy of the pack at packs/ActiveDirectoryAdminPack/scripts/ and dispatch
+  # this workflow: it rebuilds the domain from Microsoft's evaluation image and runs the pack.
+  workflow_dispatch:
+
+jobs:
+  ad-lab:
+    name: Boot the evaluation VHDX, promote it, run the AD pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools, kernel modules and disk space
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qemu-system-x86 qemu-utils ntfs-3g ovmf socat imagemagick
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc 2>/dev/null || true
+          sudo mkdir -p /mnt/lab && sudo chown -R "$USER" /mnt/lab
+          echo "--- kvm"; ls -l /dev/kvm || echo "no /dev/kvm"
+          sudo modprobe nbd max_part=16 && echo "nbd module loaded" || echo "NO NBD MODULE"
+          echo "--- firmware"; ls /usr/share/OVMF/ 2>/dev/null | head
+          df -h / /mnt /mnt/lab
+
+      - name: Download the Windows Server 2025 evaluation VHDX
+        run: |
+          curl -L --retry 3 --retry-delay 5 -o /mnt/lab/ws2025.vhdx "https://aka.ms/WinServ2025vhd-enus"
+          ls -l /mnt/lab/ws2025.vhdx
+          qemu-img info /mnt/lab/ws2025.vhdx
+          df -h /mnt/lab
+
+      - name: Convert to qcow2
+        run: |
+          qemu-img convert -f vhdx -O qcow2 /mnt/lab/ws2025.vhdx /mnt/lab/disk.qcow2
+          rm -f /mnt/lab/ws2025.vhdx
+          ls -l /mnt/lab/disk.qcow2
+          qemu-img info /mnt/lab/disk.qcow2
+          df -h /mnt/lab
+
+      - name: Inject the answer file and the first-boot scripts
+        run: |
+          set -euo pipefail
+          sudo modprobe nbd max_part=16
+          sudo qemu-nbd --disconnect /dev/nbd0 >/dev/null 2>&1 || true
+          sudo qemu-nbd -c /dev/nbd0 -f qcow2 /mnt/lab/disk.qcow2
+          sleep 3
+          sudo partprobe /dev/nbd0 || true
+          sleep 2
+          echo "--- partitions"
+          sudo lsblk -o NAME,SIZE,FSTYPE,PARTTYPENAME /dev/nbd0
+          if sudo lsblk -o PARTTYPENAME /dev/nbd0 | grep -qi 'EFI System'; then
+            echo uefi | sudo tee /mnt/lab/firmware >/dev/null
+          else
+            echo bios | sudo tee /mnt/lab/firmware >/dev/null
+          fi
+          sudo chown "$USER" /mnt/lab/firmware
+          echo "firmware: $(cat /mnt/lab/firmware)"
+
+          sudo mkdir -p /mnt/win
+          WIN=""
+          for p in $(ls /dev/nbd0p* 2>/dev/null); do
+            if sudo mount -t ntfs-3g -o ro "$p" /mnt/win 2>/dev/null; then
+              if [ -d /mnt/win/Windows/System32 ]; then WIN="$p"; sudo umount /mnt/win; echo "windows is on $p"; break; fi
+              sudo umount /mnt/win
+            fi
+          done
+          if [ -z "$WIN" ]; then echo "NO WINDOWS PARTITION FOUND"; sudo sgdisk -p /dev/nbd0 || sudo fdisk -l /dev/nbd0 || true; exit 1; fi
+
+          sudo mount -t ntfs-3g "$WIN" /mnt/win
+          sudo mkdir -p /mnt/win/Windows/Setup/Scripts/scripts /mnt/win/Windows/Panther
+          sudo cp test/ad-lab/SetupComplete.cmd test/ad-lab/phase1.ps1 test/ad-lab/continue.ps1 /mnt/win/Windows/Setup/Scripts/
+          sudo cp packs/ActiveDirectoryAdminPack/scripts/*.ps1 /mnt/win/Windows/Setup/Scripts/scripts/
+          sudo cp test/ad-lab/unattend-vhd.xml /mnt/win/Windows/Panther/unattend.xml
+          sudo cp test/ad-lab/unattend-vhd.xml /mnt/win/unattend.xml
+          echo "--- written into the image"
+          sudo find /mnt/win/Windows/Setup -type f | sort
+          sudo ls -l /mnt/win/Windows/Panther/unattend.xml /mnt/win/unattend.xml
+          sync
+          sudo umount /mnt/win
+          sudo qemu-nbd --disconnect /dev/nbd0
+          echo "image is ready"
+
+      - name: Start the collector and the VM
+        run: |
+          mkdir -p /mnt/lab/results
+          nohup python3 test/ad-lab/collector.py /mnt/lab/results > /mnt/lab/collector.log 2>&1 &
+          sleep 2
+          cat /mnt/lab/collector.log || true
+
+          FIRMWARE=$(cat /mnt/lab/firmware)
+          if sudo test -r /dev/kvm -a -w /dev/kvm; then KVM="-enable-kvm -cpu host"; else KVM="-cpu max"; fi
+          echo "acceleration: $KVM   firmware: $FIRMWARE"
+
+          FW=""
+          if [ "$FIRMWARE" = "uefi" ]; then
+            cp /usr/share/OVMF/OVMF_VARS_4M.fd /mnt/lab/vars.fd 2>/dev/null || cp /usr/share/OVMF/OVMF_VARS.fd /mnt/lab/vars.fd
+            CODE=/usr/share/OVMF/OVMF_CODE_4M.fd
+            [ -f "$CODE" ] || CODE=/usr/share/OVMF/OVMF_CODE.fd
+            FW="-drive if=pflash,format=raw,readonly=on,file=$CODE -drive if=pflash,format=raw,file=/mnt/lab/vars.fd"
+            echo "firmware files: $CODE /mnt/lab/vars.fd"
+          fi
+
+          sudo qemu-system-x86_64 $KVM -machine pc -smp 4 -m 6144 $FW \
+            -drive file=/mnt/lab/disk.qcow2,if=ide,format=qcow2,cache=writeback \
+            -netdev user,id=n0 -device e1000,netdev=n0 \
+            -vga std -display none -daemonize -pidfile /mnt/lab/vm.pid \
+            -monitor unix:/mnt/lab/mon.sock,server,nowait \
+            -boot order=c 2>/mnt/lab/qemu.log
+          sleep 5
+          sudo chown "$USER" /mnt/lab/vm.pid /mnt/lab/mon.sock 2>/dev/null || true
+          echo "qemu pid: $(cat /mnt/lab/vm.pid 2>/dev/null)"
+          ps -o pid,etime,cmd -p "$(cat /mnt/lab/vm.pid 2>/dev/null)" || true
+          echo "--- qemu log"; tail -5 /mnt/lab/qemu.log 2>/dev/null || true
+
+      - name: Wait for the run to finish
+        run: |
+          shot() {
+            rm -f /mnt/lab/screen.ppm
+            echo "screendump /mnt/lab/screen.ppm" | sudo socat - UNIX-CONNECT:/mnt/lab/mon.sock >/dev/null 2>&1 || true
+            sleep 2
+            sudo chown "$USER" /mnt/lab/screen.ppm 2>/dev/null || true
+            convert /mnt/lab/screen.ppm "/mnt/lab/screen-$1.png" >/dev/null 2>&1 || true
+          }
+          for i in $(seq 1 100); do
+            if [ -f /mnt/lab/results/DONE ]; then echo "DONE after $((i*30))s"; break; fi
+            if [ $((i % 2)) -eq 0 ]; then
+              echo "--- $((i*30))s  disk:$(du -h /mnt/lab/disk.qcow2 | cut -f1)  results:$(ls -1 /mnt/lab/results 2>/dev/null | wc -l)"
+              ps -o pid,etime,pcpu,rss -p "$(cat /mnt/lab/vm.pid 2>/dev/null)" 2>&1 | tail -1
+              shot "$i"
+            fi
+            sleep 30
+          done
+          echo "--- still running?"; ps -o pid,etime,pcpu -p "$(cat /mnt/lab/vm.pid 2>/dev/null)" 2>&1 || echo "qemu is gone"
+          echo "--- qemu log"; tail -20 /mnt/lab/qemu.log 2>/dev/null
+          ls -l /mnt/lab/results /mnt/lab/*.png 2>&1 | head -40
+
+      - name: Report
+        if: always()
+        run: |
+          echo "===== summary"; cat /mnt/lab/results/summary.txt 2>/dev/null || echo "no summary received"
+          echo "===== phase1"; tail -80 /mnt/lab/results/phase1.log 2>/dev/null || echo "no phase1 log"
+          echo "===== phase2 tail"; tail -100 /mnt/lab/results/phase2.log 2>/dev/null || echo "no phase2 log"
+          echo "===== collector"; cat /mnt/lab/collector.log 2>/dev/null
+          echo "===== screens"; ls -l /mnt/lab/screen-*.png 2>/dev/null
+
+      - name: Upload the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ad-lab-vhd-results
+          path: |
+            /mnt/lab/results
+            /mnt/lab/screen-*.png
+            /mnt/lab/collector.log
+            /mnt/lab/qemu.log
+          if-no-files-found: warn
