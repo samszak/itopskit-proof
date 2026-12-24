@@ -1,0 +1,880 @@
+Active Directory Admin Pack: every script run against a live lab.local domain
+Windows Server 2025 Datacenter Evaluation, one domain controller, QEMU with KVM on a GitHub runner.
+Generated 2026-12-24 12:58 UTC
+
+=============================== SUMMARY ===============================
+﻿
+Script                       Mode   Result Errors Seconds
+------                       ----   ------ ------ -------
+Test-Environment             run    PASS        0       3
+Test-ADHealth                run    PASS        0       6
+Get-ADStaleUserReport        run    PASS        0       1
+Get-ADStaleComputerReport    run    PASS        0       1
+Get-ADPasswordExpiryReport   run    PASS        0       0
+Get-ADPasswordPolicyReport   run    PASS        0       0
+Get-ADPrivilegedAccessReport run    PASS        0       9
+Get-ADGroupMembershipReport  run    PASS        0       1
+Unlock-ADAccountBulk         whatif PASS        0       1
+Disable-ADStaleUser          whatif PASS        0       0
+Set-ADUserOffboarding        whatif PASS        0       0
+New-ADUserOnboarding         whatif PASS        0       1
+Sync-ADGroupMembership       whatif PASS        0       1
+
+
+
+
+=========================== PHASE 1: PROMOTION ========================
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261224122430
+Username: WORKGROUP\SYSTEM
+RunAs User: WORKGROUP\SYSTEM
+Configuration Name: 
+Machine: LABDC01 (Microsoft Windows NT 10.0.26100.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Windows\Setup\Scripts\phase1.ps1
+Process ID: 4556
+PSVersion: 5.1.26100.1591
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.1591
+BuildVersion: 10.0.26100.1591
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+phase1 on LABDC01, Microsoft Windows NT 10.0.26100.0
+install: Windows Server 2025 Datacenter Evaluation 24H2
+
+
+InterfaceAlias       : Ethernet
+InterfaceIndex       : 5
+InterfaceDescription : Intel(R) PRO/1000 MT Network Connection
+NetProfile.Name      : Network
+IPv6Address          : fec0::29cf:4133:64d8:f9d9%1
+IPv4Address          : 10.0.2.15
+IPv6DefaultGateway   : fe80::2
+IPv4DefaultGateway   : 10.0.2.2
+DNSServer            : 10.0.2.3
+--- installing AD-Domain-Services and DNS
+WARNING: The following recommended condition is not met for DNS: No static IP addresses were found on this computer. If the IP address changes, clients might not be able to contact this server. Please configure a static IP address on this computer before installing DNS Server.
+Success: True  RestartNeeded: No
+--- promoting lab.local
+promotion: Success - You must restart this computer to complete the operation.
+--- registering the continuation task
+SUCCESS: The scheduled task "LabContinue" has successfully been created.
+**********************
+Windows PowerShell transcript end
+End time: 20261224123035
+**********************
+
+
+############################ Test-Environment ############################
+﻿==============================================================================
+Test-Environment  mode=run
+==============================================================================
+PowerShell : 5.1.26100.1591
+Machine    : LABDC01
+
+Check                   Status Detail         Fix
+-----                   ------ ------         ---
+PowerShell 5.1 or later PASS   5.1.26100.1591    
+ActiveDirectory module  PASS   1.0.1.0           
+Elevated session        PASS   Administrator     
+Execution policy        PASS   Bypass            
+Domain reachable        PASS   lab.local         
+
+
+
+  5 passed, 0 warning(s), 0 failed
+
+
+Duration   : 3s
+Errors     : 0
+Result     : PASS
+
+############################ Test-ADHealth ############################
+﻿==============================================================================
+Test-ADHealth  mode=run
+==============================================================================
+PowerShell : 5.1.26100.1591
+Machine    : LABDC01
+
+Check                  Status Detail                                                                                       
+-----                  ------ ------                                                                                       
+Domain                 OK     lab.local (DC=lab,DC=local), 1 DC(s)                                                         
+FSMO holders reachable OK     LABDC01.lab.local, LABDC01.lab.local, LABDC01.lab.local, LABDC01.lab.local, LABDC01.lab.local
+Replication            OK     0 partner link(s), all healthy                                                               
+Service NTDS           OK     Running                                                                                      
+Service DNS            OK     Running                                                                                      
+Service KDC            OK     Running                                                                                      
+Service Netlogon       OK     Running                                                                                      
+Service W32Time        OK     Running                                                                                      
+Share SYSVOL           OK     Accessible                                                                                   
+Share NETLOGON         OK     Accessible                                                                                   
+Time service           OK     Leap Indicator: 0(no warning) Stratum: 1 (primary reference - syncd by radio clock)          
+
+
+
+  11 OK, 0 warning(s), 0 failure(s)
+
+Check                  Status Detail                                                                                       
+-----                  ------ ------                                                                                       
+Domain                 OK     lab.local (DC=lab,DC=local), 1 DC(s)                                                         
+FSMO holders reachable OK     LABDC01.lab.local, LABDC01.lab.local, LABDC01.lab.local, LABDC01.lab.local, LABDC01.lab.local
+Replication            OK     0 partner link(s), all healthy                                                               
+Service NTDS           OK     Running                                                                                      
+Service DNS            OK     Running                                                                                      
+Service KDC            OK     Running                                                                                      
+Service Netlogon       OK     Running                                                                                      
+Service W32Time        OK     Running                                                                                      
+Share SYSVOL           OK     Accessible                                                                                   
+Share NETLOGON         OK     Accessible                                                                                   
+Time service           OK     Leap Indicator: 0(no warning) Stratum: 1 (primary reference - syncd by radio clock)          
+
+
+
+
+Duration   : 6s
+Errors     : 0
+Result     : PASS
+
+############################ Get-ADStaleUserReport ############################
+﻿==============================================================================
+Get-ADStaleUserReport  mode=run
+==============================================================================
+PowerShell : 5.1.26100.1591
+Machine    : LABDC01
+  5 enabled user(s) checked, 3 flagged (threshold 90 days)
+
+SamAccountName Name        Status          DaysInactive LastLogonDate Created               
+-------------- ----        ------          ------------ ------------- -------               
+ksami          Khaled Sami Never logged on                            12/24/2026 12:36:42 PM
+nhosny         Nada Hosny  Never logged on                            12/24/2026 12:36:42 PM
+ofathy         Omar Fathy  Never logged on                            12/24/2026 12:36:42 PM
+
+
+
+
+
+SamAccountName       : ksami
+Name                 : Khaled Sami
+Status               : Never logged on
+DaysInactive         : 
+LastLogonDate        : 
+Created              : 12/24/2026 12:36:42 PM
+PasswordLastSet      : 12/24/2026 12:36:42 PM
+PasswordNeverExpires : False
+Email                : 
+Description          : 
+DistinguishedName    : CN=Khaled Sami,OU=Users,OU=Lab,DC=lab,DC=local
+
+SamAccountName       : nhosny
+Name                 : Nada Hosny
+Status               : Never logged on
+DaysInactive         : 
+LastLogonDate        : 
+Created              : 12/24/2026 12:36:42 PM
+PasswordLastSet      : 12/24/2026 12:36:42 PM
+PasswordNeverExpires : False
+Email                : 
+Description          : 
+DistinguishedName    : CN=Nada Hosny,OU=Users,OU=Lab,DC=lab,DC=local
+
+SamAccountName       : ofathy
+Name                 : Omar Fathy
+Status               : Never logged on
+DaysInactive         : 
+LastLogonDate        : 
+Created              : 12/24/2026 12:36:42 PM
+PasswordLastSet      : 12/24/2026 12:36:42 PM
+PasswordNeverExpires : False
+Email                : 
+Description          : 
+DistinguishedName    : CN=Omar Fathy,OU=Users,OU=Lab,DC=lab,DC=local
+
+
+
+
+
+Duration   : 1s
+Errors     : 0
+Result     : PASS
+
+############################ Get-ADStaleComputerReport ############################
+﻿==============================================================================
+Get-ADStaleComputerReport  mode=run
+==============================================================================
+PowerShell : 5.1.26100.1591
+Machine    : LABDC01
+  4 computer(s) checked, 3 stale (threshold 90 days), 1 past end of support
+
+Name     OperatingSystem              LastLogonDate DaysInactive Lifecycle                   
+----     ---------------              ------------- ------------ ---------                   
+LABSRV01 Windows Server 2016 Standard                            Support ends 2027-01-12     
+LABPC02  Windows 11 Pro                                          Supported                   
+LABPC01  Windows 10 Pro                                          End of life since 2025-10-14
+
+
+
+
+
+Name              : LABSRV01
+OperatingSystem   : Windows Server 2016 Standard
+OSVersion         : 10.0 (14393)
+LastLogonDate     : 
+DaysInactive      : 
+EndOfLifeOS       : False
+Lifecycle         : Support ends 2027-01-12
+Enabled           : True
+Created           : 12/24/2026 12:36:43 PM
+Description       : 
+DistinguishedName : CN=LABSRV01,OU=Computers,OU=Lab,DC=lab,DC=local
+
+Name              : LABPC02
+OperatingSystem   : Windows 11 Pro
+OSVersion         : 10.0 (22631)
+LastLogonDate     : 
+DaysInactive      : 
+EndOfLifeOS       : False
+Lifecycle         : Supported
+Enabled           : True
+Created           : 12/24/2026 12:36:43 PM
+Description       : 
+DistinguishedName : CN=LABPC02,OU=Computers,OU=Lab,DC=lab,DC=local
+
+Name              : LABPC01
+OperatingSystem   : Windows 10 Pro
+OSVersion         : 10.0 (19045)
+LastLogonDate     : 
+DaysInactive      : 
+EndOfLifeOS       : True
+Lifecycle         : End of life since 2025-10-14
+Enabled           : True
+Created           : 12/24/2026 12:36:43 PM
+Description       : 
+DistinguishedName : CN=LABPC01,OU=Computers,OU=Lab,DC=lab,DC=local
+
+
+
+
+
+Duration   : 1s
+Errors     : 0
+Result     : PASS
+
+############################ Get-ADPasswordExpiryReport ############################
+﻿==============================================================================
+Get-ADPasswordExpiryReport  mode=run
+==============================================================================
+PowerShell : 5.1.26100.1591
+Machine    : LABDC01
+  Policy max age 30 days. 4 account(s) expiring within 45 days.
+
+SamAccountName Name        ExpiresOn             DaysLeft Status  
+-------------- ----        ---------             -------- ------  
+nhosny         Nada Hosny  1/23/2027 12:36:42 PM       29 Expiring
+ksami          Khaled Sami 1/23/2027 12:36:42 PM       29 Expiring
+sadel          Sara Adel   1/23/2027 12:36:41 PM       29 Expiring
+ofathy         Omar Fathy  1/23/2027 12:36:42 PM       29 Expiring
+
+
+
+
+
+SamAccountName    : nhosny
+Name              : Nada Hosny
+Email             : 
+PasswordLastSet   : 12/24/2026 12:36:42 PM
+ExpiresOn         : 1/23/2027 12:36:42 PM
+DaysLeft          : 29
+Status            : Expiring
+DistinguishedName : CN=Nada Hosny,OU=Users,OU=Lab,DC=lab,DC=local
+
+SamAccountName    : ksami
+Name              : Khaled Sami
+Email             : 
+PasswordLastSet   : 12/24/2026 12:36:42 PM
+ExpiresOn         : 1/23/2027 12:36:42 PM
+DaysLeft          : 29
+Status            : Expiring
+DistinguishedName : CN=Khaled Sami,OU=Users,OU=Lab,DC=lab,DC=local
+
+SamAccountName    : sadel
+Name              : Sara Adel
+Email             : 
+PasswordLastSet   : 12/24/2026 12:36:41 PM
+ExpiresOn         : 1/23/2027 12:36:41 PM
+DaysLeft          : 29
+Status            : Expiring
+DistinguishedName : CN=Sara Adel,OU=Users,OU=Lab,DC=lab,DC=local
+
+SamAccountName    : ofathy
+Name              : Omar Fathy
+Email             : 
+PasswordLastSet   : 12/24/2026 12:36:42 PM
+ExpiresOn         : 1/23/2027 12:36:42 PM
+DaysLeft          : 29
+Status            : Expiring
+DistinguishedName : CN=Omar Fathy,OU=Users,OU=Lab,DC=lab,DC=local
+
+
+
+
+
+Duration   : 0s
+Errors     : 0
+Result     : PASS
+
+############################ Get-ADPasswordPolicyReport ############################
+﻿==============================================================================
+Get-ADPasswordPolicyReport  mode=run
+==============================================================================
+PowerShell : 5.1.26100.1591
+Machine    : LABDC01
+
+Scope                 Name AppliesTo               MinPasswordLength PasswordHistory MaxPasswordAgeDays MinPasswordAgeDays ComplexityEnabled LockoutThreshold LockoutDurationMin
+-----                 ---- ---------               ----------------- --------------- ------------------ ------------------ ----------------- ---------------- ------------------
+Default domain policy      All users without a PSO                 0               0                 30                  0              True                5                 30
+
+
+
+  1 policy object(s)
+
+
+Scope                : Default domain policy
+Name                 : 
+AppliesTo            : All users without a PSO
+MinPasswordLength    : 0
+PasswordHistory      : 0
+MaxPasswordAgeDays   : 30
+MinPasswordAgeDays   : 0
+ComplexityEnabled    : True
+LockoutThreshold     : 5
+LockoutDurationMin   : 30
+ReversibleEncryption : False
+
+
+
+
+
+Duration   : 0s
+Errors     : 0
+Result     : PASS
+
+############################ Get-ADPrivilegedAccessReport ############################
+﻿==============================================================================
+Get-ADPrivilegedAccessReport  mode=run
+==============================================================================
+PowerShell : 5.1.26100.1591
+Machine    : LABDC01
+  7 membership(s) across 10 privileged group(s); 0 disabled account(s) still holding access.
+
+Group                       MemberName    ObjectClass DirectMember Enabled
+-----                       ----------    ----------- ------------ -------
+Domain Admins               Administrator user                True    True
+Domain Admins               Sara Adel     user                True    True
+Enterprise Admins           Administrator user                True    True
+Schema Admins               Administrator user                True    True
+Administrators              Administrator user                True    True
+Administrators              Sara Adel     user               False    True
+Group Policy Creator Owners Administrator user                True    True
+
+
+
+
+
+Group                : Domain Admins
+MemberName           : Administrator
+SamAccountName       : Administrator
+ObjectClass          : user
+DirectMember         : True
+Enabled              : True
+PasswordNeverExpires : True
+DistinguishedName    : CN=Administrator,CN=Users,DC=lab,DC=local
+
+Group                : Domain Admins
+MemberName           : Sara Adel
+SamAccountName       : sadel
+ObjectClass          : user
+DirectMember         : True
+Enabled              : True
+PasswordNeverExpires : False
+DistinguishedName    : CN=Sara Adel,OU=Users,OU=Lab,DC=lab,DC=local
+
+Group                : Enterprise Admins
+MemberName           : Administrator
+SamAccountName       : Administrator
+ObjectClass          : user
+DirectMember         : True
+Enabled              : True
+PasswordNeverExpires : True
+DistinguishedName    : CN=Administrator,CN=Users,DC=lab,DC=local
+
+Group                : Schema Admins
+MemberName           : Administrator
+SamAccountName       : Administrator
+ObjectClass          : user
+DirectMember         : True
+Enabled              : True
+PasswordNeverExpires : True
+DistinguishedName    : CN=Administrator,CN=Users,DC=lab,DC=local
+
+Group                : Administrators
+MemberName           : Administrator
+SamAccountName       : Administrator
+ObjectClass          : user
+DirectMember         : True
+Enabled              : True
+PasswordNeverExpires : True
+DistinguishedName    : CN=Administrator,CN=Users,DC=lab,DC=local
+
+Group                : Administrators
+MemberName           : Sara Adel
+SamAccountName       : sadel
+ObjectClass          : user
+DirectMember         : False
+Enabled              : True
+PasswordNeverExpires : False
+DistinguishedName    : CN=Sara Adel,OU=Users,OU=Lab,DC=lab,DC=local
+
+Group                : Group Policy Creator Owners
+MemberName           : Administrator
+SamAccountName       : Administrator
+ObjectClass          : user
+DirectMember         : True
+Enabled              : True
+PasswordNeverExpires : True
+DistinguishedName    : CN=Administrator,CN=Users,DC=lab,DC=local
+
+
+
+
+
+Duration   : 9s
+Errors     : 0
+Result     : PASS
+
+############################ Get-ADGroupMembershipReport ############################
+﻿==============================================================================
+Get-ADGroupMembershipReport  mode=run
+==============================================================================
+PowerShell : 5.1.26100.1591
+Machine    : LABDC01
+  Lab-Admins: 2 row(s)
+
+Group      MemberName  ObjectClass DirectMember Enabled
+-----      ----------  ----------- ------------ -------
+Lab-Admins Khaled Sami user                True    True
+Lab-Admins Sara Adel   user                True    True
+
+
+
+
+
+Query             : Lab-Admins
+Group             : Lab-Admins
+MemberName        : Khaled Sami
+SamAccountName    : ksami
+ObjectClass       : user
+DirectMember      : True
+Enabled           : True
+DistinguishedName : CN=Khaled Sami,OU=Users,OU=Lab,DC=lab,DC=local
+
+Query             : Lab-Admins
+Group             : Lab-Admins
+MemberName        : Sara Adel
+SamAccountName    : sadel
+ObjectClass       : user
+DirectMember      : True
+Enabled           : True
+DistinguishedName : CN=Sara Adel,OU=Users,OU=Lab,DC=lab,DC=local
+
+
+
+
+
+Duration   : 1s
+Errors     : 0
+Result     : PASS
+
+############################ Unlock-ADAccountBulk ############################
+﻿==============================================================================
+Unlock-ADAccountBulk  mode=whatif
+==============================================================================
+PowerShell : 5.1.26100.1591
+Machine    : LABDC01
+  1 account(s) locked
+
+SamAccountName Name       LockedOut LockedOutTime          LastBadPassword        Action
+-------------- ----       --------- -------------          ---------------        ------
+nhosny         Nada Hosny      True 12/24/2026 12:36:44 PM 12/24/2026 12:36:44 PM None  
+
+
+
+
+
+SamAccountName  : nhosny
+Name            : Nada Hosny
+LockedOut       : True
+LockedOutTime   : 12/24/2026 12:36:44 PM
+LastBadPassword : 12/24/2026 12:36:44 PM
+Action          : None
+
+
+
+
+
+Duration   : 1s
+Errors     : 0
+Result     : PASS
+
+############################ Disable-ADStaleUser ############################
+﻿==============================================================================
+Disable-ADStaleUser  mode=whatif
+==============================================================================
+PowerShell : 5.1.26100.1591
+Machine    : LABDC01
+  1 account(s) processed
+
+SamAccountName Name       LastLogonDate PreviousDN                                    Action NewDN When                  
+-------------- ----       ------------- ----------                                    ------ ----- ----                  
+ofathy         Omar Fathy               CN=Omar Fathy,OU=Users,OU=Lab,DC=lab,DC=local None         12/24/2026 12:37:29 PM
+
+
+
+  Change log: .\ADDisabledUsers-20261224-1237.csv
+
+
+SamAccountName : ofathy
+Name           : Omar Fathy
+LastLogonDate  : 
+PreviousDN     : CN=Omar Fathy,OU=Users,OU=Lab,DC=lab,DC=local
+Action         : None
+NewDN          : 
+When           : 12/24/2026 12:37:29 PM
+
+
+
+
+
+Duration   : 0s
+Errors     : 0
+Result     : PASS
+
+############################ Set-ADUserOffboarding ############################
+﻿==============================================================================
+Set-ADUserOffboarding  mode=whatif
+==============================================================================
+PowerShell : 5.1.26100.1591
+Machine    : LABDC01
+
+
+SamAccountName     : ofathy
+Name               : Omar Fathy
+Enabled            : True
+GroupsRemoved      : 
+GroupsRemovedCount : 0
+Description        : 
+DistinguishedName  : CN=Omar Fathy,OU=Users,OU=Lab,DC=lab,DC=local
+OffboardedAt       : 12/24/2026 12:37:30 PM
+
+
+
+
+
+Duration   : 0s
+Errors     : 0
+Result     : PASS
+
+############################ New-ADUserOnboarding ############################
+﻿==============================================================================
+New-ADUserOnboarding  mode=whatif
+==============================================================================
+PowerShell : 5.1.26100.1591
+Machine    : LABDC01
+
+
+SamAccountName     : tstarter
+UserPrincipalName  : tstarter@lab.local
+DisplayName        : Test Starter
+OrganizationalUnit : OU=Users,OU=Lab,DC=lab,DC=local
+Groups             : Lab-Admins
+Enabled            : False
+TemporaryPassword  : #i8AsdCoxXgqC9oH
+DistinguishedName  : 
+Created            : False
+
+
+
+
+
+Duration   : 1s
+Errors     : 0
+Result     : PASS
+
+############################ Sync-ADGroupMembership ############################
+﻿==============================================================================
+Sync-ADGroupMembership  mode=whatif
+==============================================================================
+PowerShell : 5.1.26100.1591
+Machine    : LABDC01
+  Lab-Admins: 2 wanted, 2 current, 1 to add, 1 extra
+
+Group      Account Action Result                        Note
+-----      ------- ------ ------                        ----
+Lab-Admins nhosny  Add    Planned                           
+Lab-Admins ksami   Remove Skipped (use -RemoveNotInCsv)     
+
+
+
+
+
+Group   : Lab-Admins
+Account : nhosny
+Action  : Add
+Result  : Planned
+Note    : 
+
+Group   : Lab-Admins
+Account : ksami
+Action  : Remove
+Result  : Skipped (use -RemoveNotInCsv)
+Note    : 
+
+
+
+
+
+Duration   : 1s
+Errors     : 0
+Result     : PASS
+
+====================== PHASE 2 LOG (harness) ==========================
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261224123131
+Username: LAB\SYSTEM
+RunAs User: LAB\SYSTEM
+Configuration Name: 
+Machine: LABDC01 (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -NoProfile -ExecutionPolicy Bypass -File C:\Windows\Setup\Scripts\continue.ps1
+Process ID: 2792
+PSVersion: 5.1.26100.1591
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.1591
+BuildVersion: 10.0.26100.1591
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+WARNING: Error initializing default drive: 'Unable to find a default server with Active Directory Web Services running.'.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+PS>TerminatingError(Get-ADDomain): "Unable to find a default server with Active Directory Web Services running."
+waiting for the directory: Unable to find a default server with Active Directory Web Services running.
+domain: lab.local  mode: Windows2025Domain  DC: LABDC01
+
+
+Name            : LABDC01
+Domain          : lab.local
+IsGlobalCatalog : True
+OperatingSystem : Windows Server 2025 Datacenter Evaluation
+created OUs
+PS>TerminatingError(Set-ADUser): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Access to the attribute is not permitted because the attribute is owned by the Security Accounts Manager (SAM)"
+  lastLogonTimestamp refused: Access to the attribute is not permitted because the attribute is owned by the Security Accounts Manager (SAM)
+PS>TerminatingError(Set-ADUser): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The parameter is incorrect"
+  pwdLastSet refused: The parameter is incorrect
+created sadel
+PS>TerminatingError(Set-ADUser): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Access to the attribute is not permitted because the attribute is owned by the Security Accounts Manager (SAM)"
+  lastLogonTimestamp refused: Access to the attribute is not permitted because the attribute is owned by the Security Accounts Manager (SAM)
+PS>TerminatingError(Set-ADUser): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The parameter is incorrect"
+  pwdLastSet refused: The parameter is incorrect
+created ofathy
+PS>TerminatingError(Set-ADUser): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Access to the attribute is not permitted because the attribute is owned by the Security Accounts Manager (SAM)"
+  lastLogonTimestamp refused: Access to the attribute is not permitted because the attribute is owned by the Security Accounts Manager (SAM)
+PS>TerminatingError(Set-ADUser): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The parameter is incorrect"
+  pwdLastSet refused: The parameter is incorrect
+created nhosny
+PS>TerminatingError(Set-ADUser): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Access to the attribute is not permitted because the attribute is owned by the Security Accounts Manager (SAM)"
+  lastLogonTimestamp refused: Access to the attribute is not permitted because the attribute is owned by the Security Accounts Manager (SAM)
+PS>TerminatingError(Set-ADUser): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: The parameter is incorrect"
+  pwdLastSet refused: The parameter is incorrect
+created ksami
+created groups and memberships
+created computer LABPC01 (Windows 10 Pro)
+created computer LABPC02 (Windows 11 Pro)
+created computer LABSRV01 (Windows Server 2016 Standard)
+PS>TerminatingError(Set-ADComputer): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Access to the attribute is not permitted because the attribute is owned by the Security Accounts Manager (SAM)"
+aging computer: Access to the attribute is not permitted because the attribute is owned by the Security Accounts Manager (SAM)
+password policy: 30 day maximum age, lockout 5 attempts for 30 minutes
+nhosny locked out: True
+sadel signed in, LastLogonDate now: 12/24/2026 12:36:44
+
+Check                   Status Detail         Fix
+-----                   ------ ------         ---
+PowerShell 5.1 or later PASS   5.1.26100.1591    
+ActiveDirectory module  PASS   1.0.1.0           
+Elevated session        PASS   Administrator     
+Execution policy        PASS   Bypass            
+Domain reachable        PASS   lab.local
+  5 passed, 0 warning(s), 0 failed
+
+Check                  Status Detail                                                                                       
+-----                  ------ ------                                                                                       
+Domain                 OK     lab.local (DC=lab,DC=local), 1 DC(s)                                                         
+FSMO holders reachable OK     LABDC01.lab.local, LABDC01.lab.local, LABDC01.lab.local, LABDC01.lab.local, LABDC01.lab.local
+Replication            OK     0 partner link(s), all healthy                                                               
+Service NTDS           OK     Running                                                                                      
+Service DNS            OK     Running                                                                                      
+Service KDC            OK     Running                                                                                      
+Service Netlogon       OK     Running                                                                                      
+Service W32Time        OK     Running                                                                                      
+Share SYSVOL           OK     Accessible                                                                                   
+Share NETLOGON         OK     Accessible                                                                                   
+Time service           OK     Leap Indicator: 0(no warning) Stratum: 1 (primary reference - syncd by radio clock)
+  11 OK, 0 warning(s), 0 failure(s)
+  5 enabled user(s) checked, 3 flagged (threshold 90 days)
+
+SamAccountName Name        Status          DaysInactive LastLogonDate Created               
+-------------- ----        ------          ------------ ------------- -------               
+ksami          Khaled Sami Never logged on                            12/24/2026 12:36:42 PM
+nhosny         Nada Hosny  Never logged on                            12/24/2026 12:36:42 PM
+ofathy         Omar Fathy  Never logged on                            12/24/2026 12:36:42 PM
+  4 computer(s) checked, 3 stale (threshold 90 days), 1 past end of support
+
+Name     OperatingSystem              LastLogonDate DaysInactive Lifecycle                   
+----     ---------------              ------------- ------------ ---------                   
+LABSRV01 Windows Server 2016 Standard                            Support ends 2027-01-12     
+LABPC02  Windows 11 Pro                                          Supported                   
+LABPC01  Windows 10 Pro                                          End of life since 2025-10-14
+  Policy max age 30 days. 4 account(s) expiring within 45 days.
+
+SamAccountName Name        ExpiresOn             DaysLeft Status  
+-------------- ----        ---------             -------- ------  
+nhosny         Nada Hosny  1/23/2027 12:36:42 PM       29 Expiring
+ksami          Khaled Sami 1/23/2027 12:36:42 PM       29 Expiring
+sadel          Sara Adel   1/23/2027 12:36:41 PM       29 Expiring
+ofathy         Omar Fathy  1/23/2027 12:36:42 PM       29 Expiring
+
+Scope                 Name AppliesTo               MinPasswordLength PasswordHistory MaxPasswordAgeDays MinPasswordAgeDays ComplexityEnabled LockoutThreshold LockoutDurationMin
+-----                 ---- ---------               ----------------- --------------- ------------------ ------------------ ----------------- ---------------- ------------------
+Default domain policy      All users without a PSO                 0               0                 30                  0              True                5                 30
+  1 policy object(s)
+  7 membership(s) across 10 privileged group(s); 0 disabled account(s) still holding access.
+
+Group                       MemberName    ObjectClass DirectMember Enabled
+-----                       ----------    ----------- ------------ -------
+Domain Admins               Administrator user                True    True
+Domain Admins               Sara Adel     user                True    True
+Enterprise Admins           Administrator user                True    True
+Schema Admins               Administrator user                True    True
+Administrators              Administrator user                True    True
+Administrators              Sara Adel     user               False    True
+Group Policy Creator Owners Administrator user                True    True
+PS>TerminatingError(Get-ADObject): "Cannot find an object with identity: 'Lab-Admins' under: 'DC=lab,DC=local'."
+  Lab-Admins: 2 row(s)
+
+Group      MemberName  ObjectClass DirectMember Enabled
+-----      ----------  ----------- ------------ -------
+Lab-Admins Khaled Sami user                True    True
+Lab-Admins Sara Adel   user                True    True
+  1 account(s) locked
+What if: Performing the operation "Unlock account" on target "nhosny".
+
+SamAccountName Name       LockedOut LockedOutTime          LastBadPassword        Action
+-------------- ----       --------- -------------          ---------------        ------
+nhosny         Nada Hosny      True 12/24/2026 12:36:44 PM 12/24/2026 12:36:44 PM None
+What if: Performing the operation "Disable account" on target "ofathy".
+  1 account(s) processed
+
+SamAccountName Name       LastLogonDate PreviousDN                                    Action NewDN When                  
+-------------- ----       ------------- ----------                                    ------ ----- ----                  
+ofathy         Omar Fathy               CN=Omar Fathy,OU=Users,OU=Lab,DC=lab,DC=local None         12/24/2026 12:37:29 PM
+What if: Performing the operation "Export-Csv" on target ".\ADDisabledUsers-20261224-1237.csv".
+  Change log: .\ADDisabledUsers-20261224-1237.csv
+What if: Performing the operation "Disable, strip groups and move" on target "ofathy".
+What if: Performing the operation "Create user in OU=Users,OU=Lab,DC=lab,DC=local" on target "tstarter".
+  Lab-Admins: 2 wanted, 2 current, 1 to add, 1 extra
+What if: Performing the operation "Add to Lab-Admins" on target "nhosny".
+
+Group      Account Action Result                        Note
+-----      ------- ------ ------                        ----
+Lab-Admins nhosny  Add    Planned                           
+Lab-Admins ksami   Remove Skipped (use -RemoveNotInCsv)
+
+Script                       Mode   Result Errors Seconds
+------                       ----   ------ ------ -------
+Test-Environment             run    PASS        0       3
+Test-ADHealth                run    PASS        0       6
+Get-ADStaleUserReport        run    PASS        0       1
+Get-ADStaleComputerReport    run    PASS        0       1
+Get-ADPasswordExpiryReport   run    PASS        0       0
+Get-ADPasswordPolicyReport   run    PASS        0       0
+Get-ADPrivilegedAccessReport run    PASS        0       9
+Get-ADGroupMembershipReport  run    PASS        0       1
+Unlock-ADAccountBulk         whatif PASS        0       1
+Disable-ADStaleUser          whatif PASS        0       0
+Set-ADUserOffboarding        whatif PASS        0       0
+New-ADUserOnboarding         whatif PASS        0       1
+Sync-ADGroupMembership       whatif PASS        0       1
+**********************
+Windows PowerShell transcript end
+End time: 20261224123732
+**********************
