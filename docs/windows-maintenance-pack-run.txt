@@ -1,0 +1,2310 @@
+Windows Maintenance Pack: every script run on a real Windows Server 2025 runner
+Two engines: PowerShell 7.6 and Windows PowerShell 5.1. 13 scripts, 26 runs.
+Generated 2026-12-24 15:44 UTC
+
+=============================== RESULTS ===============================
+Clear-PrintQueue             PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Clear-SafeTemp               PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Export-InstalledSoftware     PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Get-DiskSpaceReport          PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Get-EventLogDigest           PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Get-StartupInventory         PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Get-SystemHealthReport       PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Get-UpdateStatus             PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+New-SupportBundle            PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Repair-StoppedService        PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Test-Environment             PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Test-NetworkPath             PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Test-PendingReboot           PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+
+
+############################ Clear-PrintQueue ############################
+----- PowerShell 7
+==============================================================================
+WindowsMaintenancePack / Clear-PrintQueue
+==============================================================================
+PowerShell : 7.6.11
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Clear-PrintQueue.ps1
+Mode       : whatif
+Parameters : -WhatIf True
+
+  Spooler is Running, 0 queued file(s)
+
+ComputerName  FilesRemoved FilesFailed SpoolerStatus
+------------  ------------ ----------- -------------
+runnervm8z2it            0           0       Running
+
+
+
+Duration   : 1s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+----- Windows PowerShell 5.1
+﻿==============================================================================
+WindowsMaintenancePack / Clear-PrintQueue
+==============================================================================
+PowerShell : 5.1.26100.34029
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Clear-PrintQueue.ps1
+Mode       : whatif
+Parameters : -WhatIf True
+
+  Spooler is Running, 0 queued file(s)
+
+ComputerName  FilesRemoved FilesFailed SpoolerStatus
+------------  ------------ ----------- -------------
+runnervm8z2it            0           0       Running
+
+
+
+
+Duration   : 0s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+
+############################ Clear-SafeTemp ############################
+----- PowerShell 7
+==============================================================================
+WindowsMaintenancePack / Clear-SafeTemp
+==============================================================================
+PowerShell : 7.6.11
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Clear-SafeTemp.ps1
+Mode       : whatif
+Parameters : -WhatIf True -OlderThanDays 1
+
+
+Folder                                   FilesFound FilesDeleted FilesSkipped FreedMB
+------                                   ---------- ------------ ------------ -------
+C:\Users\RUNNER~1\AppData\Local\Temp             42            0            0    0.00
+C:\Windows\Temp                                   5            0            0    0.00
+C:\Windows\SoftwareDistribution\Download          0            0            0    0.00
+
+
+  Freed 0 MB
+
+Folder       : C:\Users\RUNNER~1\AppData\Local\Temp
+FilesFound   : 42
+FilesDeleted : 0
+FilesSkipped : 0
+FreedMB      : 0
+
+Folder       : C:\Windows\Temp
+FilesFound   : 5
+FilesDeleted : 0
+FilesSkipped : 0
+FreedMB      : 0
+
+Folder       : C:\Windows\SoftwareDistribution\Download
+FilesFound   : 0
+FilesDeleted : 0
+FilesSkipped : 0
+FreedMB      : 0
+
+
+
+Duration   : 0s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+----- Windows PowerShell 5.1
+﻿==============================================================================
+WindowsMaintenancePack / Clear-SafeTemp
+==============================================================================
+PowerShell : 5.1.26100.34029
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Clear-SafeTemp.ps1
+Mode       : whatif
+Parameters : -WhatIf True -OlderThanDays 1
+
+
+Folder                                   FilesFound FilesDeleted FilesSkipped FreedMB
+------                                   ---------- ------------ ------------ -------
+C:\Users\RUNNER~1\AppData\Local\Temp             42            0            0       0
+C:\Windows\Temp                                   5            0            0       0
+C:\Windows\SoftwareDistribution\Download          0            0            0       0
+
+
+
+  Freed 0 MB
+
+
+Folder       : C:\Users\RUNNER~1\AppData\Local\Temp
+FilesFound   : 42
+FilesDeleted : 0
+FilesSkipped : 0
+FreedMB      : 0
+
+Folder       : C:\Windows\Temp
+FilesFound   : 5
+FilesDeleted : 0
+FilesSkipped : 0
+FreedMB      : 0
+
+Folder       : C:\Windows\SoftwareDistribution\Download
+FilesFound   : 0
+FilesDeleted : 0
+FilesSkipped : 0
+FreedMB      : 0
+
+
+
+
+
+Duration   : 0s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+
+############################ Export-InstalledSoftware ############################
+----- PowerShell 7
+==============================================================================
+WindowsMaintenancePack / Export-InstalledSoftware
+==============================================================================
+PowerShell : 7.6.11
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Export-InstalledSoftware.ps1
+Mode       : run
+Parameters : -OutputPath .\software.csv
+
+
+Name                                                         Version         Publisher                           InstallDate
+----                                                         -------         ---------                           -----------
+7-Zip 26.06 (x64)                                            26.06           Igor Pavlov                         
+AWS Command Line Interface v2                                2.43.7.0        Amazon Web Services                 20261214
+AWS SAM Command Line Interface                               1.175.0         AWS Serverless Applications         20261214
+Azure Cosmos DB Emulator                                     2.14.29         Microsoft® Corporation              20261214
+CMake                                                        4.5.0           Kitware                             20261213
+Git                                                          2.56.1.2        The Git Development Community       20261214
+GitHub CLI                                                   2.107.0         GitHub, Inc.                        20261214
+Google Chrome                                                159.0.8154.59   Google LLC                          20261214
+IIS 10.0 Express                                             10.0.11304      Microsoft Corporation               20261213
+ImageMagick 7.1.2-25 Q16-HDRI (64-bit) (2026-06-04)          7.1.2.25        ImageMagick Studio LLC              20261213
+Inno Setup version 6.7.1                                     6.7.1           jrsoftware.org                      20261213
+LLVM                                                         20.1.8          LLVM                                
+Microsoft .NET SDK 11.0.101 (x64) from Visual Studio         44.11.52492     Microsoft Corporation               20261213
+Microsoft Azure CLI (64-bit)                                 2.94.1          Microsoft Corporation               20261213
+Microsoft Azure Service Fabric                               11.7.157.1      Microsoft Corporation               
+Microsoft Azure Service Fabric SDK                           8.7.157.1       Microsoft Corporation               20261213
+Microsoft Edge                                               159.0.4402.55   Microsoft Corporation               20261214
+Microsoft Edge WebView2 Runtime                              158.0.4370.61                                       
+Microsoft ODBC Driver 17 for SQL Server                      17.10.6.1       Microsoft Corporation               20261213
+Microsoft OLE DB Driver 19 for SQL Server                    19.4.1.0        Microsoft Corporation               20261214
+Microsoft SQL Server 2016 Management Objects  (x64)          13.2.5026.0     Microsoft Corporation               20261214
+Microsoft SQL Server 2025 LocalDB                            17.0.4025.3     Microsoft Corporation               20261213
+Microsoft SQL Server Data-Tier Application Framework         170.6.60.2      Microsoft Corporation               20261214
+Microsoft SQL Server Integration Services Projects           17.0.1016.0     Microsoft Corporation               
+Microsoft System CLR Types for SQL Server 2016               13.2.5026.0     Microsoft Corporation               20261214
+Microsoft System CLR Types for SQL Server 2019               15.0.2000.5     Microsoft Corporation               20261213
+Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40660 12.0.40660.0    Microsoft Corporation               
+Microsoft Visual C++ v14 Redistributable (x64) - 14.52.37029 14.52.37029.0   Microsoft Corporation               
+Microsoft Visual C++ v14 Redistributable (x86) - 14.52.37029 14.52.37029.0   Microsoft Corporation               
+Microsoft Visual Studio Installer                            4.13.39.59135   Microsoft Corporation               20261213
+Microsoft Visual Studio Tools for Applications 2022          17.1.37110      Microsoft Corporation               20261213
+Microsoft Web Deploy 4.0                                     10.0.9419       Microsoft Corporation               20261213
+Microsoft Web Platform Installer 5.1                         5.1.51515.0     Microsoft Corporation               20261213
+Microsoft Windows Application Compatibility Fix Database                                                         
+Miniconda3 py314_26.10.0-0 (Python 3.14.10 64-bit)           py314_26.10.0-0 Anaconda, Inc.                      
+MongoDB 7.0.50 2008R2Plus SSL (64 bit)                       7.0.50          MongoDB Inc.                        20261214
+MongoDB Shell                                                2.14.4          MongoDB Inc.                        20261214
+Mozilla Firefox (x64 en-US)                                  162.0           Mozilla                             
+Mozilla Maintenance Service                                  162.0           Mozilla                             
+MySQL Server 8.4                                             8.4.13          Oracle Corporation                  20261214
+Node.js                                                      22.24.0         Node.js Foundation                  20261213
+OpenSSL 3.6.5 (64-bit)                                       3.6.5           OpenSSL Win64 Installer Team        20261213
+PostgreSQL 17                                                17.12-4         PostgreSQL Global Development Group 20261214
+PowerShell 7-x64                                             7.6.11.0        Microsoft Corporation               20261213
+PowerShell Extensions for SQL Server 2016                    13.2.5026.0     Microsoft Corporation               20261214
+Python Launcher                                              3.15.3150.0     Python Software Foundation          20261213
+R for Windows 4.6.2                                          4.6.2           R Core Team                         20261214
+Rtools 4.5 (6768-6492)                                       4.5.6768        The R Foundation                    20261214
+sbt 1.12.12                                                  1.12.12         Scala Center                        20261214
+Session Manager Plugin                                       1.2.896.0       Amazon Web Services                 
+Strawberry Perl (64-bit)                                     5.42.1          strawberryperl.com project          20261213
+Visual Studio Enterprise 2026                                18.13.0         Microsoft Corporation               20261213
+vs_CoreEditorFonts                                           17.7.40001      Microsoft Corporation               20261213
+Windows Application Driver                                   1.2.1.0         Microsoft Corporation               20261214
+Windows SDK AddOn                                            10.1.0.0        Microsoft Corporation               20261213
+Windows Software Development Kit - Windows 10.0.26100.7705   10.1.26100.7705 Microsoft Corporation               
+Windows Software Development Kit - Windows 10.0.26100.9457   10.1.26100.9457 Microsoft Corporation               
+WiX Toolset v3.14.1.8722                                     3.14.1.8722     .NET Foundation                     
+
+
+  58 program(s)
+  Saved: .\software.csv
+
+Name            : 7-Zip 26.06 (x64)
+Version         : 26.06
+Publisher       : Igor Pavlov
+InstallDate     : 
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 5.6
+UninstallString : "C:\Program Files\7-Zip\Uninstall.exe"
+
+Name            : AWS Command Line Interface v2
+Version         : 2.43.7.0
+Publisher       : Amazon Web Services
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 209.2
+UninstallString : MsiExec.exe /I{0D1181E8-6F62-4BF8-BBF9-A5A2B2636534}
+
+Name            : AWS SAM Command Line Interface
+Version         : 1.175.0
+Publisher       : AWS Serverless Applications
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 350.3
+UninstallString : MsiExec.exe /I{F2055EF5-4C73-488A-90C7-5FDEDA82223C}
+
+Name            : Azure Cosmos DB Emulator
+Version         : 2.14.29
+Publisher       : Microsoft® Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 2576.4
+UninstallString : MsiExec.exe /X{54DC300F-AC9B-408B-8DA4-4AD3FF07EB7A}
+
+Name            : CMake
+Version         : 4.5.0
+Publisher       : Kitware
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 162.9
+UninstallString : MsiExec.exe /X{350EEA11-E5D9-4425-B5D0-2DDF0A91D881}
+
+Name            : Git
+Version         : 2.56.1.2
+Publisher       : The Git Development Community
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 381.2
+UninstallString : "C:\Program Files\Git\unins000.exe"
+
+Name            : GitHub CLI
+Version         : 2.107.0
+Publisher       : GitHub, Inc.
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 40.4
+UninstallString : MsiExec.exe /X{B3F9CD45-FEF9-4C0F-925C-17756B9562CB}
+
+Name            : Google Chrome
+Version         : 159.0.8154.59
+Publisher       : Google LLC
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 525.7
+UninstallString : MsiExec.exe /X{7FC31B21-4F4E-39CB-ACE0-1E4E75460E5E}
+
+Name            : IIS 10.0 Express
+Version         : 10.0.11304
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 54.2
+UninstallString : MsiExec.exe /X{C21221FC-C5DD-488F-AA88-9C936DB25907}
+
+Name            : ImageMagick 7.1.2-25 Q16-HDRI (64-bit) (2026-06-04)
+Version         : 7.1.2.25
+Publisher       : ImageMagick Studio LLC
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 60.7
+UninstallString : "C:\Program Files\ImageMagick-7.1.2-Q16-HDRI\unins000.exe"
+
+Name            : Inno Setup version 6.7.1
+Version         : 6.7.1
+Publisher       : jrsoftware.org
+InstallDate     : 20261213
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 32.5
+UninstallString : "C:\Program Files (x86)\Inno Setup 6\unins000.exe"
+
+Name            : LLVM
+Version         : 20.1.8
+Publisher       : LLVM
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 
+UninstallString : C:\Program Files\LLVM\Uninstall.exe
+
+Name            : Microsoft .NET SDK 11.0.101 (x64) from Visual Studio
+Version         : 44.11.52492
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 0.4
+UninstallString : MsiExec.exe /X{4EF8D620-3C15-4073-BE94-85462669E4D0}
+
+Name            : Microsoft Azure CLI (64-bit)
+Version         : 2.94.1
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 298.9
+UninstallString : MsiExec.exe /X{2D028D50-3F70-479D-9062-9F720D9243C3}
+
+Name            : Microsoft Azure Service Fabric
+Version         : 11.7.157.1
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 623.2
+UninstallString : powershell.exe -File "C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code\CleanFabric.ps1"
+
+Name            : Microsoft Azure Service Fabric SDK
+Version         : 8.7.157.1
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 32.2
+UninstallString : MsiExec.exe /I{4D0D5C48-CCFF-4E37-B925-7D33C3A2F938}
+
+Name            : Microsoft Edge
+Version         : 159.0.4402.55
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 3134.6
+UninstallString : MsiExec.exe /X{4548FEBB-FD78-3DE7-8183-817A095E9DB7}
+
+Name            : Microsoft Edge WebView2 Runtime
+Version         : 158.0.4370.61
+Publisher       : 
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 
+UninstallString : 
+
+Name            : Microsoft ODBC Driver 17 for SQL Server
+Version         : 17.10.6.1
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 7.3
+UninstallString : MsiExec.exe /I{0E0F96AC-80DE-4400-A40C-429D63293651}
+
+Name            : Microsoft OLE DB Driver 19 for SQL Server
+Version         : 19.4.1.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 16.6
+UninstallString : MsiExec.exe /I{AFFC3E2E-B4E9-40CE-8F85-9D104554535C}
+
+Name            : Microsoft SQL Server 2016 Management Objects  (x64)
+Version         : 13.2.5026.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 20.7
+UninstallString : MsiExec.exe /I{E3806E56-5AF2-4467-A6B8-F78331A9F194}
+
+Name            : Microsoft SQL Server 2025 LocalDB 
+Version         : 17.0.4025.3
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 307.6
+UninstallString : MsiExec.exe /I{E9279A3D-A613-4CA7-8B09-A6C4C5C5AB5A}
+
+Name            : Microsoft SQL Server Data-Tier Application Framework
+Version         : 170.6.60.2
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 39.2
+UninstallString : MsiExec.exe /X{41680B9B-6FB2-4D10-B57C-81F3F42F808E}
+
+Name            : Microsoft SQL Server Integration Services Projects
+Version         : 17.0.1016.0
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 364.7
+UninstallString : "C:\ProgramData\Package Cache\{74995560-eb15-4f17-aaf1-15437f5be64b}\Microsoft.DataTools.IntegrationServices.exe" /modify
+
+Name            : Microsoft System CLR Types for SQL Server 2016
+Version         : 13.2.5026.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 8
+UninstallString : MsiExec.exe /I{A5B947FD-875D-448C-AB7C-A737CA9FEA4C}
+
+Name            : Microsoft System CLR Types for SQL Server 2019
+Version         : 15.0.2000.5
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 6.6
+UninstallString : MsiExec.exe /I{5BC7E9EB-13E8-45DB-8A60-F2481FEB4595}
+
+Name            : Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40660
+Version         : 12.0.40660.0
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 20.6
+UninstallString : "C:\ProgramData\Package Cache\{ef6b00ec-13e1-4c25-9064-b2f383cb8412}\vcredist_x64.exe"  /uninstall
+
+Name            : Microsoft Visual C++ v14 Redistributable (x64) - 14.52.37029
+Version         : 14.52.37029.0
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 21
+UninstallString : "C:\ProgramData\Package Cache\{be2c4202-8de2-4274-95c7-ef71b2bfdcad}\VC_redist.x64.exe"  /uninstall
+
+Name            : Microsoft Visual C++ v14 Redistributable (x86) - 14.52.37029
+Version         : 14.52.37029.0
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 18.5
+UninstallString : "C:\ProgramData\Package Cache\{a88f8d56-9d66-4c09-a714-3c6d83981361}\VC_redist.x86.exe"  /uninstall
+
+Name            : Microsoft Visual Studio Installer
+Version         : 4.13.39.59135
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 
+UninstallString : "C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe" /uninstall
+
+Name            : Microsoft Visual Studio Tools for Applications 2022
+Version         : 17.1.37110
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 11.1
+UninstallString : "C:\ProgramData\Package Cache\{C0A2B576-1630-4449-93B8-06C8FBBAF369}\vsta_setup.exe"  /uninstall
+
+Name            : Microsoft Web Deploy 4.0
+Version         : 10.0.9419
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 15.4
+UninstallString : MsiExec.exe /I{DE4FFB86-1944-4273-B040-92E920BD6861}
+
+Name            : Microsoft Web Platform Installer 5.1
+Version         : 5.1.51515.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 5.1
+UninstallString : MsiExec.exe /X{4D38C3A3-B685-4AB5-BD6D-FD88BCED5805}
+
+Name            : Microsoft Windows Application Compatibility Fix Database
+Version         : 
+Publisher       : 
+InstallDate     : 
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 
+UninstallString : C:\Windows\system32\sdbinst.exe -u "C:\Windows\AppPatch\CustomSDB\{22221111-1111-1111-1111-111111111111}.sdb"
+
+Name            : Miniconda3 py314_26.10.0-0 (Python 3.14.10 64-bit)
+Version         : py314_26.10.0-0
+Publisher       : Anaconda, Inc.
+InstallDate     : 
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 
+UninstallString : "C:\Miniconda\Uninstall-Miniconda3.exe"
+
+Name            : MongoDB 7.0.50 2008R2Plus SSL (64 bit)
+Version         : 7.0.50
+Publisher       : MongoDB Inc.
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 1747.1
+UninstallString : MsiExec.exe /I{2179CE69-E6C8-4D86-B240-F6DC5AA4BEB7}
+
+Name            : MongoDB Shell
+Version         : 2.14.4
+Publisher       : MongoDB Inc.
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 198.6
+UninstallString : MsiExec.exe /X{9021CFC6-F289-436F-BD7E-8B3AB323FC05}
+
+Name            : Mozilla Firefox (x64 en-US)
+Version         : 162.0
+Publisher       : Mozilla
+InstallDate     : 
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 361.8
+UninstallString : "C:\Program Files\Mozilla Firefox\uninstall\helper.exe"
+
+Name            : Mozilla Maintenance Service
+Version         : 162.0
+Publisher       : Mozilla
+InstallDate     : 
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 0.4
+UninstallString : "C:\Program Files (x86)\Mozilla Maintenance Service\uninstall.exe"
+
+Name            : MySQL Server 8.4
+Version         : 8.4.13
+Publisher       : Oracle Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 576.5
+UninstallString : MsiExec.exe /I{2DB42E4F-3AD1-4B53-818B-AE89FF2F651B}
+
+Name            : Node.js
+Version         : 22.24.0
+Publisher       : Node.js Foundation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 98.7
+UninstallString : MsiExec.exe /I{9E0BDD5E-950B-429D-BB98-DFF29D1CC62A}
+
+Name            : OpenSSL 3.6.5 (64-bit)
+Version         : 3.6.5
+Publisher       : OpenSSL Win64 Installer Team
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 836.8
+UninstallString : "C:\Program Files\OpenSSL\unins000.exe"
+
+Name            : PostgreSQL 17 
+Version         : 17.12-4
+Publisher       : PostgreSQL Global Development Group
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 1139.6
+UninstallString : "C:\Program Files\PostgreSQL\17\uninstall-postgresql.exe"
+
+Name            : PowerShell 7-x64
+Version         : 7.6.11.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 285
+UninstallString : MsiExec.exe /X{4459916E-F97B-437A-B808-69E4B3AC70AA}
+
+Name            : PowerShell Extensions for SQL Server 2016 
+Version         : 13.2.5026.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 5.4
+UninstallString : MsiExec.exe /I{D113B5D0-D291-4FCD-8609-17265878F921}
+
+Name            : Python Launcher
+Version         : 3.15.3150.0
+Publisher       : Python Software Foundation
+InstallDate     : 20261213
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 1.5
+UninstallString : MsiExec.exe /X{D1B258C8-2ADB-4A29-BE7D-CB07C1B92EE5}
+
+Name            : R for Windows 4.6.2
+Version         : 4.6.2
+Publisher       : R Core Team
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 189
+UninstallString : "C:\Program Files\R\R-4.6.2\unins000.exe"
+
+Name            : Rtools 4.5 (6768-6492)
+Version         : 4.5.6768
+Publisher       : The R Foundation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 3142.7
+UninstallString : "C:\rtools45\unins000.exe"
+
+Name            : sbt 1.12.12
+Version         : 1.12.12
+Publisher       : Scala Center
+InstallDate     : 20261214
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 35.1
+UninstallString : MsiExec.exe /I{CE07BE71-510D-414A-92D4-DFF47631848A}
+
+Name            : Session Manager Plugin
+Version         : 1.2.896.0
+Publisher       : Amazon Web Services
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 14.4
+UninstallString : "C:\ProgramData\Package Cache\{cef0d74c-33bc-432b-941f-6e17bea1f9d3}\SessionManagerPluginSetup.exe"  /uninstall
+
+Name            : Strawberry Perl (64-bit)
+Version         : 5.42.1
+Publisher       : strawberryperl.com project
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 1019.5
+UninstallString : MsiExec.exe /X{0E359BC1-76FA-1014-8E4D-A688F4A101C4}
+
+Name            : Visual Studio Enterprise 2026
+Version         : 18.13.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 
+UninstallString : "C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe" uninstall --installPath "C:\Program Files\Microsoft Visual Studio\18\Enterprise"
+
+Name            : vs_CoreEditorFonts
+Version         : 17.7.40001
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 0.7
+UninstallString : MsiExec.exe /I{1851460E-0E63-4117-B5BA-25A2F045801B}
+
+Name            : Windows Application Driver
+Version         : 1.2.1.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 6.9
+UninstallString : MsiExec.exe /X{087BBF93-D9E3-4D27-BDBE-9C702E0066FC}
+
+Name            : Windows SDK AddOn
+Version         : 10.1.0.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 0.1
+UninstallString : MsiExec.exe /I{25857977-2CF7-4941-8C70-A1EB1FC71402}
+
+Name            : Windows Software Development Kit - Windows 10.0.26100.7705
+Version         : 10.1.26100.7705
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 96.5
+UninstallString : "C:\ProgramData\Package Cache\{c0b93b80-d0a4-47fc-a4d1-21a4008a63ca}\winsdksetup.exe"  /uninstall
+
+Name            : Windows Software Development Kit - Windows 10.0.26100.9457
+Version         : 10.1.26100.9457
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 2331.1
+UninstallString : "C:\ProgramData\Package Cache\{45e335f3-c807-43b8-9ed1-43666cfcf939}\winsdksetup.exe"  /uninstall
+
+Name            : WiX Toolset v3.14.1.8722
+Version         : 3.14.1.8722
+Publisher       : .NET Foundation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 276
+UninstallString : "C:\ProgramData\Package Cache\{87475ca3-0418-47e5-a51f-de5bd3d0d9fb}\WiX314.exe"  /uninstall
+
+
+
+Duration   : 0s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+----- Windows PowerShell 5.1
+﻿==============================================================================
+WindowsMaintenancePack / Export-InstalledSoftware
+==============================================================================
+PowerShell : 5.1.26100.34029
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Export-InstalledSoftware.ps1
+Mode       : run
+Parameters : -OutputPath .\software.csv
+
+
+Name                                                         Version         Publisher                           InstallDate
+----                                                         -------         ---------                           -----------
+7-Zip 26.06 (x64)                                            26.06           Igor Pavlov                                    
+AWS Command Line Interface v2                                2.43.7.0        Amazon Web Services                 20261214   
+AWS SAM Command Line Interface                               1.175.0         AWS Serverless Applications         20261214   
+Azure Cosmos DB Emulator                                     2.14.29         Microsoft® Corporation              20261214   
+CMake                                                        4.5.0           Kitware                             20261213   
+Git                                                          2.56.1.2        The Git Development Community       20261214   
+GitHub CLI                                                   2.107.0         GitHub, Inc.                        20261214   
+Google Chrome                                                159.0.8154.59   Google LLC                          20261214   
+IIS 10.0 Express                                             10.0.11304      Microsoft Corporation               20261213   
+ImageMagick 7.1.2-25 Q16-HDRI (64-bit) (2026-06-04)          7.1.2.25        ImageMagick Studio LLC              20261213   
+Inno Setup version 6.7.1                                     6.7.1           jrsoftware.org                      20261213   
+LLVM                                                         20.1.8          LLVM                                           
+Microsoft .NET SDK 11.0.101 (x64) from Visual Studio         44.11.52492     Microsoft Corporation               20261213   
+Microsoft Azure CLI (64-bit)                                 2.94.1          Microsoft Corporation               20261213   
+Microsoft Azure Service Fabric                               11.7.157.1      Microsoft Corporation                          
+Microsoft Azure Service Fabric SDK                           8.7.157.1       Microsoft Corporation               20261213   
+Microsoft Edge                                               159.0.4402.55   Microsoft Corporation               20261214   
+Microsoft Edge WebView2 Runtime                              158.0.4370.61                                                  
+Microsoft ODBC Driver 17 for SQL Server                      17.10.6.1       Microsoft Corporation               20261213   
+Microsoft OLE DB Driver 19 for SQL Server                    19.4.1.0        Microsoft Corporation               20261214   
+Microsoft SQL Server 2016 Management Objects  (x64)          13.2.5026.0     Microsoft Corporation               20261214   
+Microsoft SQL Server 2025 LocalDB                            17.0.4025.3     Microsoft Corporation               20261213   
+Microsoft SQL Server Data-Tier Application Framework         170.6.60.2      Microsoft Corporation               20261214   
+Microsoft SQL Server Integration Services Projects           17.0.1016.0     Microsoft Corporation                          
+Microsoft System CLR Types for SQL Server 2016               13.2.5026.0     Microsoft Corporation               20261214   
+Microsoft System CLR Types for SQL Server 2019               15.0.2000.5     Microsoft Corporation               20261213   
+Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40660 12.0.40660.0    Microsoft Corporation                          
+Microsoft Visual C++ v14 Redistributable (x64) - 14.52.37029 14.52.37029.0   Microsoft Corporation                          
+Microsoft Visual C++ v14 Redistributable (x86) - 14.52.37029 14.52.37029.0   Microsoft Corporation                          
+Microsoft Visual Studio Installer                            4.13.39.59135   Microsoft Corporation               20261213   
+Microsoft Visual Studio Tools for Applications 2022          17.1.37110      Microsoft Corporation               20261213   
+Microsoft Web Deploy 4.0                                     10.0.9419       Microsoft Corporation               20261213   
+Microsoft Web Platform Installer 5.1                         5.1.51515.0     Microsoft Corporation               20261213   
+Microsoft Windows Application Compatibility Fix Database                                                                    
+Miniconda3 py314_26.10.0-0 (Python 3.14.10 64-bit)           py314_26.10.0-0 Anaconda, Inc.                                 
+MongoDB 7.0.50 2008R2Plus SSL (64 bit)                       7.0.50          MongoDB Inc.                        20261214   
+MongoDB Shell                                                2.14.4          MongoDB Inc.                        20261214   
+Mozilla Firefox (x64 en-US)                                  162.0           Mozilla                                        
+Mozilla Maintenance Service                                  162.0           Mozilla                                        
+MySQL Server 8.4                                             8.4.13          Oracle Corporation                  20261214   
+Node.js                                                      22.24.0         Node.js Foundation                  20261213   
+OpenSSL 3.6.5 (64-bit)                                       3.6.5           OpenSSL Win64 Installer Team        20261213   
+PostgreSQL 17                                                17.12-4         PostgreSQL Global Development Group 20261214   
+PowerShell 7-x64                                             7.6.11.0        Microsoft Corporation               20261213   
+PowerShell Extensions for SQL Server 2016                    13.2.5026.0     Microsoft Corporation               20261214   
+Python Launcher                                              3.15.3150.0     Python Software Foundation          20261213   
+R for Windows 4.6.2                                          4.6.2           R Core Team                         20261214   
+Rtools 4.5 (6768-6492)                                       4.5.6768        The R Foundation                    20261214   
+sbt 1.12.12                                                  1.12.12         Scala Center                        20261214   
+Session Manager Plugin                                       1.2.896.0       Amazon Web Services                            
+Strawberry Perl (64-bit)                                     5.42.1          strawberryperl.com project          20261213   
+Visual Studio Enterprise 2026                                18.13.0         Microsoft Corporation               20261213   
+vs_CoreEditorFonts                                           17.7.40001      Microsoft Corporation               20261213   
+Windows Application Driver                                   1.2.1.0         Microsoft Corporation               20261214   
+Windows SDK AddOn                                            10.1.0.0        Microsoft Corporation               20261213   
+Windows Software Development Kit - Windows 10.0.26100.7705   10.1.26100.7705 Microsoft Corporation                          
+Windows Software Development Kit - Windows 10.0.26100.9457   10.1.26100.9457 Microsoft Corporation                          
+WiX Toolset v3.14.1.8722                                     3.14.1.8722     .NET Foundation                                
+
+
+
+  58 program(s)
+  Saved: .\software.csv
+
+
+Name            : 7-Zip 26.06 (x64)
+Version         : 26.06
+Publisher       : Igor Pavlov
+InstallDate     : 
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 5.6
+UninstallString : "C:\Program Files\7-Zip\Uninstall.exe"
+
+Name            : AWS Command Line Interface v2
+Version         : 2.43.7.0
+Publisher       : Amazon Web Services
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 209.2
+UninstallString : MsiExec.exe /I{0D1181E8-6F62-4BF8-BBF9-A5A2B2636534}
+
+Name            : AWS SAM Command Line Interface
+Version         : 1.175.0
+Publisher       : AWS Serverless Applications
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 350.3
+UninstallString : MsiExec.exe /I{F2055EF5-4C73-488A-90C7-5FDEDA82223C}
+
+Name            : Azure Cosmos DB Emulator
+Version         : 2.14.29
+Publisher       : Microsoft® Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 2576.4
+UninstallString : MsiExec.exe /X{54DC300F-AC9B-408B-8DA4-4AD3FF07EB7A}
+
+Name            : CMake
+Version         : 4.5.0
+Publisher       : Kitware
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 162.9
+UninstallString : MsiExec.exe /X{350EEA11-E5D9-4425-B5D0-2DDF0A91D881}
+
+Name            : Git
+Version         : 2.56.1.2
+Publisher       : The Git Development Community
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 381.2
+UninstallString : "C:\Program Files\Git\unins000.exe"
+
+Name            : GitHub CLI
+Version         : 2.107.0
+Publisher       : GitHub, Inc.
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 40.4
+UninstallString : MsiExec.exe /X{B3F9CD45-FEF9-4C0F-925C-17756B9562CB}
+
+Name            : Google Chrome
+Version         : 159.0.8154.59
+Publisher       : Google LLC
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 525.7
+UninstallString : MsiExec.exe /X{7FC31B21-4F4E-39CB-ACE0-1E4E75460E5E}
+
+Name            : IIS 10.0 Express
+Version         : 10.0.11304
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 54.2
+UninstallString : MsiExec.exe /X{C21221FC-C5DD-488F-AA88-9C936DB25907}
+
+Name            : ImageMagick 7.1.2-25 Q16-HDRI (64-bit) (2026-06-04)
+Version         : 7.1.2.25
+Publisher       : ImageMagick Studio LLC
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 60.7
+UninstallString : "C:\Program Files\ImageMagick-7.1.2-Q16-HDRI\unins000.exe"
+
+Name            : Inno Setup version 6.7.1
+Version         : 6.7.1
+Publisher       : jrsoftware.org
+InstallDate     : 20261213
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 32.5
+UninstallString : "C:\Program Files (x86)\Inno Setup 6\unins000.exe"
+
+Name            : LLVM
+Version         : 20.1.8
+Publisher       : LLVM
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 
+UninstallString : C:\Program Files\LLVM\Uninstall.exe
+
+Name            : Microsoft .NET SDK 11.0.101 (x64) from Visual Studio
+Version         : 44.11.52492
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 0.4
+UninstallString : MsiExec.exe /X{4EF8D620-3C15-4073-BE94-85462669E4D0}
+
+Name            : Microsoft Azure CLI (64-bit)
+Version         : 2.94.1
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 298.9
+UninstallString : MsiExec.exe /X{2D028D50-3F70-479D-9062-9F720D9243C3}
+
+Name            : Microsoft Azure Service Fabric
+Version         : 11.7.157.1
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 623.2
+UninstallString : powershell.exe -File "C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code\CleanFabric.ps1"
+
+Name            : Microsoft Azure Service Fabric SDK
+Version         : 8.7.157.1
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 32.2
+UninstallString : MsiExec.exe /I{4D0D5C48-CCFF-4E37-B925-7D33C3A2F938}
+
+Name            : Microsoft Edge
+Version         : 159.0.4402.55
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 3134.6
+UninstallString : MsiExec.exe /X{4548FEBB-FD78-3DE7-8183-817A095E9DB7}
+
+Name            : Microsoft Edge WebView2 Runtime
+Version         : 158.0.4370.61
+Publisher       : 
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 
+UninstallString : 
+
+Name            : Microsoft ODBC Driver 17 for SQL Server
+Version         : 17.10.6.1
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 7.3
+UninstallString : MsiExec.exe /I{0E0F96AC-80DE-4400-A40C-429D63293651}
+
+Name            : Microsoft OLE DB Driver 19 for SQL Server
+Version         : 19.4.1.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 16.6
+UninstallString : MsiExec.exe /I{AFFC3E2E-B4E9-40CE-8F85-9D104554535C}
+
+Name            : Microsoft SQL Server 2016 Management Objects  (x64)
+Version         : 13.2.5026.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 20.7
+UninstallString : MsiExec.exe /I{E3806E56-5AF2-4467-A6B8-F78331A9F194}
+
+Name            : Microsoft SQL Server 2025 LocalDB 
+Version         : 17.0.4025.3
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 307.6
+UninstallString : MsiExec.exe /I{E9279A3D-A613-4CA7-8B09-A6C4C5C5AB5A}
+
+Name            : Microsoft SQL Server Data-Tier Application Framework
+Version         : 170.6.60.2
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 39.2
+UninstallString : MsiExec.exe /X{41680B9B-6FB2-4D10-B57C-81F3F42F808E}
+
+Name            : Microsoft SQL Server Integration Services Projects
+Version         : 17.0.1016.0
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 364.7
+UninstallString : "C:\ProgramData\Package Cache\{74995560-eb15-4f17-aaf1-15437f5be64b}\Microsoft.DataTools.IntegrationServices.exe" /modify
+
+Name            : Microsoft System CLR Types for SQL Server 2016
+Version         : 13.2.5026.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 8
+UninstallString : MsiExec.exe /I{A5B947FD-875D-448C-AB7C-A737CA9FEA4C}
+
+Name            : Microsoft System CLR Types for SQL Server 2019
+Version         : 15.0.2000.5
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 6.6
+UninstallString : MsiExec.exe /I{5BC7E9EB-13E8-45DB-8A60-F2481FEB4595}
+
+Name            : Microsoft Visual C++ 2013 Redistributable (x64) - 12.0.40660
+Version         : 12.0.40660.0
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 20.6
+UninstallString : "C:\ProgramData\Package Cache\{ef6b00ec-13e1-4c25-9064-b2f383cb8412}\vcredist_x64.exe"  /uninstall
+
+Name            : Microsoft Visual C++ v14 Redistributable (x64) - 14.52.37029
+Version         : 14.52.37029.0
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 21
+UninstallString : "C:\ProgramData\Package Cache\{be2c4202-8de2-4274-95c7-ef71b2bfdcad}\VC_redist.x64.exe"  /uninstall
+
+Name            : Microsoft Visual C++ v14 Redistributable (x86) - 14.52.37029
+Version         : 14.52.37029.0
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 18.5
+UninstallString : "C:\ProgramData\Package Cache\{a88f8d56-9d66-4c09-a714-3c6d83981361}\VC_redist.x86.exe"  /uninstall
+
+Name            : Microsoft Visual Studio Installer
+Version         : 4.13.39.59135
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 
+UninstallString : "C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe" /uninstall
+
+Name            : Microsoft Visual Studio Tools for Applications 2022
+Version         : 17.1.37110
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 11.1
+UninstallString : "C:\ProgramData\Package Cache\{C0A2B576-1630-4449-93B8-06C8FBBAF369}\vsta_setup.exe"  /uninstall
+
+Name            : Microsoft Web Deploy 4.0
+Version         : 10.0.9419
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 15.4
+UninstallString : MsiExec.exe /I{DE4FFB86-1944-4273-B040-92E920BD6861}
+
+Name            : Microsoft Web Platform Installer 5.1
+Version         : 5.1.51515.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 5.1
+UninstallString : MsiExec.exe /X{4D38C3A3-B685-4AB5-BD6D-FD88BCED5805}
+
+Name            : Microsoft Windows Application Compatibility Fix Database
+Version         : 
+Publisher       : 
+InstallDate     : 
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 
+UninstallString : C:\Windows\system32\sdbinst.exe -u "C:\Windows\AppPatch\CustomSDB\{22221111-1111-1111-1111-111111111111}.sdb"
+
+Name            : Miniconda3 py314_26.10.0-0 (Python 3.14.10 64-bit)
+Version         : py314_26.10.0-0
+Publisher       : Anaconda, Inc.
+InstallDate     : 
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 
+UninstallString : "C:\Miniconda\Uninstall-Miniconda3.exe"
+
+Name            : MongoDB 7.0.50 2008R2Plus SSL (64 bit)
+Version         : 7.0.50
+Publisher       : MongoDB Inc.
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 1747.1
+UninstallString : MsiExec.exe /I{2179CE69-E6C8-4D86-B240-F6DC5AA4BEB7}
+
+Name            : MongoDB Shell
+Version         : 2.14.4
+Publisher       : MongoDB Inc.
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 198.6
+UninstallString : MsiExec.exe /X{9021CFC6-F289-436F-BD7E-8B3AB323FC05}
+
+Name            : Mozilla Firefox (x64 en-US)
+Version         : 162.0
+Publisher       : Mozilla
+InstallDate     : 
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 361.8
+UninstallString : "C:\Program Files\Mozilla Firefox\uninstall\helper.exe"
+
+Name            : Mozilla Maintenance Service
+Version         : 162.0
+Publisher       : Mozilla
+InstallDate     : 
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 0.4
+UninstallString : "C:\Program Files (x86)\Mozilla Maintenance Service\uninstall.exe"
+
+Name            : MySQL Server 8.4
+Version         : 8.4.13
+Publisher       : Oracle Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 576.5
+UninstallString : MsiExec.exe /I{2DB42E4F-3AD1-4B53-818B-AE89FF2F651B}
+
+Name            : Node.js
+Version         : 22.24.0
+Publisher       : Node.js Foundation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 98.7
+UninstallString : MsiExec.exe /I{9E0BDD5E-950B-429D-BB98-DFF29D1CC62A}
+
+Name            : OpenSSL 3.6.5 (64-bit)
+Version         : 3.6.5
+Publisher       : OpenSSL Win64 Installer Team
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 836.8
+UninstallString : "C:\Program Files\OpenSSL\unins000.exe"
+
+Name            : PostgreSQL 17 
+Version         : 17.12-4
+Publisher       : PostgreSQL Global Development Group
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 1139.6
+UninstallString : "C:\Program Files\PostgreSQL\17\uninstall-postgresql.exe"
+
+Name            : PowerShell 7-x64
+Version         : 7.6.11.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 285
+UninstallString : MsiExec.exe /X{4459916E-F97B-437A-B808-69E4B3AC70AA}
+
+Name            : PowerShell Extensions for SQL Server 2016 
+Version         : 13.2.5026.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 5.4
+UninstallString : MsiExec.exe /I{D113B5D0-D291-4FCD-8609-17265878F921}
+
+Name            : Python Launcher
+Version         : 3.15.3150.0
+Publisher       : Python Software Foundation
+InstallDate     : 20261213
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 1.5
+UninstallString : MsiExec.exe /X{D1B258C8-2ADB-4A29-BE7D-CB07C1B92EE5}
+
+Name            : R for Windows 4.6.2
+Version         : 4.6.2
+Publisher       : R Core Team
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 189
+UninstallString : "C:\Program Files\R\R-4.6.2\unins000.exe"
+
+Name            : Rtools 4.5 (6768-6492)
+Version         : 4.5.6768
+Publisher       : The R Foundation
+InstallDate     : 20261214
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 3142.7
+UninstallString : "C:\rtools45\unins000.exe"
+
+Name            : sbt 1.12.12
+Version         : 1.12.12
+Publisher       : Scala Center
+InstallDate     : 20261214
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 35.1
+UninstallString : MsiExec.exe /I{CE07BE71-510D-414A-92D4-DFF47631848A}
+
+Name            : Session Manager Plugin
+Version         : 1.2.896.0
+Publisher       : Amazon Web Services
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 14.4
+UninstallString : "C:\ProgramData\Package Cache\{cef0d74c-33bc-432b-941f-6e17bea1f9d3}\SessionManagerPluginSetup.exe"  /uninstall
+
+Name            : Strawberry Perl (64-bit)
+Version         : 5.42.1
+Publisher       : strawberryperl.com project
+InstallDate     : 20261213
+Scope           : Machine (64-bit)
+EstimatedSizeMB : 1019.5
+UninstallString : MsiExec.exe /X{0E359BC1-76FA-1014-8E4D-A688F4A101C4}
+
+Name            : Visual Studio Enterprise 2026
+Version         : 18.13.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 
+UninstallString : "C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe" uninstall --installPath "C:\Program Files\Microsoft Visual Studio\18\Enterprise"
+
+Name            : vs_CoreEditorFonts
+Version         : 17.7.40001
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 0.7
+UninstallString : MsiExec.exe /I{1851460E-0E63-4117-B5BA-25A2F045801B}
+
+Name            : Windows Application Driver
+Version         : 1.2.1.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261214
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 6.9
+UninstallString : MsiExec.exe /X{087BBF93-D9E3-4D27-BDBE-9C702E0066FC}
+
+Name            : Windows SDK AddOn
+Version         : 10.1.0.0
+Publisher       : Microsoft Corporation
+InstallDate     : 20261213
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 0.1
+UninstallString : MsiExec.exe /I{25857977-2CF7-4941-8C70-A1EB1FC71402}
+
+Name            : Windows Software Development Kit - Windows 10.0.26100.7705
+Version         : 10.1.26100.7705
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 96.5
+UninstallString : "C:\ProgramData\Package Cache\{c0b93b80-d0a4-47fc-a4d1-21a4008a63ca}\winsdksetup.exe"  /uninstall
+
+Name            : Windows Software Development Kit - Windows 10.0.26100.9457
+Version         : 10.1.26100.9457
+Publisher       : Microsoft Corporation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 2331.1
+UninstallString : "C:\ProgramData\Package Cache\{45e335f3-c807-43b8-9ed1-43666cfcf939}\winsdksetup.exe"  /uninstall
+
+Name            : WiX Toolset v3.14.1.8722
+Version         : 3.14.1.8722
+Publisher       : .NET Foundation
+InstallDate     : 
+Scope           : Machine (32-bit)
+EstimatedSizeMB : 276
+UninstallString : "C:\ProgramData\Package Cache\{87475ca3-0418-47e5-a51f-de5bd3d0d9fb}\WiX314.exe"  /uninstall
+
+
+
+
+
+Duration   : 0s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+
+############################ Get-DiskSpaceReport ############################
+----- PowerShell 7
+==============================================================================
+WindowsMaintenancePack / Get-DiskSpaceReport
+==============================================================================
+PowerShell : 7.6.11
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Get-DiskSpaceReport.ps1
+Mode       : run
+Parameters : -WarningPercent 15
+
+
+ComputerName  Drive Label             SizeGB FreeGB FreePct Status
+------------  ----- -----             ------ ------ ------- ------
+runnervm8z2it C:    Windows           149.90  27.80   18.50 OK
+runnervm8z2it D:    Temporary Storage  75.00  73.00   97.40 OK
+
+
+
+ComputerName : runnervm8z2it
+Drive        : C:
+Label        : Windows
+SizeGB       : 149.9
+FreeGB       : 27.8
+FreePct      : 18.5
+Status       : OK
+
+ComputerName : runnervm8z2it
+Drive        : D:
+Label        : Temporary Storage
+SizeGB       : 75
+FreeGB       : 73
+FreePct      : 97.4
+Status       : OK
+
+
+
+Duration   : 0s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+----- Windows PowerShell 5.1
+﻿==============================================================================
+WindowsMaintenancePack / Get-DiskSpaceReport
+==============================================================================
+PowerShell : 5.1.26100.34029
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Get-DiskSpaceReport.ps1
+Mode       : run
+Parameters : -WarningPercent 15
+
+
+ComputerName  Drive Label             SizeGB FreeGB FreePct Status
+------------  ----- -----             ------ ------ ------- ------
+runnervm8z2it C:    Windows            149.9   27.8    18.5 OK    
+runnervm8z2it D:    Temporary Storage     75     73    97.4 OK    
+
+
+
+
+
+ComputerName : runnervm8z2it
+Drive        : C:
+Label        : Windows
+SizeGB       : 149.9
+FreeGB       : 27.8
+FreePct      : 18.5
+Status       : OK
+
+ComputerName : runnervm8z2it
+Drive        : D:
+Label        : Temporary Storage
+SizeGB       : 75
+FreeGB       : 73
+FreePct      : 97.4
+Status       : OK
+
+
+
+
+
+Duration   : 0s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+
+############################ Get-EventLogDigest ############################
+----- PowerShell 7
+==============================================================================
+WindowsMaintenancePack / Get-EventLogDigest
+==============================================================================
+PowerShell : 7.6.11
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Get-EventLogDigest.ps1
+Mode       : run
+Parameters : -Top 5 -Hours 24
+
+  8 events in 4 group(s), last 24 hours
+
+Log         Provider                            Id Level Count FirstSeen             LastSeen
+---         --------                            -- ----- ----- ---------             --------
+Application Microsoft-Windows-Security-SPP   16398 Error     5 12/24/2026 3:37:43 PM 12/24/2026 3:37:46 PM
+System      Microsoft-Windows-Hyper-V-Netvsc    51 Error     1 12/24/2026 3:37:22 PM 12/24/2026 3:37:22 PM
+System      Service Control Manager           7000 Error     1 12/24/2026 3:39:33 PM 12/24/2026 3:39:33 PM
+System      volmgr                              46 Error     1 12/24/2026 3:37:06 PM 12/24/2026 3:37:06 PM
+
+
+
+Log       : Application
+Provider  : Microsoft-Windows-Security-SPP
+Id        : 16398
+Level     : Error
+Count     : 5
+FirstSeen : 12/24/2026 3:37:43 PM
+LastSeen  : 12/24/2026 3:37:46 PM
+Sample    : Error occured during grace period 0x80070490 at No grace timer found.
+
+Log       : System
+Provider  : Microsoft-Windows-Hyper-V-Netvsc
+Id        : 51
+Level     : Error
+Count     : 1
+FirstSeen : 12/24/2026 3:37:22 PM
+LastSeen  : 12/24/2026 3:37:22 PM
+Sample    : Failed NetVsc VF association with VfSerialNumber (1) FailureReason (Unknown.) Status (The object was not found.)
+
+Log       : System
+Provider  : Service Control Manager
+Id        : 7000
+Level     : Error
+Count     : 1
+FirstSeen : 12/24/2026 3:39:33 PM
+LastSeen  : 12/24/2026 3:39:33 PM
+Sample    : The Microsoft Edge Update Service (edgeupdate) service failed to start due to the following error: 
+
+Log       : System
+Provider  : volmgr
+Id        : 46
+Level     : Error
+Count     : 1
+FirstSeen : 12/24/2026 3:37:06 PM
+LastSeen  : 12/24/2026 3:37:06 PM
+Sample    : Crash dump initialization failed!
+
+
+
+Duration   : 1s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+----- Windows PowerShell 5.1
+﻿==============================================================================
+WindowsMaintenancePack / Get-EventLogDigest
+==============================================================================
+PowerShell : 5.1.26100.34029
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Get-EventLogDigest.ps1
+Mode       : run
+Parameters : -Hours 24 -Top 5
+
+  8 events in 4 group(s), last 24 hours
+
+Log         Provider                            Id Level Count FirstSeen             LastSeen             
+---         --------                            -- ----- ----- ---------             --------             
+Application Microsoft-Windows-Security-SPP   16398 Error     5 12/24/2026 3:37:43 PM 12/24/2026 3:37:46 PM
+System      Service Control Manager           7000 Error     1 12/24/2026 3:39:33 PM 12/24/2026 3:39:33 PM
+System      volmgr                              46 Error     1 12/24/2026 3:37:06 PM 12/24/2026 3:37:06 PM
+System      Microsoft-Windows-Hyper-V-Netvsc    51 Error     1 12/24/2026 3:37:22 PM 12/24/2026 3:37:22 PM
+
+
+
+
+
+Log       : Application
+Provider  : Microsoft-Windows-Security-SPP
+Id        : 16398
+Level     : Error
+Count     : 5
+FirstSeen : 12/24/2026 3:37:43 PM
+LastSeen  : 12/24/2026 3:37:46 PM
+Sample    : Error occured during grace period 0x80070490 at No grace timer found.
+
+Log       : System
+Provider  : Service Control Manager
+Id        : 7000
+Level     : Error
+Count     : 1
+FirstSeen : 12/24/2026 3:39:33 PM
+LastSeen  : 12/24/2026 3:39:33 PM
+Sample    : The Microsoft Edge Update Service (edgeupdate) service failed to start due to the following error: 
+
+Log       : System
+Provider  : volmgr
+Id        : 46
+Level     : Error
+Count     : 1
+FirstSeen : 12/24/2026 3:37:06 PM
+LastSeen  : 12/24/2026 3:37:06 PM
+Sample    : Crash dump initialization failed!
+
+Log       : System
+Provider  : Microsoft-Windows-Hyper-V-Netvsc
+Id        : 51
+Level     : Error
+Count     : 1
+FirstSeen : 12/24/2026 3:37:22 PM
+LastSeen  : 12/24/2026 3:37:22 PM
+Sample    : Failed NetVsc VF association with VfSerialNumber (1) FailureReason (Unknown.) Status (The object was not found.)
+
+
+
+
+
+Duration   : 0s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+
+############################ Get-StartupInventory ############################
+----- PowerShell 7
+==============================================================================
+WindowsMaintenancePack / Get-StartupInventory
+==============================================================================
+PowerShell : 7.6.11
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Get-StartupInventory.ps1
+Mode       : run
+Parameters : 
+
+
+Name                                                                      Source                      Command
+----                                                                      ------                      -------                                                                                           
+AzureArcSetup                                                             HKLM Run                    C:\Windows\AzureArcSetup\Systray\AzureArcSysTray.exe
+SecurityHealth                                                            HKLM Run                    C:\Windows\system32\SecurityHealthSystray.exe
+Service Fabric Local Cluster Manager.lnk                                  Startup folder (all users)  C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\Service Fabric Local Cluster
+                                                                                                      Manager.lnk
+MicrosoftEdgeUpdateBrowserReplacementTask                                 Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe /browserreplacement
+MicrosoftEdgeUpdateTaskMachineCore{386EB828-4B9D-4E98-A4F6-79C7C2A84FCA}  Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe /c
+primer                                                                    Scheduled task (logon/boot) C:\ProgramData\GitHub\Primer\primer.exe
+GoogleUpdaterTaskSystem159.0.8140.0{42715102-4209-4064-950A-013C35159F18} Scheduled task (logon/boot) "C:\Program Files (x86)\Google\GoogleUpdater\159.0.8140.0\updater.exe" --wake --system
+UpdateConfiguration_S-1-5-21-1326781838-1725453237-3268527573-1000        Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft Visual Studio\Installer\resources\app\ServiceHub\Services\Microso
+                                                                                                      ft.VisualStudio.Setup.Service\VSIXConfigurationUpdater.exe
+UpdateConfiguration_S-1-5-21-1326781838-1725453237-3268527573-500         Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft Visual Studio\Installer\resources\app\ServiceHub\Services\Microso
+                                                                                                      ft.VisualStudio.Setup.Service\VSIXConfigurationUpdater.exe
+Server Initial Configuration Task                                         Scheduled task (logon/boot) %windir%\system32\srvinitconfig.exe /disableconfigtask
+AD RMS Rights Policy Template Management (Automated)                      Scheduled task (logon/boot) 
+AD RMS Rights Policy Template Management (Manual)                         Scheduled task (logon/boot) 
+VerifiedPublisherCertStoreCheck                                           Scheduled task (logon/boot) %windir%\system32\appidcertstorecheck.exe
+Pre-staged app cleanup                                                    Scheduled task (logon/boot) %windir%\system32\rundll32.exe
+                                                                                                      %windir%\system32\AppxDeploymentClient.dll,AppxPreStageCleanupRunTask
+Proxy                                                                     Scheduled task (logon/boot) %windir%\system32\rundll32.exe /d acproxy.dll,PerformAutochkOperations
+KeyPreGenTask                                                             Scheduled task (logon/boot) 
+SystemTask                                                                Scheduled task (logon/boot) 
+UserTask                                                                  Scheduled task (logon/boot) 
+License Validation                                                        Scheduled task (logon/boot) %SystemRoot%\system32\ClipUp.exe -p -s -o
+Data Integrity Check And Scan                                             Scheduled task (logon/boot) 
+Device User                                                               Scheduled task (logon/boot) %windir%\system32\devicecensus.exe UserCxt
+Driver Recovery on Reboot                                                 Scheduled task (logon/boot) 
+RegisterUserDevice                                                        Scheduled task (logon/boot) 
+DirectXDatabaseUpdater                                                    Scheduled task (logon/boot) %windir%\system32\directxdatabaseupdater.exe
+DXGIAdapterCache                                                          Scheduled task (logon/boot) %windir%\system32\dxgiadaptercache.exe
+Microsoft-Windows-DiskDiagnosticResolver                                  Scheduled task (logon/boot) %windir%\system32\DFDWiz.exe
+ExploitGuard MDM policy Refresh                                           Scheduled task (logon/boot) 
+Monitoring                                                                Scheduled task (logon/boot) %systemroot%\system32\cmd.exe /d /c %systemroot%\system32\hpatchmonTask.cmd
+SmartRetry                                                                Scheduled task (logon/boot) 
+Synchronize Language Settings                                             Scheduled task (logon/boot) 
+Installation                                                              Scheduled task (logon/boot) 
+ReconcileLanguageResources                                                Scheduled task (logon/boot) 
+RemediateHardwareChange                                                   Scheduled task (logon/boot) 
+Logon                                                                     Scheduled task (logon/boot) %windir%\system32\ProvTool.exe /turn 5 /source LogonIdleTask
+MdmDiagnosticsCleanup                                                     Scheduled task (logon/boot) %windir%\system32\MdmDiagnosticsTool.exe /clean
+Retry                                                                     Scheduled task (logon/boot) %windir%\system32\ProvTool.exe /turn 5 /source ProvRetryTask
+RunOnReboot                                                               Scheduled task (logon/boot) %windir%\system32\ProvTool.exe /turn 5 /source ContinueSessionTask
+SystemSoundsService                                                       Scheduled task (logon/boot) 
+NcsiIdentifyUserProxies                                                   Scheduled task (logon/boot) 
+SDN Diagnostics Task                                                      Scheduled task (logon/boot) %windir%\System32\SDNDiagnosticsTask.exe
+Logon Synchronization                                                     Scheduled task (logon/boot) 
+Secure-Boot-Update                                                        Scheduled task (logon/boot) 
+Server Manager Performance Monitor                                        Scheduled task (logon/boot) %systemroot%\system32\rundll32.exe %systemroot%\system32\pla.dll,PlaHost "Server Manager
+                                                                                                      Performance Monitor" "$(Arg0)"
+Device Install Reboot Required                                            Scheduled task (logon/boot) 
+LoginCheck                                                                Scheduled task (logon/boot) %windir%\system32\sc.exe start pushtoinstall login
+ServerManager                                                             Scheduled task (logon/boot) %windir%\system32\ServerManagerLauncher.exe
+Configuration                                                             Scheduled task (logon/boot) %systemroot%\system32\cmd.exe /d /c %systemroot%\system32\silcollector.cmd configure
+SvcRestartTaskLogon                                                       Scheduled task (logon/boot) 
+SpaceAgentTask                                                            Scheduled task (logon/boot) %windir%\system32\SpaceAgent.exe
+SpaceManagerTask                                                          Scheduled task (logon/boot) %windir%\system32\spaceman.exe /Work
+MsCtfMonitor                                                              Scheduled task (logon/boot) 
+QueueReporting                                                            Scheduled task (logon/boot) %windir%\system32\wermgr.exe -upload
+InitialConfiguration                                                      Scheduled task (logon/boot) 
+Calibration Loader                                                        Scheduled task (logon/boot) 
+CacheTask                                                                 Scheduled task (logon/boot) 
+Work Folders Logon Synchronization                                        Scheduled task (logon/boot) 
+Work Folders Maintenance Work                                             Scheduled task (logon/boot) 
+Automatic-Device-Join                                                     Scheduled task (logon/boot) %SystemRoot%\System32\dsregcmd.exe $(Arg0) $(Arg1) $(Arg2)
+Recovery-Check                                                            Scheduled task (logon/boot) %SystemRoot%\System32\dsregcmd.exe /checkrecovery
+
+
+  59 startup item(s)
+
+Name                                                                      Source                      Command
+----                                                                      ------                      -------                                                                                           
+AzureArcSetup                                                             HKLM Run                    C:\Windows\AzureArcSetup\Systray\AzureArcSysTray.exe                                              
+SecurityHealth                                                            HKLM Run                    C:\Windows\system32\SecurityHealthSystray.exe                                                     
+Service Fabric Local Cluster Manager.lnk                                  Startup folder (all users)  C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup\Service Fabric Local Cluster Manager…
+MicrosoftEdgeUpdateBrowserReplacementTask                                 Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe /browserreplacement           
+MicrosoftEdgeUpdateTaskMachineCore{386EB828-4B9D-4E98-A4F6-79C7C2A84FCA}  Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe /c                            
+primer                                                                    Scheduled task (logon/boot) C:\ProgramData\GitHub\Primer\primer.exe                                                           
+GoogleUpdaterTaskSystem159.0.8140.0{42715102-4209-4064-950A-013C35159F18} Scheduled task (logon/boot) "C:\Program Files (x86)\Google\GoogleUpdater\159.0.8140.0\updater.exe" --wake --system            
+UpdateConfiguration_S-1-5-21-1326781838-1725453237-3268527573-1000        Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft Visual Studio\Installer\resources\app\ServiceHub\Services\Micros…
+UpdateConfiguration_S-1-5-21-1326781838-1725453237-3268527573-500         Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft Visual Studio\Installer\resources\app\ServiceHub\Services\Micros…
+Server Initial Configuration Task                                         Scheduled task (logon/boot) %windir%\system32\srvinitconfig.exe /disableconfigtask                                            
+AD RMS Rights Policy Template Management (Automated)                      Scheduled task (logon/boot)                                                                                                   
+AD RMS Rights Policy Template Management (Manual)                         Scheduled task (logon/boot)                                                                                                   
+VerifiedPublisherCertStoreCheck                                           Scheduled task (logon/boot) %windir%\system32\appidcertstorecheck.exe                                                         
+Pre-staged app cleanup                                                    Scheduled task (logon/boot) %windir%\system32\rundll32.exe %windir%\system32\AppxDeploymentClient.dll,AppxPreStageCleanupRunT…
+Proxy                                                                     Scheduled task (logon/boot) %windir%\system32\rundll32.exe /d acproxy.dll,PerformAutochkOperations                            
+KeyPreGenTask                                                             Scheduled task (logon/boot)                                                                                                   
+SystemTask                                                                Scheduled task (logon/boot)                                                                                                   
+UserTask                                                                  Scheduled task (logon/boot)                                                                                                   
+License Validation                                                        Scheduled task (logon/boot) %SystemRoot%\system32\ClipUp.exe -p -s -o                                                         
+Data Integrity Check And Scan                                             Scheduled task (logon/boot)                                                                                                   
+Device User                                                               Scheduled task (logon/boot) %windir%\system32\devicecensus.exe UserCxt                                                        
+Driver Recovery on Reboot                                                 Scheduled task (logon/boot)                                                                                                   
+RegisterUserDevice                                                        Scheduled task (logon/boot)                                                                                                   
+DirectXDatabaseUpdater                                                    Scheduled task (logon/boot) %windir%\system32\directxdatabaseupdater.exe                                                      
+DXGIAdapterCache                                                          Scheduled task (logon/boot) %windir%\system32\dxgiadaptercache.exe                                                            
+Microsoft-Windows-DiskDiagnosticResolver                                  Scheduled task (logon/boot) %windir%\system32\DFDWiz.exe                                                                      
+ExploitGuard MDM policy Refresh                                           Scheduled task (logon/boot)                                                                                                   
+Monitoring                                                                Scheduled task (logon/boot) %systemroot%\system32\cmd.exe /d /c %systemroot%\system32\hpatchmonTask.cmd                       
+SmartRetry                                                                Scheduled task (logon/boot)                                                                                                   
+Synchronize Language Settings                                             Scheduled task (logon/boot)                                                                                                   
+Installation                                                              Scheduled task (logon/boot)                                                                                                   
+ReconcileLanguageResources                                                Scheduled task (logon/boot)                                                                                                   
+RemediateHardwareChange                                                   Scheduled task (logon/boot)                                                                                                   
+Logon                                                                     Scheduled task (logon/boot) %windir%\system32\ProvTool.exe /turn 5 /source LogonIdleTask                                      
+MdmDiagnosticsCleanup                                                     Scheduled task (logon/boot) %windir%\system32\MdmDiagnosticsTool.exe /clean                                                   
+Retry                                                                     Scheduled task (logon/boot) %windir%\system32\ProvTool.exe /turn 5 /source ProvRetryTask                                      
+RunOnReboot                                                               Scheduled task (logon/boot) %windir%\system32\ProvTool.exe /turn 5 /source ContinueSessionTask                                
+SystemSoundsService                                                       Scheduled task (logon/boot)                                                                                                   
+NcsiIdentifyUserProxies                                                   Scheduled task (logon/boot)                                                                                                   
+SDN Diagnostics Task                                                      Scheduled task (logon/boot) %windir%\System32\SDNDiagnosticsTask.exe                                                          
+Logon Synchronization                                                     Scheduled task (logon/boot)                                                                                                   
+Secure-Boot-Update                                                        Scheduled task (logon/boot)                                                                                                   
+Server Manager Performance Monitor                                        Scheduled task (logon/boot) %systemroot%\system32\rundll32.exe %systemroot%\system32\pla.dll,PlaHost "Server Manager Performa…
+Device Install Reboot Required                                            Scheduled task (logon/boot)                                                                                                   
+LoginCheck                                                                Scheduled task (logon/boot) %windir%\system32\sc.exe start pushtoinstall login                                                
+ServerManager                                                             Scheduled task (logon/boot) %windir%\system32\ServerManagerLauncher.exe                                                       
+Configuration                                                             Scheduled task (logon/boot) %systemroot%\system32\cmd.exe /d /c %systemroot%\system32\silcollector.cmd configure              
+SvcRestartTaskLogon                                                       Scheduled task (logon/boot)                                                                                                   
+SpaceAgentTask                                                            Scheduled task (logon/boot) %windir%\system32\SpaceAgent.exe                                                                  
+SpaceManagerTask                                                          Scheduled task (logon/boot) %windir%\system32\spaceman.exe /Work                                                              
+MsCtfMonitor                                                              Scheduled task (logon/boot)                                                                                                   
+QueueReporting                                                            Scheduled task (logon/boot) %windir%\system32\wermgr.exe -upload                                                              
+InitialConfiguration                                                      Scheduled task (logon/boot)                                                                                                   
+Calibration Loader                                                        Scheduled task (logon/boot)                                                                                                   
+CacheTask                                                                 Scheduled task (logon/boot)                                                                                                   
+Work Folders Logon Synchronization                                        Scheduled task (logon/boot)                                                                                                   
+Work Folders Maintenance Work                                             Scheduled task (logon/boot)                                                                                                   
+Automatic-Device-Join                                                     Scheduled task (logon/boot) %SystemRoot%\System32\dsregcmd.exe $(Arg0) $(Arg1) $(Arg2)                                        
+Recovery-Check                                                            Scheduled task (logon/boot) %SystemRoot%\System32\dsregcmd.exe /checkrecovery                                                 
+
+
+
+Duration   : 1s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+----- Windows PowerShell 5.1
+﻿==============================================================================
+WindowsMaintenancePack / Get-StartupInventory
+==============================================================================
+PowerShell : 5.1.26100.34029
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Get-StartupInventory.ps1
+Mode       : run
+Parameters : 
+
+
+Name                                                                      Source                      Command                                                                                           
+----                                                                      ------                      -------                                                                                           
+AzureArcSetup                                                             HKLM Run                    C:\Windows\AzureArcSetup\Systray\AzureArcSysTray.exe                                              
+SecurityHealth                                                            HKLM Run                    C:\Windows\system32\SecurityHealthSystray.exe                                                     
+Service Fabric Local Cluster Manager.lnk                                  Startup folder (all users)  C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp\Service Fabric Local Cluster         
+                                                                                                      Manager.lnk                                                                                       
+MicrosoftEdgeUpdateBrowserReplacementTask                                 Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe /browserreplacement           
+MicrosoftEdgeUpdateTaskMachineCore{386EB828-4B9D-4E98-A4F6-79C7C2A84FCA}  Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe /c                            
+primer                                                                    Scheduled task (logon/boot) C:\ProgramData\GitHub\Primer\primer.exe                                                           
+GoogleUpdaterTaskSystem159.0.8140.0{42715102-4209-4064-950A-013C35159F18} Scheduled task (logon/boot) "C:\Program Files (x86)\Google\GoogleUpdater\159.0.8140.0\updater.exe" --wake --system            
+UpdateConfiguration_S-1-5-21-1326781838-1725453237-3268527573-1000        Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft Visual Studio\Installer\resources\app\ServiceHub\Services\Microso
+                                                                                                      ft.VisualStudio.Setup.Service\VSIXConfigurationUpdater.exe                                        
+UpdateConfiguration_S-1-5-21-1326781838-1725453237-3268527573-500         Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft Visual Studio\Installer\resources\app\ServiceHub\Services\Microso
+                                                                                                      ft.VisualStudio.Setup.Service\VSIXConfigurationUpdater.exe                                        
+Server Initial Configuration Task                                         Scheduled task (logon/boot) %windir%\system32\srvinitconfig.exe /disableconfigtask                                            
+AD RMS Rights Policy Template Management (Automated)                      Scheduled task (logon/boot)                                                                                                   
+AD RMS Rights Policy Template Management (Manual)                         Scheduled task (logon/boot)                                                                                                   
+VerifiedPublisherCertStoreCheck                                           Scheduled task (logon/boot) %windir%\system32\appidcertstorecheck.exe                                                         
+Pre-staged app cleanup                                                    Scheduled task (logon/boot) %windir%\system32\rundll32.exe                                                                    
+                                                                                                      %windir%\system32\AppxDeploymentClient.dll,AppxPreStageCleanupRunTask                             
+Proxy                                                                     Scheduled task (logon/boot) %windir%\system32\rundll32.exe /d acproxy.dll,PerformAutochkOperations                            
+KeyPreGenTask                                                             Scheduled task (logon/boot)                                                                                                   
+SystemTask                                                                Scheduled task (logon/boot)                                                                                                   
+UserTask                                                                  Scheduled task (logon/boot)                                                                                                   
+License Validation                                                        Scheduled task (logon/boot) %SystemRoot%\system32\ClipUp.exe -p -s -o                                                         
+Data Integrity Check And Scan                                             Scheduled task (logon/boot)                                                                                                   
+Device User                                                               Scheduled task (logon/boot) %windir%\system32\devicecensus.exe UserCxt                                                        
+Driver Recovery on Reboot                                                 Scheduled task (logon/boot)                                                                                                   
+RegisterUserDevice                                                        Scheduled task (logon/boot)                                                                                                   
+DirectXDatabaseUpdater                                                    Scheduled task (logon/boot) %windir%\system32\directxdatabaseupdater.exe                                                      
+DXGIAdapterCache                                                          Scheduled task (logon/boot) %windir%\system32\dxgiadaptercache.exe                                                            
+Microsoft-Windows-DiskDiagnosticResolver                                  Scheduled task (logon/boot) %windir%\system32\DFDWiz.exe                                                                      
+ExploitGuard MDM policy Refresh                                           Scheduled task (logon/boot)                                                                                                   
+Monitoring                                                                Scheduled task (logon/boot) %systemroot%\system32\cmd.exe /d /c %systemroot%\system32\hpatchmonTask.cmd                       
+SmartRetry                                                                Scheduled task (logon/boot)                                                                                                   
+Synchronize Language Settings                                             Scheduled task (logon/boot)                                                                                                   
+Installation                                                              Scheduled task (logon/boot)                                                                                                   
+ReconcileLanguageResources                                                Scheduled task (logon/boot)                                                                                                   
+RemediateHardwareChange                                                   Scheduled task (logon/boot)                                                                                                   
+Logon                                                                     Scheduled task (logon/boot) %windir%\system32\ProvTool.exe /turn 5 /source LogonIdleTask                                      
+MdmDiagnosticsCleanup                                                     Scheduled task (logon/boot) %windir%\system32\MdmDiagnosticsTool.exe /clean                                                   
+Retry                                                                     Scheduled task (logon/boot) %windir%\system32\ProvTool.exe /turn 5 /source ProvRetryTask                                      
+RunOnReboot                                                               Scheduled task (logon/boot) %windir%\system32\ProvTool.exe /turn 5 /source ContinueSessionTask                                
+SystemSoundsService                                                       Scheduled task (logon/boot)                                                                                                   
+NcsiIdentifyUserProxies                                                   Scheduled task (logon/boot)                                                                                                   
+SDN Diagnostics Task                                                      Scheduled task (logon/boot) %windir%\System32\SDNDiagnosticsTask.exe                                                          
+Logon Synchronization                                                     Scheduled task (logon/boot)                                                                                                   
+Secure-Boot-Update                                                        Scheduled task (logon/boot)                                                                                                   
+Server Manager Performance Monitor                                        Scheduled task (logon/boot) %systemroot%\system32\rundll32.exe %systemroot%\system32\pla.dll,PlaHost "Server Manager          
+                                                                                                      Performance Monitor" "$(Arg0)"                                                                    
+Device Install Reboot Required                                            Scheduled task (logon/boot)                                                                                                   
+LoginCheck                                                                Scheduled task (logon/boot) %windir%\system32\sc.exe start pushtoinstall login                                                
+ServerManager                                                             Scheduled task (logon/boot) %windir%\system32\ServerManagerLauncher.exe                                                       
+Configuration                                                             Scheduled task (logon/boot) %systemroot%\system32\cmd.exe /d /c %systemroot%\system32\silcollector.cmd configure              
+SvcRestartTaskLogon                                                       Scheduled task (logon/boot)                                                                                                   
+SpaceAgentTask                                                            Scheduled task (logon/boot) %windir%\system32\SpaceAgent.exe                                                                  
+SpaceManagerTask                                                          Scheduled task (logon/boot) %windir%\system32\spaceman.exe /Work                                                              
+MsCtfMonitor                                                              Scheduled task (logon/boot)                                                                                                   
+QueueReporting                                                            Scheduled task (logon/boot) %windir%\system32\wermgr.exe -upload                                                              
+InitialConfiguration                                                      Scheduled task (logon/boot)                                                                                                   
+Calibration Loader                                                        Scheduled task (logon/boot)                                                                                                   
+CacheTask                                                                 Scheduled task (logon/boot)                                                                                                   
+Work Folders Logon Synchronization                                        Scheduled task (logon/boot)                                                                                                   
+Work Folders Maintenance Work                                             Scheduled task (logon/boot)                                                                                                   
+Automatic-Device-Join                                                     Scheduled task (logon/boot) %SystemRoot%\System32\dsregcmd.exe $(Arg0) $(Arg1) $(Arg2)                                        
+Recovery-Check                                                            Scheduled task (logon/boot) %SystemRoot%\System32\dsregcmd.exe /checkrecovery                                                 
+
+
+
+  59 startup item(s)
+
+Name                                                                      Source                      Command                                                                                           
+----                                                                      ------                      -------                                                                                           
+AzureArcSetup                                                             HKLM Run                    C:\Windows\AzureArcSetup\Systray\AzureArcSysTray.exe                                              
+SecurityHealth                                                            HKLM Run                    C:\Windows\system32\SecurityHealthSystray.exe                                                     
+Service Fabric Local Cluster Manager.lnk                                  Startup folder (all users)  C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp\Service Fabric Local Cluster Manag...
+MicrosoftEdgeUpdateBrowserReplacementTask                                 Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe /browserreplacement           
+MicrosoftEdgeUpdateTaskMachineCore{386EB828-4B9D-4E98-A4F6-79C7C2A84FCA}  Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft\EdgeUpdate\MicrosoftEdgeUpdate.exe /c                            
+primer                                                                    Scheduled task (logon/boot) C:\ProgramData\GitHub\Primer\primer.exe                                                           
+GoogleUpdaterTaskSystem159.0.8140.0{42715102-4209-4064-950A-013C35159F18} Scheduled task (logon/boot) "C:\Program Files (x86)\Google\GoogleUpdater\159.0.8140.0\updater.exe" --wake --system            
+UpdateConfiguration_S-1-5-21-1326781838-1725453237-3268527573-1000        Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft Visual Studio\Installer\resources\app\ServiceHub\Services\Micr...
+UpdateConfiguration_S-1-5-21-1326781838-1725453237-3268527573-500         Scheduled task (logon/boot) C:\Program Files (x86)\Microsoft Visual Studio\Installer\resources\app\ServiceHub\Services\Micr...
+Server Initial Configuration Task                                         Scheduled task (logon/boot) %windir%\system32\srvinitconfig.exe /disableconfigtask                                            
+AD RMS Rights Policy Template Management (Automated)                      Scheduled task (logon/boot)                                                                                                   
+AD RMS Rights Policy Template Management (Manual)                         Scheduled task (logon/boot)                                                                                                   
+VerifiedPublisherCertStoreCheck                                           Scheduled task (logon/boot) %windir%\system32\appidcertstorecheck.exe                                                         
+Pre-staged app cleanup                                                    Scheduled task (logon/boot) %windir%\system32\rundll32.exe %windir%\system32\AppxDeploymentClient.dll,AppxPreStageCleanupRu...
+Proxy                                                                     Scheduled task (logon/boot) %windir%\system32\rundll32.exe /d acproxy.dll,PerformAutochkOperations                            
+KeyPreGenTask                                                             Scheduled task (logon/boot)                                                                                                   
+SystemTask                                                                Scheduled task (logon/boot)                                                                                                   
+UserTask                                                                  Scheduled task (logon/boot)                                                                                                   
+License Validation                                                        Scheduled task (logon/boot) %SystemRoot%\system32\ClipUp.exe -p -s -o                                                         
+Data Integrity Check And Scan                                             Scheduled task (logon/boot)                                                                                                   
+Device User                                                               Scheduled task (logon/boot) %windir%\system32\devicecensus.exe UserCxt                                                        
+Driver Recovery on Reboot                                                 Scheduled task (logon/boot)                                                                                                   
+RegisterUserDevice                                                        Scheduled task (logon/boot)                                                                                                   
+DirectXDatabaseUpdater                                                    Scheduled task (logon/boot) %windir%\system32\directxdatabaseupdater.exe                                                      
+DXGIAdapterCache                                                          Scheduled task (logon/boot) %windir%\system32\dxgiadaptercache.exe                                                            
+Microsoft-Windows-DiskDiagnosticResolver                                  Scheduled task (logon/boot) %windir%\system32\DFDWiz.exe                                                                      
+ExploitGuard MDM policy Refresh                                           Scheduled task (logon/boot)                                                                                                   
+Monitoring                                                                Scheduled task (logon/boot) %systemroot%\system32\cmd.exe /d /c %systemroot%\system32\hpatchmonTask.cmd                       
+SmartRetry                                                                Scheduled task (logon/boot)                                                                                                   
+Synchronize Language Settings                                             Scheduled task (logon/boot)                                                                                                   
+Installation                                                              Scheduled task (logon/boot)                                                                                                   
+ReconcileLanguageResources                                                Scheduled task (logon/boot)                                                                                                   
+RemediateHardwareChange                                                   Scheduled task (logon/boot)                                                                                                   
+Logon                                                                     Scheduled task (logon/boot) %windir%\system32\ProvTool.exe /turn 5 /source LogonIdleTask                                      
+MdmDiagnosticsCleanup                                                     Scheduled task (logon/boot) %windir%\system32\MdmDiagnosticsTool.exe /clean                                                   
+Retry                                                                     Scheduled task (logon/boot) %windir%\system32\ProvTool.exe /turn 5 /source ProvRetryTask                                      
+RunOnReboot                                                               Scheduled task (logon/boot) %windir%\system32\ProvTool.exe /turn 5 /source ContinueSessionTask                                
+SystemSoundsService                                                       Scheduled task (logon/boot)                                                                                                   
+NcsiIdentifyUserProxies                                                   Scheduled task (logon/boot)                                                                                                   
+SDN Diagnostics Task                                                      Scheduled task (logon/boot) %windir%\System32\SDNDiagnosticsTask.exe                                                          
+Logon Synchronization                                                     Scheduled task (logon/boot)                                                                                                   
+Secure-Boot-Update                                                        Scheduled task (logon/boot)                                                                                                   
+Server Manager Performance Monitor                                        Scheduled task (logon/boot) %systemroot%\system32\rundll32.exe %systemroot%\system32\pla.dll,PlaHost "Server Manager Perfor...
+Device Install Reboot Required                                            Scheduled task (logon/boot)                                                                                                   
+LoginCheck                                                                Scheduled task (logon/boot) %windir%\system32\sc.exe start pushtoinstall login                                                
+ServerManager                                                             Scheduled task (logon/boot) %windir%\system32\ServerManagerLauncher.exe                                                       
+Configuration                                                             Scheduled task (logon/boot) %systemroot%\system32\cmd.exe /d /c %systemroot%\system32\silcollector.cmd configure              
+SvcRestartTaskLogon                                                       Scheduled task (logon/boot)                                                                                                   
+SpaceAgentTask                                                            Scheduled task (logon/boot) %windir%\system32\SpaceAgent.exe                                                                  
+SpaceManagerTask                                                          Scheduled task (logon/boot) %windir%\system32\spaceman.exe /Work                                                              
+MsCtfMonitor                                                              Scheduled task (logon/boot)                                                                                                   
+QueueReporting                                                            Scheduled task (logon/boot) %windir%\system32\wermgr.exe -upload                                                              
+InitialConfiguration                                                      Scheduled task (logon/boot)                                                                                                   
+Calibration Loader                                                        Scheduled task (logon/boot)                                                                                                   
+CacheTask                                                                 Scheduled task (logon/boot)                                                                                                   
+Work Folders Logon Synchronization                                        Scheduled task (logon/boot)                                                                                                   
+Work Folders Maintenance Work                                             Scheduled task (logon/boot)                                                                                                   
+Automatic-Device-Join                                                     Scheduled task (logon/boot) %SystemRoot%\System32\dsregcmd.exe $(Arg0) $(Arg1) $(Arg2)                                        
+Recovery-Check                                                            Scheduled task (logon/boot) %SystemRoot%\System32\dsregcmd.exe /checkrecovery                                                 
+
+
+
+
+Duration   : 1s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+
+############################ Get-SystemHealthReport ############################
+----- PowerShell 7
+==============================================================================
+WindowsMaintenancePack / Get-SystemHealthReport
+==============================================================================
+PowerShell : 7.6.11
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Get-SystemHealthReport.ps1
+Mode       : run
+Parameters : -TopProcesses 3
+
+
+  runnervm8z2it  Microsoft Windows Server 2025 Datacenter
+  Up 0 days   CPU 7%   RAM 30% used (5.6 GB free of 8 GB)
+
+  Disks
+
+Drive SizeGB FreeGB FreePct Label
+----- ------ ------ ------- -----
+C:    149.90  26.00   17.00 Windows
+D:    110.00 109.90  100.00 Temp
+
+
+  Top 3 processes by memory
+
+Process                     MemoryMB  Pid
+-------                     --------  ---
+explorer.exe                  158.00 7508
+StartMenuExperienceHost.exe   129.00 8016
+SearchHost.exe                109.00 8012
+
+
+
+ComputerName  : runnervm8z2it
+OS            : Microsoft Windows Server 2025 Datacenter
+Version       : 10.0.26100
+LastBoot      : 12/24/2026 3:34:49 PM
+UptimeDays    : 0
+CPULoadPct    : 7
+RAMTotalGB    : 8
+RAMFreeGB     : 5.6
+RAMUsedPct    : 30
+LowestDiskPct : 17
+CollectedAt   : 12/24/2026 3:42:35 PM
+
+
+
+Duration   : 2s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+----- Windows PowerShell 5.1
+﻿==============================================================================
+WindowsMaintenancePack / Get-SystemHealthReport
+==============================================================================
+PowerShell : 5.1.26100.34029
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Get-SystemHealthReport.ps1
+Mode       : run
+Parameters : -TopProcesses 3
+
+
+  runnervm8z2it  Microsoft Windows Server 2025 Datacenter
+  Up 0 days   CPU 7%   RAM 30% used (5.6 GB free of 8 GB)
+
+  Disks
+
+Drive SizeGB FreeGB FreePct Label  
+----- ------ ------ ------- -----  
+C:     149.9     26      17 Windows
+D:       110  109.9     100 Temp   
+
+
+
+  Top 3 processes by memory
+
+Process                     MemoryMB  Pid
+-------                     --------  ---
+explorer.exe                     158 7508
+StartMenuExperienceHost.exe      129 8016
+SearchHost.exe                   109 8012
+
+
+
+
+
+ComputerName  : runnervm8z2it
+OS            : Microsoft Windows Server 2025 Datacenter
+Version       : 10.0.26100
+LastBoot      : 12/24/2026 3:34:49 PM
+UptimeDays    : 0
+CPULoadPct    : 7
+RAMTotalGB    : 8
+RAMFreeGB     : 5.6
+RAMUsedPct    : 30
+LowestDiskPct : 17
+CollectedAt   : 12/24/2026 3:42:40 PM
+
+
+
+
+
+Duration   : 2s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+
+############################ Get-UpdateStatus ############################
+----- PowerShell 7
+==============================================================================
+WindowsMaintenancePack / Get-UpdateStatus
+==============================================================================
+PowerShell : 7.6.11
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Get-UpdateStatus.ps1
+Mode       : run
+Parameters : -Days 30
+
+  Microsoft Windows Server 2025 Datacenter  build 10.0.26100
+  Last boot: 12/24/2026 3:37:10 PM
+  Updates installed in the last 30 days: 3
+
+HotFixID  Description     InstalledOn           InstalledBy
+--------  -----------     -----------           -----------
+KB5137282 Update          12/9/2026 12:00:00 AM 
+KB5143580 Security Update 12/9/2026 12:00:00 AM 
+KB5134634 Security Update 12/9/2026 12:00:00 AM 
+
+
+
+ComputerName       : runnervm8z2it
+OS                 : Microsoft Windows Server 2025 Datacenter
+Build              : 10.0.26100
+LastBoot           : 12/24/2026 3:37:10 PM
+InstalledLastNDays : 3
+PendingUpdates     : 
+CheckedAt          : 12/24/2026 3:42:35 PM
+
+
+
+Duration   : 2s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+----- Windows PowerShell 5.1
+﻿==============================================================================
+WindowsMaintenancePack / Get-UpdateStatus
+==============================================================================
+PowerShell : 5.1.26100.34029
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Get-UpdateStatus.ps1
+Mode       : run
+Parameters : -Days 30
+
+  Microsoft Windows Server 2025 Datacenter  build 10.0.26100
+  Last boot: 12/24/2026 3:37:10 PM
+  Updates installed in the last 30 days: 3
+
+HotFixID  Description     InstalledOn           InstalledBy
+--------  -----------     -----------           -----------
+KB5134634 Security Update 12/9/2026 12:00:00 AM            
+KB5143580 Security Update 12/9/2026 12:00:00 AM            
+KB5137282 Update          12/9/2026 12:00:00 AM            
+
+
+
+
+
+ComputerName       : runnervm8z2it
+OS                 : Microsoft Windows Server 2025 Datacenter
+Build              : 10.0.26100
+LastBoot           : 12/24/2026 3:37:10 PM
+InstalledLastNDays : 3
+PendingUpdates     : 
+CheckedAt          : 12/24/2026 3:42:41 PM
+
+
+
+
+
+Duration   : 2s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+
+############################ New-SupportBundle ############################
+----- PowerShell 7
+==============================================================================
+WindowsMaintenancePack / New-SupportBundle
+==============================================================================
+PowerShell : 7.6.11
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\New-SupportBundle.ps1
+Mode       : run
+Parameters : -Hours 24
+
+  Building bundle in C:\Users\runneradmin\Desktop\SupportBundle\runnervm8z2it-20261224-1542
+  Bundle ready: C:\Users\runneradmin\Desktop\SupportBundle\runnervm8z2it-20261224-1542.zip (0 MB)
+
+ComputerName  BundlePath                                                                 SizeMB CreatedAt
+------------  ----------                                                                 ------ ---------
+runnervm8z2it C:\Users\runneradmin\Desktop\SupportBundle\runnervm8z2it-20261224-1542.zip   0.00 12/24/2026 3:43:03 PM
+
+
+
+Duration   : 13s
+Exit code  : 0
+Errors     : 0
+Result     : PASS
+----- Windows PowerShell 5.1
+﻿==============================================================================
+WindowsMaintenancePack / New-SupportBundle
+==============================================================================
+PowerShell : 5.1.26100.34029
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\New-SupportBundle.ps1
+Mode       : run
+Parameters : -Hours 24
+
+  Building bundle in C:\Users\runneradmin\Desktop\SupportBundle\runnervm8z2it-20261224-1543
+  Bundle ready: C:\Users\runneradmin\Desktop\SupportBundle\runnervm8z2it-20261224-1543.zip (0 MB)
+
+ComputerName  BundlePath                                                                 SizeMB CreatedAt            
+------------  ----------                                                                 ------ ---------            
+runnervm8z2it C:\Users\runneradmin\Desktop\SupportBundle\runnervm8z2it-20261224-1543.zip      0 12/24/2026 3:43:17 PM
+
+
+
+
+Duration   : 10s
+Exit code  : 0
+Errors     : 0
+Result     : PASS
+
+############################ Repair-StoppedService ############################
+----- PowerShell 7
+==============================================================================
+WindowsMaintenancePack / Repair-StoppedService
+==============================================================================
+PowerShell : 7.6.11
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Repair-StoppedService.ps1
+Mode       : whatif
+Parameters : -WhatIf True
+
+  69 automatic service(s) checked, 2 not running
+
+Name       DisplayName                                PreviousStatus Action FinalStatus Error
+----       -----------                                -------------- ------ ----------- -----
+edgeupdate Microsoft Edge Update Service (edgeupdate)        Stopped None       Stopped 
+sppsvc     Software Protection                               Stopped None       Stopped 
+
+
+
+Name           : edgeupdate
+DisplayName    : Microsoft Edge Update Service (edgeupdate)
+PreviousStatus : Stopped
+Action         : None
+FinalStatus    : Stopped
+Error          : 
+
+Name           : sppsvc
+DisplayName    : Software Protection
+PreviousStatus : Stopped
+Action         : None
+FinalStatus    : Stopped
+Error          : 
+
+
+
+Duration   : 3s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+----- Windows PowerShell 5.1
+﻿==============================================================================
+WindowsMaintenancePack / Repair-StoppedService
+==============================================================================
+PowerShell : 5.1.26100.34029
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Repair-StoppedService.ps1
+Mode       : whatif
+Parameters : -WhatIf True
+
+  69 automatic service(s) checked, 2 not running
+
+Name       DisplayName                                PreviousStatus Action FinalStatus Error
+----       -----------                                -------------- ------ ----------- -----
+edgeupdate Microsoft Edge Update Service (edgeupdate)        Stopped None       Stopped      
+sppsvc     Software Protection                               Stopped None       Stopped      
+
+
+
+
+
+Name           : edgeupdate
+DisplayName    : Microsoft Edge Update Service (edgeupdate)
+PreviousStatus : Stopped
+Action         : None
+FinalStatus    : Stopped
+Error          : 
+
+Name           : sppsvc
+DisplayName    : Software Protection
+PreviousStatus : Stopped
+Action         : None
+FinalStatus    : Stopped
+Error          : 
+
+
+
+
+
+Duration   : 0s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+
+############################ Test-Environment ############################
+----- PowerShell 7
+==============================================================================
+WindowsMaintenancePack / Test-Environment
+==============================================================================
+PowerShell : 7.6.11
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Test-Environment.ps1
+Mode       : run
+Parameters : 
+
+
+Check                   Status Detail                            Fix
+-----                   ------ ------                            ---
+PowerShell 5.1 or later PASS   7.6.11                            
+Running on Windows      PASS   Microsoft Windows NT 10.0.26100.0 
+Elevated session        PASS   Administrator                     
+Execution policy        PASS   RemoteSigned                      
+
+
+  4 passed, 0 warning(s), 0 failed
+
+
+Duration   : 1s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+----- Windows PowerShell 5.1
+﻿==============================================================================
+WindowsMaintenancePack / Test-Environment
+==============================================================================
+PowerShell : 5.1.26100.34029
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Test-Environment.ps1
+Mode       : run
+Parameters : 
+
+
+Check                   Status Detail                            Fix
+-----                   ------ ------                            ---
+PowerShell 5.1 or later PASS   5.1.26100.34029                      
+Running on Windows      PASS   Microsoft Windows NT 10.0.26100.0    
+Elevated session        PASS   Administrator                        
+Execution policy        PASS   Unrestricted                         
+
+
+
+  4 passed, 0 warning(s), 0 failed
+
+
+Duration   : 0s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+
+############################ Test-NetworkPath ############################
+----- PowerShell 7
+==============================================================================
+WindowsMaintenancePack / Test-NetworkPath
+==============================================================================
+PowerShell : 7.6.11
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Test-NetworkPath.ps1
+Mode       : run
+Parameters : -Port 443 -Target github.com
+
+
+  Local configuration
+    Ethernet 3: 10.1.0.17  gateway 10.1.0.1
+
+
+Target     DnsOk Address      DnsMs PingOk PingMs Port PortOpen PortMs Note
+------     ----- -------      ----- ------ ------ ---- -------- ------ ----
+github.com  True 140.82.114.4    20   True      0                      
+github.com  True 140.82.114.4    20   True      0 443  True     19     
+
+
+
+Target   : github.com
+DnsOk    : True
+Address  : 140.82.114.4
+DnsMs    : 20
+PingOk   : True
+PingMs   : 0
+Port     : 
+PortOpen : 
+PortMs   : 
+Note     : 
+
+Target   : github.com
+DnsOk    : True
+Address  : 140.82.114.4
+DnsMs    : 20
+PingOk   : True
+PingMs   : 0
+Port     : 443
+PortOpen : True
+PortMs   : 19
+Note     : 
+
+
+
+Duration   : 14s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+----- Windows PowerShell 5.1
+﻿==============================================================================
+WindowsMaintenancePack / Test-NetworkPath
+==============================================================================
+PowerShell : 5.1.26100.34029
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Test-NetworkPath.ps1
+Mode       : run
+Parameters : -Target github.com -Port 443
+
+
+  Local configuration
+    Ethernet 3: 10.1.0.17  gateway 10.1.0.1
+
+
+Target     DnsOk Address      DnsMs PingOk PingMs Port PortOpen PortMs Note
+------     ----- -------      ----- ------ ------ ---- -------- ------ ----
+github.com  True 140.82.114.4    15  False                                 
+github.com  True 140.82.114.4    15  False        443  True     37         
+
+
+
+
+
+Target   : github.com
+DnsOk    : True
+Address  : 140.82.114.4
+DnsMs    : 15
+PingOk   : False
+PingMs   : 
+Port     : 
+PortOpen : 
+PortMs   : 
+Note     : 
+
+Target   : github.com
+DnsOk    : True
+Address  : 140.82.114.4
+DnsMs    : 15
+PingOk   : False
+PingMs   : 
+Port     : 443
+PortOpen : True
+PortMs   : 37
+Note     : 
+
+
+
+
+
+Duration   : 7s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+
+############################ Test-PendingReboot ############################
+----- PowerShell 7
+==============================================================================
+WindowsMaintenancePack / Test-PendingReboot
+==============================================================================
+PowerShell : 7.6.11
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Test-PendingReboot.ps1
+Mode       : run
+Parameters : 
+
+  runnervm8z2it: no pending reboot
+
+ComputerName    : runnervm8z2it
+IsPendingReboot : False
+ReasonCount     : 0
+Reasons         : 
+CheckedAt       : 12/24/2026 3:42:33 PM
+
+
+
+Duration   : 0s
+Exit code  : 
+Errors     : 0
+Result     : PASS
+----- Windows PowerShell 5.1
+﻿==============================================================================
+WindowsMaintenancePack / Test-PendingReboot
+==============================================================================
+PowerShell : 5.1.26100.34029
+Machine    : runnervm8z2it
+Path       : D:\a\itopskit\itopskit\packs\WindowsMaintenancePack\scripts\Test-PendingReboot.ps1
+Mode       : run
+Parameters : 
+
+  runnervm8z2it: no pending reboot
+
+
+ComputerName    : runnervm8z2it
+IsPendingReboot : False
+ReasonCount     : 0
+Reasons         : 
+CheckedAt       : 12/24/2026 3:42:36 PM
+
+
+
+
+
+Duration   : 0s
+Exit code  : 
+Errors     : 0
+Result     : PASS

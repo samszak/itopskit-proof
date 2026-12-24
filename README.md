@@ -34,6 +34,18 @@ and dispatch the workflow: it will run them exactly as it ran the originals.
 password for the domain controller the workflow builds for about forty minutes on a runner and then
 throws away, and it is the only credential in this repository. It unlocks nothing that still exists.
 
+## The Windows Maintenance Pack, same idea
+
+`docs/windows-maintenance-pack-run.txt` is the other pack, run on a real Windows Server 2025 runner on
+24 December 2026: every one of its 13 scripts under PowerShell 7.6 and again under Windows PowerShell
+5.1, 26 runs, 26 passing. The reports and the scripts that only read ran as they are; the three that
+change the machine ran with `-WhatIf`. The harness for it is `.github/workflows/real-windows-test.yml`
+in this repository, and it expects the pack at `packs/WindowsMaintenancePack/scripts/`.
+
+That run found a real bug too: `Test-Environment.ps1` reported "Running on Windows: FAIL" under
+Windows PowerShell 5.1, because it asked `$IsWindows`, which only exists in PowerShell 7, and PowerShell
+reads `-and` and `-or` left to right. It asks the operating system now. Fixed in 1.1.1 and re-tested.
+
 ## What the run does not prove
 
 - The five change scripts ran with `-WhatIf`. They planned their changes, printed them and logged them,
