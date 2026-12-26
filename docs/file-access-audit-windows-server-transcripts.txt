@@ -1,0 +1,194 @@
+ITOpsKit - File Server Access Audit
+Live test transcripts, Windows Server 2025
+
+Run: GitHub Actions run 51943389274, 26 December 2026
+Repository: github.com/samszak/itopskit-file-access-audit (private)
+Runner: Windows Server 2025 (build 26100)
+Editions: Windows PowerShell 5.1.26100.34029 and PowerShell 7
+
+Result: 25 checks passed, 0 failed, on both editions.
+
+What the test does: builds a lab on the runner (four folders, two local groups,
+two local users, four SMB shares, one share open to Everyone, one folder
+restricted to a single group, one folder carrying an access rule for a SID that
+does not exist), then runs every script in the pack and checks the output,
+including that the report is written and that the process exits with code 2
+because a High finding exists.
+
+The same test also passed on Windows Server 2022 (build 20348) in the same run.
+The two transcripts below are unedited runner transcripts.
+
+================================================================================
+TRANSCRIPT 1: Windows Server 2025, Windows PowerShell 5.1
+================================================================================
+
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261226114910
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\4f59ea04-0925-4e6a-9651-1d252f7c625a.ps1'
+Process ID: 5324
+PSVersion: 5.1.26100.34029
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.34029
+BuildVersion: 10.0.26100.34029
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\a\itopskit-file-access-audit\itopskit-file-access-audit\docs\windows-5.1-transcript.txt
+ITOpsKit File Server Access Audit - test run
+PowerShell 5.1.26100.34029 on runnervm8z2it
+----------------------------------------------------------------------
+2026-12-26 11:49:16 [INFO] Collecting SMB shares from runnervm8z2it
+2026-12-26 11:49:18 [OK] 8 share(s) found on runnervm8z2it
+2026-12-26 11:49:18 [INFO] CSV written to C:\ITOpsKitLab\audit-output\shares.csv
+PASS  share inventory returns the four lab shares
+PASS  share inventory exposes the share-level ACL text
+2026-12-26 11:49:18 [INFO] Scanning NTFS permissions: C:\ITOpsKitLab\Public (depth 1)
+2026-12-26 11:49:18 [OK] 3 access rule(s) collected
+2026-12-26 11:49:18 [INFO] CSV written to C:\ITOpsKitLab\audit-output\acl-public.csv
+PASS  ACL report reads the public share root
+PASS  ACL report flags Everyone as a broad principal
+PASS  ACL report records the write right for Everyone
+2026-12-26 11:49:18 [INFO] Scanning NTFS permissions: C:\ITOpsKitLab\Projects\2026 (depth 0)
+2026-12-26 11:49:18 [OK] 7 access rule(s) collected
+PASS  ACL report marks the deleted-account SID as unresolved
+2026-12-26 11:49:19 [OK] 24 finding(s) across 8 share(s)
+PASS  findings include FS-001 High (broad write at share level)
+PASS  findings include FS-002 High (broad write at NTFS root)
+PASS  findings leave the restricted Finance share without a High
+2026-12-26 11:49:19 [INFO] Identity: runnervm8z2it\lab.analyst (S-1-5-21-1326781838-1725453237-3268527573-1005)
+2026-12-26 11:49:20 [INFO] Groups expanded from: local groups (recursive) (7 SIDs)
+PASS  effective access resolves the share name
+PASS  effective access grants Modify through the Finance group
+PASS  effective access reports where the permission came from
+2026-12-26 11:49:20 [INFO] Identity: runnervm8z2it\lab.analyst (S-1-5-21-1326781838-1725453237-3268527573-1005)
+2026-12-26 11:49:21 [INFO] Groups expanded from: local groups (recursive) (7 SIDs)
+PASS  effective access denies the Finance user on the HR share
+2026-12-26 11:49:21 [INFO] ITOpsKit File Server Access Audit 1.0.0 - target runnervm8z2it
+2026-12-26 11:49:21 [INFO] Output folder: C:\ITOpsKitLab\audit-output
+2026-12-26 11:49:21 [INFO] Collecting SMB shares from runnervm8z2it
+2026-12-26 11:49:22 [OK] 4 share(s) found on runnervm8z2it
+2026-12-26 11:49:22 [OK] 12 finding(s) across 4 share(s)
+2026-12-26 11:49:22 [INFO] Scanning NTFS permissions: C:\ITOpsKitLab\Finance (depth 1)
+2026-12-26 11:49:22 [OK] 3 access rule(s) collected
+2026-12-26 11:49:22 [INFO] Scanning NTFS permissions: C:\ITOpsKitLab\HR (depth 1)
+2026-12-26 11:49:22 [OK] 3 access rule(s) collected
+2026-12-26 11:49:22 [INFO] Scanning NTFS permissions: C:\ITOpsKitLab\Projects (depth 1)
+2026-12-26 11:49:23 [OK] 12 access rule(s) collected
+2026-12-26 11:49:23 [INFO] Scanning NTFS permissions: C:\ITOpsKitLab\Public (depth 1)
+2026-12-26 11:49:23 [OK] 3 access rule(s) collected
+2026-12-26 11:49:32 [OK] Report: C:\ITOpsKitLab\audit-output\report.html
+2026-12-26 11:49:32 [INFO] Shares 4 | ACL entries 21 | High 3 | Medium 1 | Low 8
+PASS  report run exits with code 2 when High findings exist
+PASS  report writes report.html
+PASS  report writes shares.csv
+PASS  report writes acl.csv
+PASS  report writes findings.csv
+PASS  report writes summary.json
+PASS  report HTML carries the findings table
+PASS  report HTML names the risky share
+PASS  report HTML carries the server name
+PASS  report HTML has no external resource references
+PASS  summary counts at least one High finding
+PASS  summary counts the shares reviewed
+----------------------------------------------------------------------
+RESULT: 25 passed, 0 failed
+EXIT CODE: 0
+**********************
+Windows PowerShell transcript end
+End time: 20261226114932
+**********************
+
+================================================================================
+TRANSCRIPT 2: Windows Server 2025, PowerShell 7
+================================================================================
+
+**********************
+PowerShell transcript start
+Start time: 20261226114932
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\c8be9886-07fc-4f43-b334-89700330244f.ps1'
+Process ID: 1784
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is D:\a\itopskit-file-access-audit\itopskit-file-access-audit\docs\pwsh-7-transcript.txt
+ITOpsKit File Server Access Audit - test run
+PowerShell 7.6.11 on runnervm8z2it
+----------------------------------------------------------------------
+2026-12-26 11:49:35 [INFO] Collecting SMB shares from runnervm8z2it
+2026-12-26 11:49:35 [OK] 8 share(s) found on runnervm8z2it
+2026-12-26 11:49:35 [INFO] CSV written to C:\ITOpsKitLab\audit-output\shares.csv
+PASS  share inventory returns the four lab shares
+PASS  share inventory exposes the share-level ACL text
+2026-12-26 11:49:35 [INFO] Scanning NTFS permissions: C:\ITOpsKitLab\Public (depth 1)
+2026-12-26 11:49:35 [OK] 3 access rule(s) collected
+2026-12-26 11:49:35 [INFO] CSV written to C:\ITOpsKitLab\audit-output\acl-public.csv
+PASS  ACL report reads the public share root
+PASS  ACL report flags Everyone as a broad principal
+PASS  ACL report records the write right for Everyone
+2026-12-26 11:49:36 [INFO] Scanning NTFS permissions: C:\ITOpsKitLab\Projects\2026 (depth 0)
+2026-12-26 11:49:36 [OK] 7 access rule(s) collected
+PASS  ACL report marks the deleted-account SID as unresolved
+2026-12-26 11:49:36 [OK] 24 finding(s) across 8 share(s)
+PASS  findings include FS-001 High (broad write at share level)
+PASS  findings include FS-002 High (broad write at NTFS root)
+PASS  findings leave the restricted Finance share without a High
+2026-12-26 11:49:36 [INFO] Identity: runnervm8z2it\lab.analyst (S-1-5-21-1326781838-1725453237-3268527573-1005)
+2026-12-26 11:49:37 [INFO] Groups expanded from: local groups (recursive) (7 SIDs)
+PASS  effective access resolves the share name
+PASS  effective access grants Modify through the Finance group
+PASS  effective access reports where the permission came from
+2026-12-26 11:49:37 [INFO] Identity: runnervm8z2it\lab.analyst (S-1-5-21-1326781838-1725453237-3268527573-1005)
+2026-12-26 11:49:38 [INFO] Groups expanded from: local groups (recursive) (7 SIDs)
+PASS  effective access denies the Finance user on the HR share
+2026-12-26 11:49:38 [INFO] ITOpsKit File Server Access Audit 1.0.0 - target runnervm8z2it
+2026-12-26 11:49:38 [INFO] Output folder: C:\ITOpsKitLab\audit-output
+2026-12-26 11:49:38 [INFO] Collecting SMB shares from runnervm8z2it
+2026-12-26 11:49:38 [OK] 4 share(s) found on runnervm8z2it
+2026-12-26 11:49:38 [OK] 12 finding(s) across 4 share(s)
+2026-12-26 11:49:38 [INFO] Scanning NTFS permissions: C:\ITOpsKitLab\Finance (depth 1)
+2026-12-26 11:49:38 [OK] 3 access rule(s) collected
+2026-12-26 11:49:38 [INFO] Scanning NTFS permissions: C:\ITOpsKitLab\HR (depth 1)
+2026-12-26 11:49:38 [OK] 3 access rule(s) collected
+2026-12-26 11:49:38 [INFO] Scanning NTFS permissions: C:\ITOpsKitLab\Projects (depth 1)
+2026-12-26 11:49:38 [OK] 12 access rule(s) collected
+2026-12-26 11:49:38 [INFO] Scanning NTFS permissions: C:\ITOpsKitLab\Public (depth 1)
+2026-12-26 11:49:38 [OK] 3 access rule(s) collected
+2026-12-26 11:49:39 [OK] Report: C:\ITOpsKitLab\audit-output\report.html
+2026-12-26 11:49:39 [INFO] Shares 4 | ACL entries 21 | High 3 | Medium 1 | Low 8
+PASS  report run exits with code 2 when High findings exist
+PASS  report writes report.html
+PASS  report writes shares.csv
+PASS  report writes acl.csv
+PASS  report writes findings.csv
+PASS  report writes summary.json
+PASS  report HTML carries the findings table
+PASS  report HTML names the risky share
+PASS  report HTML carries the server name
+PASS  report HTML has no external resource references
+PASS  summary counts at least one High finding
+PASS  summary counts the shares reviewed
+----------------------------------------------------------------------
+RESULT: 25 passed, 0 failed
+EXIT CODE: 0
+**********************
+PowerShell transcript end
+End time: 20261226114939
+**********************
