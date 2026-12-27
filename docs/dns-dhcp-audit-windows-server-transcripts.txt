@@ -1,0 +1,734 @@
+DHCP and DNS Reporting Pack - test transcripts
+============================================================
+
+Each run installs the DHCP Server and DNS Server roles on a real Windows Server,
+builds a lab with three scopes and six zones - a scope with no options, a scope
+whose gateway sits inside the pool, a scope that hands out a DNS server that does
+not exist, a zone with unsecured dynamic updates, a paused zone, scavenging off and
+no forwarders - then runs every script in the pack and asserts the results.
+
+Two Windows Server images, two PowerShell versions, same pack. All four runs
+report 70 passed, 0 failed.
+
+
+------------------------------------------------------------
+Windows Server 2025 - Windows PowerShell 5.1
+------------------------------------------------------------
+
+**********************
+Windows PowerShell transcript start
+Start time: 20261227075122
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\c4f1f714-5a1e-4c7f-8e9c-2d98b634c480.ps1'
+Process ID: 8008
+PSVersion: 5.1.26100.34029
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.34029
+BuildVersion: 10.0.26100.34029
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+ITOpsKit DHCP and DNS Reporting Pack - test run
+PowerShell 5.1.26100.34029 on runnervm8z2it
+----------------------------------------------------------------------
+[lab] Checking the DHCP and DNS roles
+[lab] Installing DHCP
+[lab] Installing DNS
+[lab] Removing previous lab scopes and zones
+PS>TerminatingError(Remove-DhcpServerv4Scope): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to get scope information for scope 10.20.1.0 on DHCP server runnervm8z2it."
+PS>TerminatingError(Remove-DhcpServerv4Scope): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to get scope information for scope 10.20.2.0 on DHCP server runnervm8z2it."
+PS>TerminatingError(Remove-DhcpServerv4Scope): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to get scope information for scope 10.20.3.0 on DHCP server runnervm8z2it."
+PS>TerminatingError(Remove-DnsServerZone): "The zone lab.local was not found on server runnervm8z2it."
+PS>TerminatingError(Remove-DnsServerZone): "The zone lab-paused.local was not found on server runnervm8z2it."
+PS>TerminatingError(Remove-DnsServerZone): "The zone 1.20.10.in-addr.arpa was not found on server runnervm8z2it."
+[lab] Creating DHCP scopes
+[lab] Creating DNS zones
+[lab] Setting the risky server and zone settings the review should catch
+WARNING: Zone(s) with aging enabled would not be scavenged on this server as the server scavenging setting has been turned off.
+WARNING: UseRootHint, TimeOut and EnableReordering values will not be used as server does not have any forwarders configured.
+[lab] Lab ready
+INFO  Reading DHCP server settings from 'runnervm8z2it'
+PS>TerminatingError(Get-DhcpServerInDC): "Failed to initialize directory service resources for domain ."
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-server.csv
+INFO  DHCP server 'runnervm8z2it': 3 scope(s), 1 binding(s), 0 failover relationship(s)
+PASS  DHCP server inventory returns a server object
+PASS  DHCP server inventory reads conflict detection
+PASS  DHCP server inventory lists scopes
+INFO  Reading DHCP scopes from 'runnervm8z2it'
+PS>TerminatingError(Get-DhcpServerInDC): "Failed to initialize directory service resources for domain ."
+INFO  Found 3 scope(s)
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-scopes.csv
+INFO  Read 3 scope(s) from 'runnervm8z2it'
+PASS  scope inventory returns every lab scope
+PASS  scope inventory reads the 12 day lease
+PASS  scope inventory reads the router option
+PASS  scope inventory reads the DNS server option
+PASS  scope inventory reads the domain option
+PASS  scope inventory reads the reservation
+PASS  scope inventory reads the exclusion range
+PASS  scope inventory reads a disabled scope
+PASS  scope inventory carries the server DNS registration setting
+PASS  DHCP-004 fires for the long lease
+PASS  DHCP-005 fires for the scope with no options
+PASS  DHCP-006 fires for the gateway inside the pool
+PASS  DHCP-009 fires for conflict detection 0
+PASS  DHCP-008 stays quiet when authorization is unknown
+INFO  Reading DNS server settings from 'runnervm8z2it'
+INFO  Wrote C:\ITOpsKitLab\report\dns-server.csv
+INFO  DNS server 'runnervm8z2it': 6 zone(s), 0 forwarder(s), scavenging off
+PASS  DNS server inventory returns a server object
+PASS  DNS server inventory reads the forwarders
+PASS  DNS server inventory reads scavenging as off
+INFO  Reading DNS zones from 'runnervm8z2it'
+INFO  Found 6 zone(s)
+WARN  Zone 0.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 1.20.10.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 127.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 255.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone lab.local: zone transfer policy could not be read
+WARN  Zone lab-paused.local: zone transfer policy could not be read
+INFO  Wrote C:\ITOpsKitLab\report\dns-zones.csv
+INFO  Read 6 zone(s) from 'runnervm8z2it'
+PASS  zone inventory returns lab.local
+PASS  zone inventory reads insecure dynamic updates
+PASS  zone inventory counts the records
+PASS  zone inventory scans records and reports a stale count
+PASS  zone inventory reads the reverse zone
+PASS  zone inventory reads the paused zone
+PASS  DNS-002 fires for insecure dynamic updates
+PASS  DNS-003 fires for scavenging off
+PASS  DNS-004 fires for aging off
+PASS  DNS-005 fires for no forwarders and no root hints
+PASS  DNS-008 fires for the single NS record
+PASS  DNS-009 stays quiet on a zone with no stale records
+PASS  DNS-010 fires for the unsigned zone
+PASS  DNS-011 fires for the paused zone
+INFO  127.0.0.1 <- dc01.lab.local: OK in 272 ms
+PASS  probe resolves a name the lab zone holds
+PASS  probe records the answer address
+PASS  probe records latency
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : This operation returned because the timeout period expired"
+INFO  10.20.2.53 <- dc01.lab.local: Timeout in 7018 ms
+PASS  probe reports the dead DNS server as failing
+PASS  RES-001 fires for the dead DNS server
+PASS  DNS-006 links the dead server to the scope that hands it out
+PASS  DHCP-001 fires at 95 percent
+PASS  DHCP-002 fires at 85 percent
+PASS  DHCP-003 fires for a disabled scope holding leases
+PASS  DHCP-007 fires for an interrupted failover
+PASS  DHCP-010 fires when DHCP never registers clients
+PASS  DHCP-012 fires when the server is bound to nothing
+PASS  DHCP-008 fires for an unauthorized server
+PASS  DHCP-011 fires for a reservation outside the range
+PASS  DHCP-013 fires for an exclusion outside the range
+PASS  a healthy scope produces no High finding
+PASS  DNS-001 fires for a zone that transfers to any server
+PASS  DNS-001 stays quiet on a zone with transfers closed
+PASS  DNS-009 fires for records that were never refreshed
+PASS  DNS-007 fires when scavenging has not run for a month
+PASS  RES-002 fires for a slow answer
+PASS  RES-003 fires for a name that should exist
+INFO  Starting DHCP and DNS review: DHCP 'runnervm8z2it', DNS 'runnervm8z2it'
+INFO  Report folder: C:\ITOpsKitLab\report
+INFO  Reading DHCP server settings from 'runnervm8z2it'
+PS>TerminatingError(Get-DhcpServerInDC): "Failed to initialize directory service resources for domain ."
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-server.csv
+INFO  DHCP server 'runnervm8z2it': 3 scope(s), 1 binding(s), 0 failover relationship(s)
+INFO  Reading DHCP scopes from 'runnervm8z2it'
+PS>TerminatingError(Get-DhcpServerInDC): "Failed to initialize directory service resources for domain ."
+INFO  Found 3 scope(s)
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-scopes.csv
+INFO  Read 3 scope(s) from 'runnervm8z2it'
+INFO  Reading DNS server settings from 'runnervm8z2it'
+INFO  Wrote C:\ITOpsKitLab\report\dns-server.csv
+INFO  DNS server 'runnervm8z2it': 6 zone(s), 0 forwarder(s), scavenging off
+INFO  Reading DNS zones from 'runnervm8z2it'
+INFO  Found 6 zone(s)
+WARN  Zone 0.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 1.20.10.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 127.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 255.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone lab.local: zone transfer policy could not be read
+WARN  Zone lab-paused.local: zone transfer policy could not be read
+INFO  Wrote C:\ITOpsKitLab\report\dns-zones.csv
+INFO  Read 6 zone(s) from 'runnervm8z2it'
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : This operation returned because the timeout period expired"
+INFO  10.20.1.10 <- dc01.lab.local: Timeout in 7008 ms
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : This operation returned because the timeout period expired"
+INFO  10.20.2.53 <- dc01.lab.local: Timeout in 7031 ms
+INFO  fe80::4d0b:44fb:e0c7:b816 <- dc01.lab.local: OK in 1 ms
+INFO  10.1.0.116 <- dc01.lab.local: OK in 1 ms
+INFO  fe80::4213:4f9b:a492:1698 <- dc01.lab.local: OK in 1 ms
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : DNS server failure"
+INFO  172.26.208.1 <- dc01.lab.local: SERVFAIL in 8 ms
+INFO  Findings: 6 High, 9 Medium, 9 Low
+INFO  Report written to C:\ITOpsKitLab\report\report.html
+PASS  report exits 2 when High findings exist
+PASS  report writes report.html
+PASS  report writes findings.csv
+PASS  report writes summary.json
+PASS  report writes dhcp-scopes.csv
+PASS  report writes dns-zones.csv
+PASS  report writes dns-probes.csv
+PASS  report HTML carries the findings table
+PASS  report HTML names the reviewed zone
+PASS  report HTML carries the server name
+PASS  report HTML has no external resource references
+PASS  summary counts a High finding
+PASS  summary counts the scopes reviewed
+PASS  summary counts the zones reviewed
+----------------------------------------------------------------------
+RESULT: 70 passed, 0 failed
+**********************
+Windows PowerShell transcript end
+End time: 20261227075604
+**********************
+
+
+------------------------------------------------------------
+Windows Server 2025 - PowerShell 7
+------------------------------------------------------------
+
+**********************
+PowerShell transcript start
+Start time: 20261227075604
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\975a8a81-edf2-4d19-88b0-1337905a9936.ps1'
+Process ID: 9124
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+ITOpsKit DHCP and DNS Reporting Pack - test run
+PowerShell 7.6.11 on runnervm8z2it
+----------------------------------------------------------------------
+[lab] Checking the DHCP and DNS roles
+WARNING: Module DhcpServer is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+[lab] Removing previous lab scopes and zones
+[lab] Creating DHCP scopes
+[lab] Creating DNS zones
+[lab] Setting the risky server and zone settings the review should catch
+WARNING: Zone(s) with aging enabled would not be scavenged on this server as the server scavenging setting has been turned off.
+WARNING: UseRootHint, TimeOut and EnableReordering values will not be used as server does not have any forwarders configured.
+[lab] Lab ready
+WARNING: Module DhcpServer is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+INFO  Reading DHCP server settings from 'runnervm8z2it'
+PS>TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+>> TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-server.csv
+INFO  DHCP server 'runnervm8z2it': 3 scope(s), 1 binding(s), 0 failover relationship(s)
+PASS  DHCP server inventory returns a server object
+PASS  DHCP server inventory reads conflict detection
+PASS  DHCP server inventory lists scopes
+WARNING: Module DhcpServer is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+INFO  Reading DHCP scopes from 'runnervm8z2it'
+PS>TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+>> TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+INFO  Found 3 scope(s)
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-scopes.csv
+INFO  Read 3 scope(s) from 'runnervm8z2it'
+PASS  scope inventory returns every lab scope
+PASS  scope inventory reads the 12 day lease
+PASS  scope inventory reads the router option
+PASS  scope inventory reads the DNS server option
+PASS  scope inventory reads the domain option
+PASS  scope inventory reads the reservation
+PASS  scope inventory reads the exclusion range
+PASS  scope inventory reads a disabled scope
+PASS  scope inventory carries the server DNS registration setting
+PASS  DHCP-004 fires for the long lease
+PASS  DHCP-005 fires for the scope with no options
+PASS  DHCP-006 fires for the gateway inside the pool
+PASS  DHCP-009 fires for conflict detection 0
+PASS  DHCP-008 stays quiet when authorization is unknown
+INFO  Reading DNS server settings from 'runnervm8z2it'
+INFO  Wrote C:\ITOpsKitLab\report\dns-server.csv
+INFO  DNS server 'runnervm8z2it': 6 zone(s), 0 forwarder(s), scavenging off
+PASS  DNS server inventory returns a server object
+PASS  DNS server inventory reads the forwarders
+PASS  DNS server inventory reads scavenging as off
+INFO  Reading DNS zones from 'runnervm8z2it'
+INFO  Found 6 zone(s)
+WARN  Zone 0.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 1.20.10.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 127.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 255.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone lab.local: zone transfer policy could not be read
+WARN  Zone lab-paused.local: zone transfer policy could not be read
+INFO  Wrote C:\ITOpsKitLab\report\dns-zones.csv
+INFO  Read 6 zone(s) from 'runnervm8z2it'
+PASS  zone inventory returns lab.local
+PASS  zone inventory reads insecure dynamic updates
+PASS  zone inventory counts the records
+PASS  zone inventory scans records and reports a stale count
+PASS  zone inventory reads the reverse zone
+PASS  zone inventory reads the paused zone
+PASS  DNS-002 fires for insecure dynamic updates
+PASS  DNS-003 fires for scavenging off
+PASS  DNS-004 fires for aging off
+PASS  DNS-005 fires for no forwarders and no root hints
+PASS  DNS-008 fires for the single NS record
+PASS  DNS-009 stays quiet on a zone with no stale records
+PASS  DNS-010 fires for the unsigned zone
+PASS  DNS-011 fires for the paused zone
+INFO  127.0.0.1 <- dc01.lab.local: OK in 227 ms
+PASS  probe resolves a name the lab zone holds
+PASS  probe records the answer address
+PASS  probe records latency
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : This operation returned because the timeout period expired."
+INFO  10.20.2.53 <- dc01.lab.local: Timeout in 7011 ms
+PASS  probe reports the dead DNS server as failing
+PASS  RES-001 fires for the dead DNS server
+PASS  DNS-006 links the dead server to the scope that hands it out
+PASS  DHCP-001 fires at 95 percent
+PASS  DHCP-002 fires at 85 percent
+PASS  DHCP-003 fires for a disabled scope holding leases
+PASS  DHCP-007 fires for an interrupted failover
+PASS  DHCP-010 fires when DHCP never registers clients
+PASS  DHCP-012 fires when the server is bound to nothing
+PASS  DHCP-008 fires for an unauthorized server
+PASS  DHCP-011 fires for a reservation outside the range
+PASS  DHCP-013 fires for an exclusion outside the range
+PASS  a healthy scope produces no High finding
+PASS  DNS-001 fires for a zone that transfers to any server
+PASS  DNS-001 stays quiet on a zone with transfers closed
+PASS  DNS-009 fires for records that were never refreshed
+PASS  DNS-007 fires when scavenging has not run for a month
+PASS  RES-002 fires for a slow answer
+PASS  RES-003 fires for a name that should exist
+INFO  Starting DHCP and DNS review: DHCP 'runnervm8z2it', DNS 'runnervm8z2it'
+INFO  Report folder: C:\ITOpsKitLab\report
+WARNING: Module DhcpServer is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+WARNING: Module DhcpServer is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+INFO  Reading DHCP server settings from 'runnervm8z2it'
+PS>TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+>> TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-server.csv
+INFO  DHCP server 'runnervm8z2it': 3 scope(s), 1 binding(s), 0 failover relationship(s)
+WARNING: Module DhcpServer is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+INFO  Reading DHCP scopes from 'runnervm8z2it'
+PS>TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+>> TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+INFO  Found 3 scope(s)
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-scopes.csv
+INFO  Read 3 scope(s) from 'runnervm8z2it'
+INFO  Reading DNS server settings from 'runnervm8z2it'
+INFO  Wrote C:\ITOpsKitLab\report\dns-server.csv
+INFO  DNS server 'runnervm8z2it': 6 zone(s), 0 forwarder(s), scavenging off
+INFO  Reading DNS zones from 'runnervm8z2it'
+INFO  Found 6 zone(s)
+WARN  Zone 0.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 1.20.10.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 127.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 255.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone lab.local: zone transfer policy could not be read
+WARN  Zone lab-paused.local: zone transfer policy could not be read
+INFO  Wrote C:\ITOpsKitLab\report\dns-zones.csv
+INFO  Read 6 zone(s) from 'runnervm8z2it'
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : This operation returned because the timeout period expired."
+INFO  10.20.1.10 <- dc01.lab.local: Timeout in 7023 ms
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : This operation returned because the timeout period expired."
+INFO  10.20.2.53 <- dc01.lab.local: Timeout in 7019 ms
+INFO  fe80::4d0b:44fb:e0c7:b816 <- dc01.lab.local: OK in 1 ms
+INFO  10.1.0.116 <- dc01.lab.local: OK in 0 ms
+INFO  fe80::4213:4f9b:a492:1698 <- dc01.lab.local: OK in 0 ms
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : DNS server failure."
+INFO  172.26.208.1 <- dc01.lab.local: SERVFAIL in 0 ms
+INFO  Findings: 6 High, 9 Medium, 9 Low
+INFO  Report written to C:\ITOpsKitLab\report\report.html
+PASS  report exits 2 when High findings exist
+PASS  report writes report.html
+PASS  report writes findings.csv
+PASS  report writes summary.json
+PASS  report writes dhcp-scopes.csv
+PASS  report writes dns-zones.csv
+PASS  report writes dns-probes.csv
+PASS  report HTML carries the findings table
+PASS  report HTML names the reviewed zone
+PASS  report HTML carries the server name
+PASS  report HTML has no external resource references
+PASS  summary counts a High finding
+PASS  summary counts the scopes reviewed
+PASS  summary counts the zones reviewed
+----------------------------------------------------------------------
+RESULT: 70 passed, 0 failed
+**********************
+PowerShell transcript end
+End time: 20261227075637
+**********************
+
+
+------------------------------------------------------------
+Windows Server 2022 - Windows PowerShell 5.1
+------------------------------------------------------------
+
+**********************
+Windows PowerShell transcript start
+Start time: 20261227075124
+Username: runnervm4wwbs\runneradmin
+RunAs User: runnervm4wwbs\runneradmin
+Configuration Name: 
+Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\7e129e44-3af4-4d7f-86a7-2cfdc0e1ed91.ps1'
+Process ID: 5292
+PSVersion: 5.1.20348.6016
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.6016
+BuildVersion: 10.0.20348.6016
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+ITOpsKit DHCP and DNS Reporting Pack - test run
+PowerShell 5.1.20348.6016 on runnervm4wwbs
+----------------------------------------------------------------------
+[lab] Checking the DHCP and DNS roles
+[lab] Installing DHCP
+[lab] Installing DNS
+[lab] Removing previous lab scopes and zones
+PS>TerminatingError(Remove-DhcpServerv4Scope): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to get scope information for scope 10.20.1.0 on DHCP server runnervm4wwbs."
+PS>TerminatingError(Remove-DhcpServerv4Scope): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to get scope information for scope 10.20.2.0 on DHCP server runnervm4wwbs."
+PS>TerminatingError(Remove-DhcpServerv4Scope): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to get scope information for scope 10.20.3.0 on DHCP server runnervm4wwbs."
+PS>TerminatingError(Remove-DnsServerZone): "The zone lab.local was not found on server runnervm4wwbs."
+PS>TerminatingError(Remove-DnsServerZone): "The zone lab-paused.local was not found on server runnervm4wwbs."
+PS>TerminatingError(Remove-DnsServerZone): "The zone 1.20.10.in-addr.arpa was not found on server runnervm4wwbs."
+[lab] Creating DHCP scopes
+[lab] Creating DNS zones
+[lab] Setting the risky server and zone settings the review should catch
+WARNING: Zone(s) with aging enabled would not be scavenged on this server as the server scavenging setting has been turned off.
+WARNING: UseRootHint, TimeOut and EnableReordering values will not be used as server does not have any forwarders configured.
+[lab] Lab ready
+INFO  Reading DHCP server settings from 'runnervm4wwbs'
+PS>TerminatingError(Get-DhcpServerInDC): "Failed to initialize directory service resources for domain ."
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-server.csv
+INFO  DHCP server 'runnervm4wwbs': 3 scope(s), 1 binding(s), 0 failover relationship(s)
+PASS  DHCP server inventory returns a server object
+PASS  DHCP server inventory reads conflict detection
+PASS  DHCP server inventory lists scopes
+INFO  Reading DHCP scopes from 'runnervm4wwbs'
+PS>TerminatingError(Get-DhcpServerInDC): "Failed to initialize directory service resources for domain ."
+INFO  Found 3 scope(s)
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-scopes.csv
+INFO  Read 3 scope(s) from 'runnervm4wwbs'
+PASS  scope inventory returns every lab scope
+PASS  scope inventory reads the 12 day lease
+PASS  scope inventory reads the router option
+PASS  scope inventory reads the DNS server option
+PASS  scope inventory reads the domain option
+PASS  scope inventory reads the reservation
+PASS  scope inventory reads the exclusion range
+PASS  scope inventory reads a disabled scope
+PASS  scope inventory carries the server DNS registration setting
+PASS  DHCP-004 fires for the long lease
+PASS  DHCP-005 fires for the scope with no options
+PASS  DHCP-006 fires for the gateway inside the pool
+PASS  DHCP-009 fires for conflict detection 0
+PASS  DHCP-008 stays quiet when authorization is unknown
+INFO  Reading DNS server settings from 'runnervm4wwbs'
+INFO  Wrote C:\ITOpsKitLab\report\dns-server.csv
+INFO  DNS server 'runnervm4wwbs': 6 zone(s), 0 forwarder(s), scavenging off
+PASS  DNS server inventory returns a server object
+PASS  DNS server inventory reads the forwarders
+PASS  DNS server inventory reads scavenging as off
+INFO  Reading DNS zones from 'runnervm4wwbs'
+INFO  Found 6 zone(s)
+WARN  Zone 0.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 1.20.10.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 127.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 255.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone lab.local: zone transfer policy could not be read
+WARN  Zone lab-paused.local: zone transfer policy could not be read
+INFO  Wrote C:\ITOpsKitLab\report\dns-zones.csv
+INFO  Read 6 zone(s) from 'runnervm4wwbs'
+PASS  zone inventory returns lab.local
+PASS  zone inventory reads insecure dynamic updates
+PASS  zone inventory counts the records
+PASS  zone inventory scans records and reports a stale count
+PASS  zone inventory reads the reverse zone
+PASS  zone inventory reads the paused zone
+PASS  DNS-002 fires for insecure dynamic updates
+PASS  DNS-003 fires for scavenging off
+PASS  DNS-004 fires for aging off
+PASS  DNS-005 fires for no forwarders and no root hints
+PASS  DNS-008 fires for the single NS record
+PASS  DNS-009 stays quiet on a zone with no stale records
+PASS  DNS-010 fires for the unsigned zone
+PASS  DNS-011 fires for the paused zone
+INFO  127.0.0.1 <- dc01.lab.local: OK in 321 ms
+PASS  probe resolves a name the lab zone holds
+PASS  probe records the answer address
+PASS  probe records latency
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : This operation returned because the timeout period expired"
+INFO  10.20.2.53 <- dc01.lab.local: Timeout in 7009 ms
+PASS  probe reports the dead DNS server as failing
+PASS  RES-001 fires for the dead DNS server
+PASS  DNS-006 links the dead server to the scope that hands it out
+PASS  DHCP-001 fires at 95 percent
+PASS  DHCP-002 fires at 85 percent
+PASS  DHCP-003 fires for a disabled scope holding leases
+PASS  DHCP-007 fires for an interrupted failover
+PASS  DHCP-010 fires when DHCP never registers clients
+PASS  DHCP-012 fires when the server is bound to nothing
+PASS  DHCP-008 fires for an unauthorized server
+PASS  DHCP-011 fires for a reservation outside the range
+PASS  DHCP-013 fires for an exclusion outside the range
+PASS  a healthy scope produces no High finding
+PASS  DNS-001 fires for a zone that transfers to any server
+PASS  DNS-001 stays quiet on a zone with transfers closed
+PASS  DNS-009 fires for records that were never refreshed
+PASS  DNS-007 fires when scavenging has not run for a month
+PASS  RES-002 fires for a slow answer
+PASS  RES-003 fires for a name that should exist
+INFO  Starting DHCP and DNS review: DHCP 'runnervm4wwbs', DNS 'runnervm4wwbs'
+INFO  Report folder: C:\ITOpsKitLab\report
+INFO  Reading DHCP server settings from 'runnervm4wwbs'
+PS>TerminatingError(Get-DhcpServerInDC): "Failed to initialize directory service resources for domain ."
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-server.csv
+INFO  DHCP server 'runnervm4wwbs': 3 scope(s), 1 binding(s), 0 failover relationship(s)
+INFO  Reading DHCP scopes from 'runnervm4wwbs'
+PS>TerminatingError(Get-DhcpServerInDC): "Failed to initialize directory service resources for domain ."
+INFO  Found 3 scope(s)
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-scopes.csv
+INFO  Read 3 scope(s) from 'runnervm4wwbs'
+INFO  Reading DNS server settings from 'runnervm4wwbs'
+INFO  Wrote C:\ITOpsKitLab\report\dns-server.csv
+INFO  DNS server 'runnervm4wwbs': 6 zone(s), 0 forwarder(s), scavenging off
+INFO  Reading DNS zones from 'runnervm4wwbs'
+INFO  Found 6 zone(s)
+WARN  Zone 0.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 1.20.10.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 127.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 255.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone lab.local: zone transfer policy could not be read
+WARN  Zone lab-paused.local: zone transfer policy could not be read
+INFO  Wrote C:\ITOpsKitLab\report\dns-zones.csv
+INFO  Read 6 zone(s) from 'runnervm4wwbs'
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : This operation returned because the timeout period expired"
+INFO  10.20.1.10 <- dc01.lab.local: Timeout in 7075 ms
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : This operation returned because the timeout period expired"
+INFO  10.20.2.53 <- dc01.lab.local: Timeout in 7016 ms
+INFO  fe80::e1c6:7fd3:ee2e:c6d2 <- dc01.lab.local: OK in 1 ms
+INFO  10.1.0.45 <- dc01.lab.local: OK in 1 ms
+INFO  fe80::4e6:eb0c:acf0:5805 <- dc01.lab.local: OK in 0 ms
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : DNS server failure"
+INFO  172.27.80.1 <- dc01.lab.local: SERVFAIL in 9 ms
+INFO  Findings: 6 High, 9 Medium, 9 Low
+INFO  Report written to C:\ITOpsKitLab\report\report.html
+PASS  report exits 2 when High findings exist
+PASS  report writes report.html
+PASS  report writes findings.csv
+PASS  report writes summary.json
+PASS  report writes dhcp-scopes.csv
+PASS  report writes dns-zones.csv
+PASS  report writes dns-probes.csv
+PASS  report HTML carries the findings table
+PASS  report HTML names the reviewed zone
+PASS  report HTML carries the server name
+PASS  report HTML has no external resource references
+PASS  summary counts a High finding
+PASS  summary counts the scopes reviewed
+PASS  summary counts the zones reviewed
+----------------------------------------------------------------------
+RESULT: 70 passed, 0 failed
+**********************
+Windows PowerShell transcript end
+End time: 20261227075346
+**********************
+
+
+------------------------------------------------------------
+Windows Server 2022 - PowerShell 7
+------------------------------------------------------------
+
+**********************
+PowerShell transcript start
+Start time: 20261227075346
+Username: runnervm4wwbs\runneradmin
+RunAs User: runnervm4wwbs\runneradmin
+Configuration Name: 
+Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\dccfc6de-3b1b-4f1f-8411-cf43a6bb9bf9.ps1'
+Process ID: 5440
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.20348
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+ITOpsKit DHCP and DNS Reporting Pack - test run
+PowerShell 7.6.11 on runnervm4wwbs
+----------------------------------------------------------------------
+[lab] Checking the DHCP and DNS roles
+WARNING: Module DhcpServer is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+[lab] Removing previous lab scopes and zones
+[lab] Creating DHCP scopes
+[lab] Creating DNS zones
+[lab] Setting the risky server and zone settings the review should catch
+WARNING: Zone(s) with aging enabled would not be scavenged on this server as the server scavenging setting has been turned off.
+WARNING: UseRootHint, TimeOut and EnableReordering values will not be used as server does not have any forwarders configured.
+[lab] Lab ready
+WARNING: Module DhcpServer is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+INFO  Reading DHCP server settings from 'runnervm4wwbs'
+PS>TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+>> TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-server.csv
+INFO  DHCP server 'runnervm4wwbs': 3 scope(s), 1 binding(s), 0 failover relationship(s)
+PASS  DHCP server inventory returns a server object
+PASS  DHCP server inventory reads conflict detection
+PASS  DHCP server inventory lists scopes
+WARNING: Module DhcpServer is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+INFO  Reading DHCP scopes from 'runnervm4wwbs'
+PS>TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+>> TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+INFO  Found 3 scope(s)
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-scopes.csv
+INFO  Read 3 scope(s) from 'runnervm4wwbs'
+PASS  scope inventory returns every lab scope
+PASS  scope inventory reads the 12 day lease
+PASS  scope inventory reads the router option
+PASS  scope inventory reads the DNS server option
+PASS  scope inventory reads the domain option
+PASS  scope inventory reads the reservation
+PASS  scope inventory reads the exclusion range
+PASS  scope inventory reads a disabled scope
+PASS  scope inventory carries the server DNS registration setting
+PASS  DHCP-004 fires for the long lease
+PASS  DHCP-005 fires for the scope with no options
+PASS  DHCP-006 fires for the gateway inside the pool
+PASS  DHCP-009 fires for conflict detection 0
+PASS  DHCP-008 stays quiet when authorization is unknown
+INFO  Reading DNS server settings from 'runnervm4wwbs'
+INFO  Wrote C:\ITOpsKitLab\report\dns-server.csv
+INFO  DNS server 'runnervm4wwbs': 6 zone(s), 0 forwarder(s), scavenging off
+PASS  DNS server inventory returns a server object
+PASS  DNS server inventory reads the forwarders
+PASS  DNS server inventory reads scavenging as off
+INFO  Reading DNS zones from 'runnervm4wwbs'
+INFO  Found 6 zone(s)
+WARN  Zone 0.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 1.20.10.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 127.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 255.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone lab.local: zone transfer policy could not be read
+WARN  Zone lab-paused.local: zone transfer policy could not be read
+INFO  Wrote C:\ITOpsKitLab\report\dns-zones.csv
+INFO  Read 6 zone(s) from 'runnervm4wwbs'
+PASS  zone inventory returns lab.local
+PASS  zone inventory reads insecure dynamic updates
+PASS  zone inventory counts the records
+PASS  zone inventory scans records and reports a stale count
+PASS  zone inventory reads the reverse zone
+PASS  zone inventory reads the paused zone
+PASS  DNS-002 fires for insecure dynamic updates
+PASS  DNS-003 fires for scavenging off
+PASS  DNS-004 fires for aging off
+PASS  DNS-005 fires for no forwarders and no root hints
+PASS  DNS-008 fires for the single NS record
+PASS  DNS-009 stays quiet on a zone with no stale records
+PASS  DNS-010 fires for the unsigned zone
+PASS  DNS-011 fires for the paused zone
+INFO  127.0.0.1 <- dc01.lab.local: OK in 220 ms
+PASS  probe resolves a name the lab zone holds
+PASS  probe records the answer address
+PASS  probe records latency
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : This operation returned because the timeout period expired."
+INFO  10.20.2.53 <- dc01.lab.local: Timeout in 7009 ms
+PASS  probe reports the dead DNS server as failing
+PASS  RES-001 fires for the dead DNS server
+PASS  DNS-006 links the dead server to the scope that hands it out
+PASS  DHCP-001 fires at 95 percent
+PASS  DHCP-002 fires at 85 percent
+PASS  DHCP-003 fires for a disabled scope holding leases
+PASS  DHCP-007 fires for an interrupted failover
+PASS  DHCP-010 fires when DHCP never registers clients
+PASS  DHCP-012 fires when the server is bound to nothing
+PASS  DHCP-008 fires for an unauthorized server
+PASS  DHCP-011 fires for a reservation outside the range
+PASS  DHCP-013 fires for an exclusion outside the range
+PASS  a healthy scope produces no High finding
+PASS  DNS-001 fires for a zone that transfers to any server
+PASS  DNS-001 stays quiet on a zone with transfers closed
+PASS  DNS-009 fires for records that were never refreshed
+PASS  DNS-007 fires when scavenging has not run for a month
+PASS  RES-002 fires for a slow answer
+PASS  RES-003 fires for a name that should exist
+INFO  Starting DHCP and DNS review: DHCP 'runnervm4wwbs', DNS 'runnervm4wwbs'
+INFO  Report folder: C:\ITOpsKitLab\report
+WARNING: Module DhcpServer is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+WARNING: Module DhcpServer is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+INFO  Reading DHCP server settings from 'runnervm4wwbs'
+PS>TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+>> TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-server.csv
+INFO  DHCP server 'runnervm4wwbs': 3 scope(s), 1 binding(s), 0 failover relationship(s)
+WARNING: Module DhcpServer is loaded in Windows PowerShell using WinPSCompatSession remoting session; please note that all input and output of commands from this module will be deserialized objects. If you want to load this module into PowerShell please use 'Import-Module -SkipEditionCheck' syntax.
+INFO  Reading DHCP scopes from 'runnervm4wwbs'
+PS>TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+>> TerminatingError(): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Failed to initialize directory service resources for domain ."
+INFO  Found 3 scope(s)
+INFO  Wrote C:\ITOpsKitLab\report\dhcp-scopes.csv
+INFO  Read 3 scope(s) from 'runnervm4wwbs'
+INFO  Reading DNS server settings from 'runnervm4wwbs'
+INFO  Wrote C:\ITOpsKitLab\report\dns-server.csv
+INFO  DNS server 'runnervm4wwbs': 6 zone(s), 0 forwarder(s), scavenging off
+INFO  Reading DNS zones from 'runnervm4wwbs'
+INFO  Found 6 zone(s)
+WARN  Zone 0.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 1.20.10.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 127.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone 255.in-addr.arpa: zone transfer policy could not be read
+WARN  Zone lab.local: zone transfer policy could not be read
+WARN  Zone lab-paused.local: zone transfer policy could not be read
+INFO  Wrote C:\ITOpsKitLab\report\dns-zones.csv
+INFO  Read 6 zone(s) from 'runnervm4wwbs'
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : This operation returned because the timeout period expired."
+INFO  10.20.1.10 <- dc01.lab.local: Timeout in 7043 ms
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : This operation returned because the timeout period expired."
+INFO  10.20.2.53 <- dc01.lab.local: Timeout in 7019 ms
+INFO  fe80::e1c6:7fd3:ee2e:c6d2 <- dc01.lab.local: OK in 2 ms
+INFO  10.1.0.45 <- dc01.lab.local: OK in 0 ms
+INFO  fe80::4e6:eb0c:acf0:5805 <- dc01.lab.local: OK in 0 ms
+PS>TerminatingError(Resolve-DnsName): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: dc01.lab.local : DNS server failure."
+INFO  172.27.80.1 <- dc01.lab.local: SERVFAIL in 1 ms
+INFO  Findings: 6 High, 9 Medium, 9 Low
+INFO  Report written to C:\ITOpsKitLab\report\report.html
+PASS  report exits 2 when High findings exist
+PASS  report writes report.html
+PASS  report writes findings.csv
+PASS  report writes summary.json
+PASS  report writes dhcp-scopes.csv
+PASS  report writes dns-zones.csv
+PASS  report writes dns-probes.csv
+PASS  report HTML carries the findings table
+PASS  report HTML names the reviewed zone
+PASS  report HTML carries the server name
+PASS  report HTML has no external resource references
+PASS  summary counts a High finding
+PASS  summary counts the scopes reviewed
+PASS  summary counts the zones reviewed
+----------------------------------------------------------------------
+RESULT: 70 passed, 0 failed
+**********************
+PowerShell transcript end
+End time: 20261227075437
+**********************
+
