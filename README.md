@@ -1,9 +1,9 @@
 # ITOpsKit
 
-Read-only Windows audit and maintenance scripts. This repository is the proof of every run: the transcripts,
-the harnesses and the report screenshots, for the five packs and the free module.
+I write PowerShell for Windows admins. These are read-only audit and maintenance scripts, and this repository is
+the proof behind them: the transcript of every test run, the harnesses that ran them, and the report screenshots.
 
-The scripts are sold separately. The free module is on the PowerShell Gallery.
+The packs are sold on Gumroad. The free module is on the PowerShell Gallery.
 
 ## The free module
 
