@@ -28,7 +28,7 @@ https://samirwave838.gumroad.com/l/plnxky
 
 ## The packs
 
-Five packs, $19 each, $49 for all five: https://samirwave838.gumroad.com/l/itopskit-bundle
+Six packs, $19 each, $59 for all six (the six bought separately are $114): https://samirwave838.gumroad.com/l/itopskit-bundle
 
 | Pack | Scripts | What it finds |
 |---|---|---|
@@ -37,6 +37,7 @@ Five packs, $19 each, $49 for all five: https://samirwave838.gumroad.com/l/itops
 | [DHCP and DNS Reporting](https://samirwave838.gumroad.com/l/dns-dhcp-audit) | 8 | Scopes near full, zones accepting unsecured updates, stale records, dead DNS servers clients use |
 | [Certificate Expiry and IIS Binding Audit](https://samirwave838.gumroad.com/l/cert-iis-audit) | 5 | Certificates about to expire, bindings pointing at missing certificates, what each HTTPS endpoint serves |
 | [File Server Access Audit](https://samirwave838.gumroad.com/l/file-server-access-audit) | 5 | Share and NTFS permissions, deleted accounts that still hold access, who has access to what |
+| [Backup and Disaster Recovery Audit](https://samirwave838.gumroad.com/l/backup-dr-audit) | 9 | Backup job age and last failure, shadow copy age and storage, VSS writer state, target capacity, system state restore window, and a restore proof that reads a file out of a shadow copy |
 
 Every pack is read-only where it can be and takes `-WhatIf` where it changes something. Each one writes an HTML
 report plus CSV, and exits with code 2 when a High finding exists so an RMM can alert on it.
@@ -110,6 +111,25 @@ three real scopes and six real zones.
 
 ![File Server Access report](docs/img/file-access-report.png)
 
+### Backup and Disaster Recovery Pack
+
+Two runs on a GitHub-hosted Windows Server 2022 runner, one under PowerShell 7.6.11 and one under Windows
+PowerShell 5.1. 9 of 9 checks passed in both.
+
+The restore proof is the part that matters: the harness writes a file, takes a shadow copy, changes the live
+file, then mounts the shadow copy read-only and reads the file back out of it. The bytes come back and the hash
+differs from the live file, so the copy really holds the earlier content:
+
+```
+ShadowHash             : 1E8DEABE25D95D433FCA8E0D96DB4CE006E3EE61DAA5BD9250A80B4630A43B5D
+LiveHash               : DC047964AC6BE0C3E0067BD068578BC9B9715FC771C6DE1A7812588ABFE989E4
+ContentDiffersFromLive : True
+Status                 : OK
+```
+
+Full transcript, including the warnings the run printed:
+[`docs/backup-dr-pack-windows-server-transcripts.txt`](docs/backup-dr-pack-windows-server-transcripts.txt).
+
 ## What these runs do not prove
 
 - The scripts that change something ran with `-WhatIf`: they planned their changes, printed them and logged
@@ -118,6 +138,8 @@ three real scopes and six real zones.
   stale report correctly left that account out while flagging the three that never had.
 - One domain controller, one functional level, no trusts, no fine-grained password policies beyond the default,
   no Exchange and no Entra Connect.
+- The restore proof shows a shadow copy can be read and holds earlier content. It does not test a bare-metal
+  restore, a hypervisor restore, or a third-party backup product's own restore path.
 - Every pack was tested on Windows Server. Windows 10 and 11 are supported for the client-side scripts, but the
   transcripts here are server runs.
 
@@ -127,6 +149,8 @@ three real scopes and six real zones.
   and `.github/workflows/ad-lab-vhd.yml` boots it. Put your copy of the pack at
   `packs/ActiveDirectoryAdminPack/scripts/` and dispatch the workflow.
 - Windows Maintenance: `.github/workflows/real-windows-test.yml`, pack at `packs/WindowsMaintenancePack/scripts/`.
+- Backup and Disaster Recovery: `.github/workflows/backupdr-test.yml`, pack at `packs/BackupDRPack/scripts/`,
+  harness at `test/backupdr/Run-BackupDRTests.ps1`.
 
 The harness contains one credential, `Lab!Passw0rd2026`. It is the throwaway password for a domain controller
 that exists for about forty minutes on a runner and is then discarded. It unlocks nothing that still exists.

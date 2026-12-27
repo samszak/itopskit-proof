@@ -1,0 +1,656 @@
+Backup and Disaster Recovery pack: every script run on a real Windows Server
+Runner: win22, Microsoft Windows Server 2022 Datacenter
+Generated 
+2026-12-27 17:56
+ UTC
+
+Backup and Disaster Recovery pack: every script run on a real Windows Server
+Engine: PowerShell 7 (7.6.11)
+Host: Microsoft Windows Server 2022 Datacenter
+Generated 2026-12-27 17:52 UTC
+
+Pack: D:\a\itopskit-proof\itopskit-proof\packs\BackupDRPack\scripts
+
+=============================== SETUP ===============================
+Windows Server Backup feature: success=True restart=No
+Virtual disk: DiskPart successfully created the virtual disk file. | DiskPart successfully selected the virtual disk file. | DiskPart successfully attached the virtual disk file. | DiskPart successfully formatted the volume. | DiskPart successfully assigned the drive letter or mount point.
+Test file C:\dr-test\proof.txt written with the before state.
+Shadow copy create returned 0
+Test file changed after the copy, so a readable copy must hold the older content.
+Running a real Windows Server Backup of the test folder to B: ...
+wbadmin 1.0 - Backup command-line tool
+(C) Copyright Microsoft Corporation. All rights reserved.
+
+Retrieving volume information...
+This will back up Windows(C:) (Selected Files) to B:.
+
+Note: If you are creating a backup of volumes hosting virtual hard disk (VHD)
+files, the VHD files will be automatically excluded from the backup if they
+are mounted at the time the backup is created. To back up the contents of the
+VHD files, either back up the virtual volumes separately or dismount the VHD
+files before every backup operation.
+The backup operation to B: is starting.
+Creating a shadow copy of the volumes specified for backup...
+Please wait while files to backup for volume Windows(C:) are identified. 
+This might take several minutes.
+Creating a shadow copy of the volumes specified for backup...
+Please wait while files to backup for volume Windows(C:) are identified. 
+This might take several minutes.
+The backup of volume Windows(C:) completed successfully.
+Summary of the backup operation:
+------------------
+
+The backup operation successfully completed.
+The backup of volume Windows(C:) completed successfully.
+Log of files successfully backed up:
+C:\Windows\Logs\WindowsServerBackup\Backup-27-12-2026_17-54-28.log
+Backup completed.
+
+=============================== CHECKS ===============================
+
+--- Test-BackupEnvironment.ps1
+Check                         Result Detail
+-----                         ------ ------                                                                             
+Operating system              PASS   Microsoft Windows Server 2022 Datacenter                                           
+PowerShell version            PASS   PowerShell 7.6.11                                                                  
+Elevated session              PASS   Running as administrator                                                           
+Volume Shadow Copy service    PASS   VSS is Running, start mode Manual                                                  
+Windows Server Backup feature PASS   The WindowsServerBackup module is available                                        
+Backup event log              PASS   Microsoft-Windows-Backup has 3 records                                             
+Shadow copy storage           PASS   2 volume(s) have shadow storage configured                                         
+Active Directory reachable    WARN   Not a domain member, or AD is not reachable. The system state restore window check…
+exit code: 0
+Test-BackupEnvironment             PASS   reported at least one row
+
+--- Get-BackupJobReport.ps1
+Source            : B:
+LastSuccess       : 12/27/2026 5:54:28 PM
+AgeHours          : 0
+NextBackup        : 1/1/0001 12:00:00 AM
+Versions          : 1
+LastFailure       : 
+LastFailureReason : 
+Status            : OK
+Detail            : Windows Server Backup reports a successful run.
+exit code: 0
+Get-BackupJobReport                PASS   a successful backup is reported as OK
+
+--- Test-BackupFreshness.ps1
+Source      : B:
+LastSuccess : 12/27/2026 5:54:28 PM
+AgeHours    : 0
+MaxAgeHours : 26
+Status      : OK
+Severity    : None
+Detail      : Last success 12/27/2026 17:54:28
+exit code: 0
+Test-BackupFreshness               PASS   a fresh backup passes the 26 hour threshold
+
+--- Get-ShadowCopyReport.ps1
+Volume           : \\?\Volume{00d8b0dd-7e63-4aa4-a6af-4516c4cbc3a3}\
+ShadowCopies     : 1
+OldestCopy       : 12/27/2026 5:54:12 PM
+NewestCopy       : 12/27/2026 5:54:12 PM
+OldestAgeDays    : 0
+MaxGB            : 25.54
+UsedGB           : 0.12
+UsedPercentOfMax : 0.5
+Status           : OK
+Detail           : 1 restore point(s)
+
+Volume           : \\?\Volume{3dced53a-0000-0000-0000-100000000000}\
+ShadowCopies     : 1
+OldestCopy       : 12/27/2026 5:54:45 PM
+NewestCopy       : 12/27/2026 5:54:45 PM
+OldestAgeDays    : 0
+MaxGB            : 1.5
+UsedGB           : 0
+UsedPercentOfMax : 0
+Status           : OK
+Detail           : 1 restore point(s)
+exit code: 0
+Get-ShadowCopyReport               PASS   one row per volume
+
+--- Get-VssWriterReport.ps1
+Writer    : Task Scheduler Writer
+WriterId  : {d61d61c8-d73a-4eee-8cdd-f6f9786b7124}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : False
+Status    : OK
+Detail    : State Stable
+
+Writer    : VSS Metadata Store Writer
+WriterId  : {75dfb225-e2e4-4d39-9ac9-ffaff65ddf06}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : False
+Status    : OK
+Detail    : State Stable
+
+Writer    : Performance Counters Writer
+WriterId  : {0bada1de-01a9-4625-8278-69e735f39dd2}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : False
+Status    : OK
+Detail    : State Stable
+
+Writer    : System Writer
+WriterId  : {e8132975-6f93-4464-a53e-1050253ae220}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : ASR Writer
+WriterId  : {be000cbe-11fe-4426-9c58-531aa6355fc4}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : False
+Status    : OK
+Detail    : State Stable
+
+Writer    : IIS Config Writer
+WriterId  : {2a40fd15-dfca-4aa8-a654-1f8c654603f6}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : MSMQ Writer (MSMQ)
+WriterId  : {7e47b561-971a-46e6-96b9-696eeaa53b2a}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : False
+Status    : OK
+Detail    : State Stable
+
+Writer    : SqlServerWriter
+WriterId  : {a65faa63-5ea8-4ebc-9dbd-a0c4db26912a}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : Microsoft Hyper-V VSS Writer
+WriterId  : {66841cd4-6ded-4f4b-8f17-fd23f8ddc3de}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : False
+Status    : OK
+Detail    : State Stable
+
+Writer    : COM+ REGDB Writer
+WriterId  : {542da469-d3e1-473c-9f4f-7847f01fc64f}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : Shadow Copy Optimization Writer
+WriterId  : {4dc3bdd4-ab48-4d07-adb0-3bee2926fd7f}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : WMI Writer
+WriterId  : {a6ad56c2-b509-4e6c-bb19-49d8f43532f0}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : Registry Writer
+WriterId  : {afbab4a2-367d-4d15-a586-71dbb18f8485}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+exit code: 0
+Get-VssWriterReport                PASS   26 writer state(s) parsed
+
+--- Test-BackupTargetCapacity.ps1
+Target      : B:\
+Type        : Volume
+Reachable   : True
+FreeGB      : 4.57
+TotalGB     : 5
+FreePercent : 91.5
+Status      : OK
+Detail      : Reachable with space to spare.
+exit code: 0
+Test-BackupTargetCapacity          PASS   the backup target was read
+
+--- Test-SystemStateRestoreWindow.ps1
+Domain                    : 
+TombstoneDays             : 
+DeletedObjectLifetimeDays : 
+EffectiveWindowDays       : 
+NewestSystemStateBackup   : 
+AgeDays                   : 
+UsedPercentOfWindow       : 
+Status                    : Unknown
+Detail                    : This machine is not a domain member, so there is no tombstone lifetime to compare against.
+exit code: 0
+Test-SystemStateRestoreWindow      PASS   reported a verdict, including Unknown on a non-domain host
+
+--- Test-RestorePointReadability.ps1
+Volume                 : C:\
+ShadowId               : {2C858D05-28E1-4FC3-93A4-0ECF82167D78}
+ShadowCreated          : 12/27/2026 5:54:12 PM
+FilePath               : dr-test\proof.txt
+ShadowBytes            : 30
+ShadowHash             : 1E8DEABE25D95D433FCA8E0D96DB4CE006E3EE61DAA5BD9250A80B4630A43B5D
+LiveHash               : DC047964AC6BE0C3E0067BD068578BC9B9715FC771C6DE1A7812588ABFE989E4
+ContentDiffersFromLive : True
+Status                 : OK
+Detail                 : Read 30 bytes. The content differs from the live file, which is what a real point-in-time copy looks like.
+exit code: 0
+Test-RestorePointReadability       PASS   read the older content out of the shadow copy
+
+--- New-BackupDRReport.ps1
+ComputerName : runnervm4wwbs
+Domain       : 
+GeneratedAt  : 2026-12-27 17:55:15
+PowerShell   : 7.6.11
+Volume       : C:\
+MaxAgeHours  : 26
+Findings     : {[High, 0], [Low, 0], [Medium, 1]}
+ExitCode     : 0
+exit code: 0
+New-BackupDRReport                 PASS   report.html 7364 bytes, 1 finding(s), CSVs written
+
+=============================== SUMMARY ===============================
+Check                              Result Note
+-----                              ------ ----
+Test-BackupEnvironment             PASS   reported at least one row
+Get-BackupJobReport                PASS   a successful backup is reported as OK
+Test-BackupFreshness               PASS   a fresh backup passes the 26 hour threshold
+Get-ShadowCopyReport               PASS   one row per volume
+Get-VssWriterReport                PASS   26 writer state(s) parsed
+Test-BackupTargetCapacity          PASS   the backup target was read
+Test-SystemStateRestoreWindow      PASS   reported a verdict, including Unknown on a non-domain host
+Test-RestorePointReadability       PASS   read the older content out of the shadow copy
+New-BackupDRReport                 PASS   report.html 7364 bytes, 1 finding(s), CSVs written
+
+9 of 9 checks passed.
+
+
+Backup and Disaster Recovery pack: every script run on a real Windows Server
+Engine: Windows PowerShell 5.1 (5.1.20348.6016)
+Host: Microsoft Windows Server 2022 Datacenter
+Generated 2026-12-27 17:55 UTC
+
+Pack: D:\a\itopskit-proof\itopskit-proof\packs\BackupDRPack\scripts
+
+=============================== SETUP ===============================
+Windows Server Backup feature: success=True restart=No
+Virtual disk: DiskPart has encountered an error: The file exists.
+Test file C:\dr-test\proof.txt written with the before state.
+Shadow copy create returned 0
+Test file changed after the copy, so a readable copy must hold the older content.
+Running a real Windows Server Backup of the test folder to B: ...
+wbadmin 1.0 - Backup command-line tool
+(C) Copyright Microsoft Corporation. All rights reserved.
+
+Retrieving volume information...
+This will back up Windows(C:) (Selected Files) to B:.
+
+Note: If you are creating a backup of volumes hosting virtual hard disk (VHD)
+files, the VHD files will be automatically excluded from the backup if they
+are mounted at the time the backup is created. To back up the contents of the
+VHD files, either back up the virtual volumes separately or dismount the VHD
+files before every backup operation.
+The backup operation to B: is starting.
+Creating a shadow copy of the volumes specified for backup...
+Please wait while files to backup for volume Windows(C:) are identified. 
+This might take several minutes.
+Creating a shadow copy of the volumes specified for backup...
+Please wait while files to backup for volume Windows(C:) are identified. 
+This might take several minutes.
+The backup of volume Windows(C:) completed successfully.
+Summary of the backup operation:
+------------------
+
+The backup operation successfully completed.
+The backup of volume Windows(C:) completed successfully.
+Log of files successfully backed up:
+C:\Windows\Logs\WindowsServerBackup\Backup-27-12-2026_17-55-23.log
+Backup completed.
+
+=============================== CHECKS ===============================
+
+--- Test-BackupEnvironment.ps1
+Check                         Result Detail                                                                            
+-----                         ------ ------                                                                            
+Operating system              PASS   Microsoft Windows Server 2022 Datacenter                                          
+PowerShell version            PASS   PowerShell 5.1.20348.6016                                                         
+Elevated session              PASS   Running as administrator                                                          
+Volume Shadow Copy service    PASS   VSS is Running, start mode Manual                                                 
+Windows Server Backup feature PASS   The WindowsServerBackup module is available                                       
+Backup event log              PASS   Microsoft-Windows-Backup has 6 records                                            
+Shadow copy storage           PASS   2 volume(s) have shadow storage configured                                        
+Active Directory reachable    WARN   Not a domain member, or AD is not reachable. The system state restore window ch...
+exit code: 0
+Test-BackupEnvironment             PASS   reported at least one row
+
+--- Get-BackupJobReport.ps1
+New-Alias : The alias is not allowed, because an alias with the name 'Get-WBVssBackupOptions' already exists.
+At C:\Windows\system32\WindowsPowerShell\v1.0\Modules\WindowsServerBackup\windowsserverbackup.psm1:11 char:1
++ New-Alias Get-WBVssBackupOptions Get-WBVssBackupOption
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceExists: (Get-WBVssBackupOptions:String) [New-Alias], SessionStateException
+    + FullyQualifiedErrorId : AliasAlreadyExists,Microsoft.PowerShell.Commands.NewAliasCommand
+ 
+New-Alias : The alias is not allowed, because an alias with the name 'Set-WBVssBackupOptions' already exists.
+At C:\Windows\system32\WindowsPowerShell\v1.0\Modules\WindowsServerBackup\windowsserverbackup.psm1:12 char:1
++ New-Alias Set-WBVssBackupOptions Set-WBVssBackupOption
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceExists: (Set-WBVssBackupOptions:String) [New-Alias], SessionStateException
+    + FullyQualifiedErrorId : AliasAlreadyExists,Microsoft.PowerShell.Commands.NewAliasCommand
+ 
+
+
+Source            : B:
+LastSuccess       : 12/27/2026 5:55:23 PM
+AgeHours          : 0
+NextBackup        : 1/1/0001 12:00:00 AM
+Versions          : 2
+LastFailure       : 
+LastFailureReason : 
+Status            : OK
+Detail            : Windows Server Backup reports a successful run.
+exit code: 0
+Get-BackupJobReport                PASS   a successful backup is reported as OK
+
+--- Test-BackupFreshness.ps1
+New-Alias : The alias is not allowed, because an alias with the name 'Get-WBVssBackupOptions' already exists.
+At C:\Windows\system32\WindowsPowerShell\v1.0\Modules\WindowsServerBackup\windowsserverbackup.psm1:11 char:1
++ New-Alias Get-WBVssBackupOptions Get-WBVssBackupOption
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceExists: (Get-WBVssBackupOptions:String) [New-Alias], SessionStateException
+    + FullyQualifiedErrorId : AliasAlreadyExists,Microsoft.PowerShell.Commands.NewAliasCommand
+ 
+New-Alias : The alias is not allowed, because an alias with the name 'Set-WBVssBackupOptions' already exists.
+At C:\Windows\system32\WindowsPowerShell\v1.0\Modules\WindowsServerBackup\windowsserverbackup.psm1:12 char:1
++ New-Alias Set-WBVssBackupOptions Set-WBVssBackupOption
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceExists: (Set-WBVssBackupOptions:String) [New-Alias], SessionStateException
+    + FullyQualifiedErrorId : AliasAlreadyExists,Microsoft.PowerShell.Commands.NewAliasCommand
+ 
+
+
+Source      : B:
+LastSuccess : 12/27/2026 5:55:23 PM
+AgeHours    : 0
+MaxAgeHours : 26
+Status      : OK
+Severity    : None
+Detail      : Last success 12/27/2026 17:55:23
+exit code: 0
+Test-BackupFreshness               PASS   a fresh backup passes the 26 hour threshold
+
+--- Get-ShadowCopyReport.ps1
+Volume           : \\?\Volume{00d8b0dd-7e63-4aa4-a6af-4516c4cbc3a3}\
+ShadowCopies     : 2
+OldestCopy       : 12/27/2026 5:54:12 PM
+NewestCopy       : 12/27/2026 5:55:17 PM
+OldestAgeDays    : 0
+MaxGB            : 25.54
+UsedGB           : 0.14
+UsedPercentOfMax : 0.6
+Status           : OK
+Detail           : 2 restore point(s)
+
+Volume           : \\?\Volume{3dced53a-0000-0000-0000-100000000000}\
+ShadowCopies     : 2
+OldestCopy       : 12/27/2026 5:54:45 PM
+NewestCopy       : 12/27/2026 5:55:42 PM
+OldestAgeDays    : 0
+MaxGB            : 1.5
+UsedGB           : 0
+UsedPercentOfMax : 0.1
+Status           : OK
+Detail           : 2 restore point(s)
+exit code: 0
+Get-ShadowCopyReport               PASS   one row per volume
+
+--- Get-VssWriterReport.ps1
+Writer    : Task Scheduler Writer
+WriterId  : {d61d61c8-d73a-4eee-8cdd-f6f9786b7124}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : False
+Status    : OK
+Detail    : State Stable
+
+Writer    : VSS Metadata Store Writer
+WriterId  : {75dfb225-e2e4-4d39-9ac9-ffaff65ddf06}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : False
+Status    : OK
+Detail    : State Stable
+
+Writer    : Performance Counters Writer
+WriterId  : {0bada1de-01a9-4625-8278-69e735f39dd2}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : False
+Status    : OK
+Detail    : State Stable
+
+Writer    : System Writer
+WriterId  : {e8132975-6f93-4464-a53e-1050253ae220}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : WMI Writer
+WriterId  : {a6ad56c2-b509-4e6c-bb19-49d8f43532f0}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : SqlServerWriter
+WriterId  : {a65faa63-5ea8-4ebc-9dbd-a0c4db26912a}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : MSMQ Writer (MSMQ)
+WriterId  : {7e47b561-971a-46e6-96b9-696eeaa53b2a}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : False
+Status    : OK
+Detail    : State Stable
+
+Writer    : ASR Writer
+WriterId  : {be000cbe-11fe-4426-9c58-531aa6355fc4}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : False
+Status    : OK
+Detail    : State Stable
+
+Writer    : COM+ REGDB Writer
+WriterId  : {542da469-d3e1-473c-9f4f-7847f01fc64f}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : IIS Config Writer
+WriterId  : {2a40fd15-dfca-4aa8-a654-1f8c654603f6}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : Registry Writer
+WriterId  : {afbab4a2-367d-4d15-a586-71dbb18f8485}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : Shadow Copy Optimization Writer
+WriterId  : {4dc3bdd4-ab48-4d07-adb0-3bee2926fd7f}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : Microsoft Hyper-V VSS Writer
+WriterId  : {66841cd4-6ded-4f4b-8f17-fd23f8ddc3de}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : False
+Status    : OK
+Detail    : State Stable
+exit code: 0
+Get-VssWriterReport                PASS   26 writer state(s) parsed
+
+--- Test-BackupTargetCapacity.ps1
+Target      : B:\
+Type        : Volume
+Reachable   : True
+FreeGB      : 4.57
+TotalGB     : 5
+FreePercent : 91.5
+Status      : OK
+Detail      : Reachable with space to spare.
+exit code: 0
+Test-BackupTargetCapacity          PASS   the backup target was read
+
+--- Test-SystemStateRestoreWindow.ps1
+Domain                    : 
+TombstoneDays             : 
+DeletedObjectLifetimeDays : 
+EffectiveWindowDays       : 
+NewestSystemStateBackup   : 
+AgeDays                   : 
+UsedPercentOfWindow       : 
+Status                    : Unknown
+Detail                    : This machine is not a domain member, so there is no tombstone lifetime to compare against.
+exit code: 0
+Test-SystemStateRestoreWindow      PASS   reported a verdict, including Unknown on a non-domain host
+
+--- Test-RestorePointReadability.ps1
+Volume                 : C:\
+ShadowId               : {2B41B26C-1EA1-499A-8CAC-CA665C9A8817}
+ShadowCreated          : 12/27/2026 5:55:17 PM
+FilePath               : dr-test\proof.txt
+ShadowBytes            : 30
+ShadowHash             : 1E8DEABE25D95D433FCA8E0D96DB4CE006E3EE61DAA5BD9250A80B4630A43B5D
+LiveHash               : DC047964AC6BE0C3E0067BD068578BC9B9715FC771C6DE1A7812588ABFE989E4
+ContentDiffersFromLive : True
+Status                 : OK
+Detail                 : Read 30 bytes. The content differs from the live file, which is what a real point-in-time 
+                         copy looks like.
+exit code: 0
+Test-RestorePointReadability       PASS   read the older content out of the shadow copy
+
+--- New-BackupDRReport.ps1
+New-Alias : The alias is not allowed, because an alias with the name 'Get-WBVssBackupOptions' already exists.
+At C:\Windows\system32\WindowsPowerShell\v1.0\Modules\WindowsServerBackup\windowsserverbackup.psm1:11 char:1
++ New-Alias Get-WBVssBackupOptions Get-WBVssBackupOption
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceExists: (Get-WBVssBackupOptions:String) [New-Alias], SessionStateException
+    + FullyQualifiedErrorId : AliasAlreadyExists,Microsoft.PowerShell.Commands.NewAliasCommand
+ 
+New-Alias : The alias is not allowed, because an alias with the name 'Set-WBVssBackupOptions' already exists.
+At C:\Windows\system32\WindowsPowerShell\v1.0\Modules\WindowsServerBackup\windowsserverbackup.psm1:12 char:1
++ New-Alias Set-WBVssBackupOptions Set-WBVssBackupOption
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceExists: (Set-WBVssBackupOptions:String) [New-Alias], SessionStateException
+    + FullyQualifiedErrorId : AliasAlreadyExists,Microsoft.PowerShell.Commands.NewAliasCommand
+ 
+New-Alias : The alias is not allowed, because an alias with the name 'Get-WBVssBackupOptions' already exists.
+At C:\Windows\system32\WindowsPowerShell\v1.0\Modules\WindowsServerBackup\windowsserverbackup.psm1:11 char:1
++ New-Alias Get-WBVssBackupOptions Get-WBVssBackupOption
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceExists: (Get-WBVssBackupOptions:String) [New-Alias], SessionStateException
+    + FullyQualifiedErrorId : AliasAlreadyExists,Microsoft.PowerShell.Commands.NewAliasCommand
+ 
+New-Alias : The alias is not allowed, because an alias with the name 'Set-WBVssBackupOptions' already exists.
+At C:\Windows\system32\WindowsPowerShell\v1.0\Modules\WindowsServerBackup\windowsserverbackup.psm1:12 char:1
++ New-Alias Set-WBVssBackupOptions Set-WBVssBackupOption
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceExists: (Set-WBVssBackupOptions:String) [New-Alias], SessionStateException
+    + FullyQualifiedErrorId : AliasAlreadyExists,Microsoft.PowerShell.Commands.NewAliasCommand
+ 
+
+
+ComputerName : runnervm4wwbs
+Domain       : 
+GeneratedAt  : 2026-12-27 17:56:09
+PowerShell   : 5.1.20348.6016
+Volume       : C:\
+MaxAgeHours  : 26
+Findings     : {Low, Medium, High}
+ExitCode     : 0
+exit code: 0
+New-BackupDRReport                 PASS   report.html 7393 bytes, 1 finding(s), CSVs written
+
+=============================== SUMMARY ===============================
+Check                              Result Note
+-----                              ------ ----
+Test-BackupEnvironment             PASS   reported at least one row
+Get-BackupJobReport                PASS   a successful backup is reported as OK
+Test-BackupFreshness               PASS   a fresh backup passes the 26 hour threshold
+Get-ShadowCopyReport               PASS   one row per volume
+Get-VssWriterReport                PASS   26 writer state(s) parsed
+Test-BackupTargetCapacity          PASS   the backup target was read
+Test-SystemStateRestoreWindow      PASS   reported a verdict, including Unknown on a non-domain host
+Test-RestorePointReadability       PASS   read the older content out of the shadow copy
+New-BackupDRReport                 PASS   report.html 7393 bytes, 1 finding(s), CSVs written
+
+9 of 9 checks passed.
+
