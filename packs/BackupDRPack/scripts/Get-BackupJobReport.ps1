@@ -68,8 +68,8 @@ if ($summary) {
     $status = 'OK'
     $detail = 'Windows Server Backup reports a successful run.'
     if (-not $lastSuccess) {
-        $status = 'High'
-        $detail = 'Windows Server Backup has no successful run recorded.'
+        $status = 'Unknown'
+        $detail = 'Windows Server Backup is installed but has no successful run recorded. If this server is backed up by another product, such as Veeam or Veritas, that is expected: this check reads Windows Server Backup only.'
     } elseif ($hr -and $hr -ne 0 -and $lastBackup -and $lastBackup -gt $lastSuccess) {
         $status = 'High'
         $detail = 'The most recent run failed after the last success.'

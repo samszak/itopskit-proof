@@ -70,8 +70,13 @@ Exit codes: `0` no High findings, `2` at least one High finding, `1` from an ind
 - It does not test a bare-metal restore, a Hyper-V or VMware restore, or a third-party product's own restore
   path. It proves that a shadow copy can be read and that the backup metadata says what it says.
 - It does not read the contents of a Windows Server Backup image, a Veeam repository or any other product's
-  store. If your backups are made by a product with its own repository, the job and freshness checks report what
-  Windows knows, and the target and shadow copy checks still apply.
+  store. On a server backed up by Veeam, Veritas or another product with its own repository, the job history,
+  freshness, system state and restore proof rows report `Unknown` with the reason, not a failure: Windows Server
+  Backup has no history there, and those checks only read Windows Server Backup and Windows shadow copies. To make
+  the restore window exact, pass the date of your newest domain controller backup with `-SystemStateBackupDate`,
+  and point `-Target` at the volume that holds your repository. The VSS writer, shadow storage, environment and
+  tombstone lifetime checks apply unchanged, and the VSS writer check is usually where a failing Veeam or Veritas
+  job shows itself first.
 - The VSS writer check parses `vssadmin` output, so it needs an English OS.
 - The restore window check needs domain membership and a system state backup it can see in `wbadmin`.
 

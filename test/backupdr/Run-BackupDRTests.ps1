@@ -155,8 +155,8 @@ if ($backupOk) {
     $o = Get-Outcome ($fresh -match 'OK') 'PASS' 'FAIL'
     Add-Result 'Test-BackupFreshness' $o 'a fresh backup passes the 26 hour threshold'
 } else {
-    $o = Get-Outcome ($fresh -match 'NEVER|STALE') 'PASS' 'FAIL'
-    Add-Result 'Test-BackupFreshness' $o 'no backup, and the check flags it'
+    $o = Get-Outcome ($fresh -match 'NEVER|STALE|UNKNOWN') 'PASS' 'FAIL'
+    Add-Result 'Test-BackupFreshness' $o 'no backup, and the check says so without inventing one'
 }
 
 $shadow = Invoke-Check 'Get-ShadowCopyReport.ps1' @{}
@@ -175,6 +175,10 @@ Add-Result 'Test-BackupTargetCapacity' $o 'the backup target was read'
 $window = Invoke-Check 'Test-SystemStateRestoreWindow.ps1' @{}
 $o = Get-Outcome ($window -match 'Domain|tombstone|restore') 'PASS' 'FAIL'
 Add-Result 'Test-SystemStateRestoreWindow' $o 'reported a verdict, including Unknown on a non-domain host'
+
+$supplied = Invoke-Check 'Test-SystemStateRestoreWindow.ps1' @{ SystemStateBackupDate = (Get-Date).AddDays(-2) }
+$o = Get-Outcome ($supplied -match 'AgeDays\s+:\s+2' -or $supplied -match 'AgeDays\s+:\s+1\.') 'PASS' 'FAIL'
+Add-Result 'Test-SystemStateRestoreWindow -SystemStateBackupDate' $o 'used the date it was given instead of wbadmin'
 
 $proof = Invoke-Check 'Test-RestorePointReadability.ps1' @{ Volume = 'C:\'; FilePath = 'dr-test\proof.txt' }
 $proofOk = ($proof -match 'Status\s+:\s+OK') -or ($proof -match 'OK')

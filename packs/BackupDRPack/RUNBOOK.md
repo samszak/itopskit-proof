@@ -14,7 +14,8 @@ The copy is listed, but it is not usable.
    `wmic shadowcopy call create Volume='C:\'`
 3. If the new copy also fails to read, check the volume for errors: `chkdsk C: /scan` (online, read-only).
 4. If this server uses a third-party backup product, run that product's own restore test on a file. This pack
-   cannot do that for you.
+   cannot do that for you: it opens Windows shadow copies, and Veeam and Veritas keep their restore points in
+   their own repository. On such a server this row reports Unknown with that reason, which is not a failure.
 
 **How to confirm:** re-run `Test-RestorePointReadability.ps1` and get Status OK with a hash.
 

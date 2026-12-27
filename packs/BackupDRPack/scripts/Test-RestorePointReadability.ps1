@@ -102,8 +102,8 @@ if (-not $copy) {
         ShadowHash             = $null
         LiveHash               = $null
         ContentDiffersFromLive = $null
-        Status                 = 'High'
-        Detail                 = "No shadow copy exists on this volume (volume device id $deviceId), so there is no restore point to prove."
+        Status                 = 'Medium'
+        Detail                 = "No Windows shadow copy exists on this volume (volume device id $deviceId), so there is no Windows restore point to prove. If this server is backed up by another product, such as Veeam or Veritas, its restore points are in its own repository and this check cannot see them: run that product's own restore test."
     }
     $row
     if ($OutputPath) {

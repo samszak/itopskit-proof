@@ -102,6 +102,8 @@ $freshness = @($jobs | & (Join-Path $here 'Test-BackupFreshness.ps1') -MaxAgeHou
 foreach ($row in $freshness) {
     if ($row.Status -eq 'STALE' -or $row.Status -eq 'NEVER') {
         $findings.Add((New-Finding -Severity 'High' -Check 'Backup freshness' -Target $row.Source -Detail $row.Detail))
+    } elseif ($row.Status -eq 'UNKNOWN') {
+        $findings.Add((New-Finding -Severity 'Low' -Check 'Backup freshness' -Target $row.Source -Detail $row.Detail))
     }
 }
 

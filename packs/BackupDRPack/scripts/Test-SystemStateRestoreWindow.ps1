@@ -55,12 +55,16 @@ try {
 $effectiveLifetime = if ($deletedLifetime -and $deletedLifetime -gt 0) { $deletedLifetime } elseif ($tombstone) { $tombstone } else { $null }
 
 $newest = $SystemStateBackupDate
+$anyVersion = $false
 if (-not $newest) {
     $wbadmin = Get-Command -Name wbadmin.exe -ErrorAction SilentlyContinue
     if ($wbadmin) {
         try {
             $text = (& wbadmin.exe get versions 2>&1 | Out-String)
             $lines = $text -split "`r?`n"
+            foreach ($line in $lines) {
+                if ($line -match '\d{1,2}/\d{1,2}/\d{4}-\d{1,2}:\d{2}') { $anyVersion = $true }
+            }
             for ($i = 0; $i -lt $lines.Count; $i++) {
                 if ($lines[$i] -match 'System State' -or $lines[$i] -match 'SystemState') {
                     $stamp = [regex]::Match($lines[$i], '\d{1,2}/\d{1,2}/\d{4}-\d{1,2}:\d{2}')
@@ -87,9 +91,12 @@ if (-not $domain) {
     $detail = 'This machine is not a domain member, so there is no tombstone lifetime to compare against.'
 } elseif (-not $effectiveLifetime) {
     $detail = 'The directory service object could not be read. Run as a domain user with read access to the Configuration naming context.'
+} elseif (-not $newest -and -not $anyVersion) {
+    $status = 'Unknown'
+    $detail = 'No Windows Server Backup system state version was found on this machine, so the age of the newest domain controller backup could not be read. If this domain is backed up by another product, pass -SystemStateBackupDate with the date of the newest backup and this comparison becomes exact.'
 } elseif (-not $newest) {
     $status = 'High'
-    $detail = 'No system state backup was found, so this domain has no restore point inside the tombstone lifetime.'
+    $detail = 'Windows Server Backup has versions on this machine, but none of them contains System State, so it holds no domain controller restore point.'
 } elseif ($ageDays -ge $effectiveLifetime) {
     $status = 'High'
     $detail = "The newest system state backup is $ageDays days old and the tombstone lifetime is $effectiveLifetime days. Restoring it would reintroduce deleted objects: the restore window is closed."

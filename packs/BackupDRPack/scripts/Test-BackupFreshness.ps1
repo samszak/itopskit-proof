@@ -49,7 +49,11 @@ end {
         $status = 'OK'
         $severity = 'None'
         $detail = "Last success $($job.LastSuccess)"
-        if (-not $job.LastSuccess) {
+        if (-not $job.LastSuccess -and $job.Status -eq 'Unknown') {
+            $status = 'UNKNOWN'
+            $severity = 'Low'
+            $detail = 'Windows Server Backup has no history on this machine, so this check cannot judge the age of a backup. If the server is backed up by another product, that product keeps its own record.'
+        } elseif (-not $job.LastSuccess) {
             $status = 'NEVER'
             $severity = 'High'
             $detail = 'No successful backup recorded for this source.'
@@ -83,5 +87,5 @@ end {
         Write-Verbose "Wrote $csv"
     }
 
-    if (@($result | Where-Object { $_.Status -ne 'OK' }).Count -gt 0) { exit 1 }
+    if (@($result | Where-Object { $_.Status -eq 'NEVER' -or $_.Status -eq 'STALE' }).Count -gt 0) { exit 1 }
 }
