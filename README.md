@@ -1,59 +1,132 @@
-# The Active Directory Admin Pack, run against a live domain
+# ITOpsKit
 
-This repository holds the proof of the test, not the product. The pack itself is sold separately.
+Read-only Windows audit and maintenance scripts. This repository is the proof of every run: the transcripts,
+the harnesses and the report screenshots, for the five packs and the free module.
 
-On 24 December 2026 all 13 files of the pack were run against a real Active Directory domain that was
-built from nothing on a GitHub-hosted Ubuntu runner:
+The scripts are sold separately. The free module is on the PowerShell Gallery.
 
-- Microsoft's Windows Server 2025 Datacenter Evaluation VHDX, converted to qcow2 and booted under QEMU
-  with KVM
-- the answer file and the first-boot scripts written into the image before the first boot
-- promoted to the first domain controller of a fresh `lab.local` forest
-- four OUs, four users, two groups, three computers, a locked account, a 30-day password age and a
-  5-attempt lockout policy
-- **13 of 13 scripts passed with no errors**
+## The free module
 
-`docs/ad-pack-live-domain-transcripts.txt` is the full transcript: the summary table, the promotion log
-from phase 1, and the output of every script.
+```powershell
+Install-Module ITOpsKit -Scope CurrentUser
+```
 
-## Repeating it
+Three read-only checks a support engineer runs first:
 
-- `test/ad-lab/` is the harness: the answer file (`unattend-vhd.xml`), `phase1.ps1` which installs AD DS
-  and promotes the forest, `continue.ps1` which builds the directory and runs the pack, `collector.py`
-  which receives the transcripts over HTTP, and `SetupComplete.cmd` which starts it all.
-- `.github/workflows/ad-lab-vhd.yml` is the runner: it downloads Microsoft's evaluation VHDX, converts
-  it, mounts it with ntfs-3g over qemu-nbd, injects the harness, boots the VM with QEMU and KVM, and
-  uploads the transcripts and screenshots as artifacts.
+| Command | What it answers |
+|---|---|
+| `Get-SystemHealthReport` | Is this PC slow because of RAM, disk, CPU or something running on it? |
+| `Get-EventLogDigest` | Is there one real problem in the logs, or fifty noisy ones? |
+| `Test-PendingReboot` | Is Windows waiting for a reboot, and which check proves it? |
 
-The pack scripts are not in this repository. Put your copy at `packs/ActiveDirectoryAdminPack/scripts/`
-and dispatch the workflow: it will run them exactly as it ran the originals.
+MIT licensed, no dependencies, no telemetry. https://www.powershellgallery.com/packages/ITOpsKit
 
-## About the password in the harness
+## The packs
 
-`phase1.ps1`, `continue.ps1` and `unattend-vhd.xml` contain `Lab!Passw0rd2026`. It is the throwaway
-password for the domain controller the workflow builds for about forty minutes on a runner and then
-throws away, and it is the only credential in this repository. It unlocks nothing that still exists.
+Five packs, $19 each, $49 for all five: https://samirwave838.gumroad.com/l/itopskit-bundle
 
-## The Windows Maintenance Pack, same idea
+| Pack | Scripts | What it finds |
+|---|---|---|
+| [Windows Maintenance](https://samirwave838.gumroad.com/l/zinxsgu) | 12 | Disk space, patches, services, event logs, pending reboot, temp cleanup, support bundle |
+| [Active Directory Admin](https://samirwave838.gumroad.com/l/zhjdrs) | 12 | Stale users and computers, password expiry and policy, privileged groups, leavers, bulk unlock |
+| [DHCP and DNS Reporting](https://samirwave838.gumroad.com/l/dns-dhcp-audit) | 8 | Scopes near full, zones accepting unsecured updates, stale records, dead DNS servers clients use |
+| [Certificate Expiry and IIS Binding Audit](https://samirwave838.gumroad.com/l/cert-iis-audit) | 5 | Certificates about to expire, bindings pointing at missing certificates, what each HTTPS endpoint serves |
+| [File Server Access Audit](https://samirwave838.gumroad.com/l/file-server-access-audit) | 5 | Share and NTFS permissions, deleted accounts that still hold access, who has access to what |
 
-`docs/windows-maintenance-pack-run.txt` is the other pack, run on a real Windows Server 2025 runner on
-24 December 2026: every one of its 13 scripts under PowerShell 7.6 and again under Windows PowerShell
-5.1, 26 runs, 26 passing. The reports and the scripts that only read ran as they are; the three that
-change the machine ran with `-WhatIf`. The harness for it is `.github/workflows/real-windows-test.yml`
-in this repository, and it expects the pack at `packs/WindowsMaintenancePack/scripts/`.
+Every pack is read-only where it can be and takes `-WhatIf` where it changes something. Each one writes an HTML
+report plus CSV, and exits with code 2 when a High finding exists so an RMM can alert on it.
 
-That run found a real bug too: `Test-Environment.ps1` reported "Running on Windows: FAIL" under
-Windows PowerShell 5.1, because it asked `$IsWindows`, which only exists in PowerShell 7, and PowerShell
-reads `-and` and `-or` left to right. It asks the operating system now. Fixed in 1.1.1 and re-tested.
+## What was actually run
 
-## What the run does not prove
+### Active Directory Admin Pack, on a live domain
 
-- The five change scripts ran with `-WhatIf`. They planned their changes, printed them and logged them,
-  and nothing in the test directory was modified. The seven read scripts ran for real.
-- The domain was built that morning, so it has almost no history. One user signed in during the run, and
-  the stale report correctly left that account out while flagging the three that never had. Every
-  password was set the same day, so the expiry report shows four accounts with 29 days left. An
-  administrator cannot fake older dates on Server 2025: the SAM owns `lastLogonTimestamp` and rejects
-  writes to it, and a backdated `pwdLastSet` is rejected too.
-- One domain controller, one functional level, no trusts, no fine-grained password policies beyond the
-  default, no Exchange and no Entra Connect.
+Windows Server 2025 Datacenter Evaluation, built from Microsoft's own evaluation image on a GitHub runner under
+QEMU with KVM, promoted to the first domain controller of a fresh `lab.local` forest with four OUs, four users,
+two groups, three computers, a locked account, a 30-day password age and a 5-attempt lockout policy.
+
+```
+Script                       Mode   Result Errors Seconds
+------                       ----   ------ ------ -------
+Test-Environment             run    PASS        0       3
+Test-ADHealth                run    PASS        0       6
+Get-ADStaleUserReport        run    PASS        0       1
+Get-ADStaleComputerReport    run    PASS        0       1
+Get-ADPasswordExpiryReport   run    PASS        0       0
+Get-ADPasswordPolicyReport   run    PASS        0       0
+Get-ADPrivilegedAccessReport run    PASS        0       9
+Get-ADGroupMembershipReport  run    PASS        0       1
+Unlock-ADAccountBulk         whatif PASS        0       1
+Disable-ADStaleUser          whatif PASS        0       0
+Set-ADUserOffboarding        whatif PASS        0       0
+New-ADUserOnboarding         whatif PASS        0       1
+Sync-ADGroupMembership       whatif PASS        0       1
+```
+
+13 of 13 passed. Full transcript: [`docs/ad-pack-live-domain-transcripts.txt`](docs/ad-pack-live-domain-transcripts.txt).
+
+### Windows Maintenance Pack, on a real Windows Server 2025 runner
+
+Every script under PowerShell 7.6 and again under Windows PowerShell 5.1: 13 scripts, 26 runs, 26 passing.
+
+```
+Clear-PrintQueue             PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Clear-SafeTemp               PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Export-InstalledSoftware     PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Get-DiskSpaceReport          PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Get-EventLogDigest           PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Get-StartupInventory         PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Get-SystemHealthReport       PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Get-UpdateStatus             PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+New-SupportBundle            PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Repair-StoppedService        PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Test-Environment             PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Test-NetworkPath             PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Test-PendingReboot           PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+```
+
+Full transcript: [`docs/windows-maintenance-pack-run.txt`](docs/windows-maintenance-pack-run.txt).
+
+### DHCP and DNS Reporting Pack
+
+70 checks passed on Windows Server 2025 and Windows Server 2022, under PowerShell 5.1 and 7, against a lab with
+three real scopes and six real zones.
+
+![DHCP and DNS report](docs/img/dns-dhcp-report.png)
+
+### Certificate Expiry and IIS Binding Audit
+
+53 checks passed on Windows Server 2025 and Windows Server 2022, under PowerShell 5.1 and 7.
+
+![Certificate and IIS report](docs/img/cert-iis-report.png)
+
+### File Server Access Audit
+
+25 checks passed on Windows Server 2025 and Windows Server 2022, under PowerShell 5.1 and 7.
+
+![File Server Access report](docs/img/file-access-report.png)
+
+## What these runs do not prove
+
+- The scripts that change something ran with `-WhatIf`: they planned their changes, printed them and logged
+  them, and nothing was modified. The read-only scripts ran for real.
+- The domain was built that morning, so it has almost no history. One user signed in during the run, and the
+  stale report correctly left that account out while flagging the three that never had.
+- One domain controller, one functional level, no trusts, no fine-grained password policies beyond the default,
+  no Exchange and no Entra Connect.
+- Every pack was tested on Windows Server. Windows 10 and 11 are supported for the client-side scripts, but the
+  transcripts here are server runs.
+
+## Repeating a run
+
+- Active Directory: `test/ad-lab/` is the harness (answer file, `phase1.ps1`, `continue.ps1`, `collector.py`)
+  and `.github/workflows/ad-lab-vhd.yml` boots it. Put your copy of the pack at
+  `packs/ActiveDirectoryAdminPack/scripts/` and dispatch the workflow.
+- Windows Maintenance: `.github/workflows/real-windows-test.yml`, pack at `packs/WindowsMaintenancePack/scripts/`.
+
+The harness contains one credential, `Lab!Passw0rd2026`. It is the throwaway password for a domain controller
+that exists for about forty minutes on a runner and is then discarded. It unlocks nothing that still exists.
+
+## Licence
+
+The packs are sold with a commercial licence: unlimited machines in one organisation, client servers included for
+MSPs. The free module and the sample scripts are MIT.
