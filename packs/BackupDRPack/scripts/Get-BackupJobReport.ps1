@@ -98,7 +98,7 @@ if ($summary) {
             LastFailure       = $failureTime
             LastFailureReason = $failureReason
             Status            = 'Unknown'
-            Detail            = 'Windows Server Backup is not installed, so there is no job history to read. VSS and target checks still apply.'
+            Detail            = 'Windows Server Backup is not installed, so there is no job history to read. If this server is backed up by another product, such as Veeam or Veritas, that is expected: this check reads Windows Server Backup only. The VSS and target checks still apply.'
         })
     } else {
         $out = & wbadmin.exe get versions 2>&1

@@ -1,13 +1,13 @@
 Backup and Disaster Recovery pack: every script run on a real Windows Server
 Runner: win22, Microsoft Windows Server 2022 Datacenter
 Generated 
-2026-12-27 20:34
+2026-12-27 21:06
  UTC
 
 Backup and Disaster Recovery pack: every script run on a real Windows Server
 Engine: PowerShell 7 (7.6.11)
 Host: Microsoft Windows Server 2022 Datacenter
-Generated 2026-12-27 20:31 UTC
+Generated 2026-12-27 21:03 UTC
 
 Pack: D:\a\itopskit-proof\itopskit-proof\packs\BackupDRPack\scripts
 
@@ -33,12 +33,9 @@ The backup operation to B: is starting.
 Creating a shadow copy of the volumes specified for backup...
 Please wait while files to backup for volume Windows(C:) are identified. 
 This might take several minutes.
-Scanning the file system...
-Please wait while files to backup for volume Windows(C:) are identified. 
-This might take several minutes.
-Found (0) files.
-File identification is complete.
-The backup of volume Windows(C:) to B: is starting...
+Windows Server Backup is updating the existing backup to remove files that have
+been deleted from your server since the last backup. 
+This might take a few minutes.
 The backup of volume Windows(C:) completed successfully.
 Summary of the backup operation:
 ------------------
@@ -46,7 +43,7 @@ Summary of the backup operation:
 The backup operation successfully completed.
 The backup of volume Windows(C:) completed successfully.
 Log of files successfully backed up:
-C:\Windows\Logs\WindowsServerBackup\Backup-27-12-2026_20-32-52.log
+C:\Windows\Logs\WindowsServerBackup\Backup-27-12-2026_21-04-52.log
 Backup completed.
 
 =============================== CHECKS ===============================
@@ -67,7 +64,7 @@ Test-BackupEnvironment             PASS   reported at least one row
 
 --- Get-BackupJobReport.ps1
 Source            : B:
-LastSuccess       : 12/27/2026 8:32:52 PM
+LastSuccess       : 12/27/2026 9:04:52 PM
 AgeHours          : 0
 NextBackup        : 1/1/0001 12:00:00 AM
 Versions          : 1
@@ -80,20 +77,20 @@ Get-BackupJobReport                PASS   a successful backup is reported as OK
 
 --- Test-BackupFreshness.ps1
 Source      : B:
-LastSuccess : 12/27/2026 8:32:52 PM
+LastSuccess : 12/27/2026 9:04:52 PM
 AgeHours    : 0
 MaxAgeHours : 26
 Status      : OK
 Severity    : None
-Detail      : Last success 12/27/2026 20:32:52
+Detail      : Last success 12/27/2026 21:04:52
 exit code: 0
 Test-BackupFreshness               PASS   a fresh backup passes the 26 hour threshold
 
 --- Get-ShadowCopyReport.ps1
 Volume           : \\?\Volume{00d8b0dd-7e63-4aa4-a6af-4516c4cbc3a3}\
 ShadowCopies     : 1
-OldestCopy       : 12/27/2026 8:32:40 PM
-NewestCopy       : 12/27/2026 8:32:40 PM
+OldestCopy       : 12/27/2026 9:04:38 PM
+NewestCopy       : 12/27/2026 9:04:38 PM
 OldestAgeDays    : 0
 MaxGB            : 25.54
 UsedGB           : 0.12
@@ -101,10 +98,10 @@ UsedPercentOfMax : 0.5
 Status           : OK
 Detail           : 1 restore point(s)
 
-Volume           : \\?\Volume{2b28e208-0000-0000-0000-100000000000}\
+Volume           : \\?\Volume{5dd01620-0000-0000-0000-100000000000}\
 ShadowCopies     : 1
-OldestCopy       : 12/27/2026 8:33:06 PM
-NewestCopy       : 12/27/2026 8:33:06 PM
+OldestCopy       : 12/27/2026 9:05:08 PM
+NewestCopy       : 12/27/2026 9:05:08 PM
 OldestAgeDays    : 0
 MaxGB            : 1.5
 UsedGB           : 0
@@ -151,24 +148,6 @@ Critical  : True
 Status    : OK
 Detail    : State Stable
 
-Writer    : Microsoft Hyper-V VSS Writer
-WriterId  : {66841cd4-6ded-4f4b-8f17-fd23f8ddc3de}
-State     : Stable
-LastError : No error
-Healthy   : True
-Critical  : False
-Status    : OK
-Detail    : State Stable
-
-Writer    : IIS Config Writer
-WriterId  : {2a40fd15-dfca-4aa8-a654-1f8c654603f6}
-State     : Stable
-LastError : No error
-Healthy   : True
-Critical  : True
-Status    : OK
-Detail    : State Stable
-
 Writer    : ASR Writer
 WriterId  : {be000cbe-11fe-4426-9c58-531aa6355fc4}
 State     : Stable
@@ -178,8 +157,8 @@ Critical  : False
 Status    : OK
 Detail    : State Stable
 
-Writer    : MSMQ Writer (MSMQ)
-WriterId  : {7e47b561-971a-46e6-96b9-696eeaa53b2a}
+Writer    : Microsoft Hyper-V VSS Writer
+WriterId  : {66841cd4-6ded-4f4b-8f17-fd23f8ddc3de}
 State     : Stable
 LastError : No error
 Healthy   : True
@@ -187,8 +166,8 @@ Critical  : False
 Status    : OK
 Detail    : State Stable
 
-Writer    : Registry Writer
-WriterId  : {afbab4a2-367d-4d15-a586-71dbb18f8485}
+Writer    : WMI Writer
+WriterId  : {a6ad56c2-b509-4e6c-bb19-49d8f43532f0}
 State     : Stable
 LastError : No error
 Healthy   : True
@@ -196,8 +175,8 @@ Critical  : True
 Status    : OK
 Detail    : State Stable
 
-Writer    : WMI Writer
-WriterId  : {a6ad56c2-b509-4e6c-bb19-49d8f43532f0}
+Writer    : SqlServerWriter
+WriterId  : {a65faa63-5ea8-4ebc-9dbd-a0c4db26912a}
 State     : Stable
 LastError : No error
 Healthy   : True
@@ -214,12 +193,30 @@ Critical  : True
 Status    : OK
 Detail    : State Stable
 
-Writer    : SqlServerWriter
-WriterId  : {a65faa63-5ea8-4ebc-9dbd-a0c4db26912a}
+Writer    : Registry Writer
+WriterId  : {afbab4a2-367d-4d15-a586-71dbb18f8485}
 State     : Stable
 LastError : No error
 Healthy   : True
 Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : IIS Config Writer
+WriterId  : {2a40fd15-dfca-4aa8-a654-1f8c654603f6}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : MSMQ Writer (MSMQ)
+WriterId  : {7e47b561-971a-46e6-96b9-696eeaa53b2a}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : False
 Status    : OK
 Detail    : State Stable
 
@@ -240,7 +237,7 @@ Type        : Volume
 Reachable   : True
 FreeGB      : 4.57
 TotalGB     : 5
-FreePercent : 91.5
+FreePercent : 91.4
 Status      : OK
 Detail      : Reachable with space to spare.
 exit code: 0
@@ -264,7 +261,7 @@ Domain                    :
 TombstoneDays             : 
 DeletedObjectLifetimeDays : 
 EffectiveWindowDays       : 
-NewestSystemStateBackup   : 12/25/2026 8:33:26 PM
+NewestSystemStateBackup   : 12/25/2026 9:05:27 PM
 AgeDays                   : 2
 UsedPercentOfWindow       : 
 Status                    : Unknown
@@ -274,8 +271,8 @@ Test-SystemStateRestoreWindow -SystemStateBackupDate PASS   used the date it was
 
 --- Test-RestorePointReadability.ps1
 Volume                 : C:\
-ShadowId               : {6342CAD6-0680-4B80-B2AF-0B8253F8C81F}
-ShadowCreated          : 12/27/2026 8:32:40 PM
+ShadowId               : {8428F238-4CAA-45BD-9AF4-1F54085E69D0}
+ShadowCreated          : 12/27/2026 9:04:38 PM
 FilePath               : dr-test\proof.txt
 ShadowBytes            : 30
 ShadowHash             : 1E8DEABE25D95D433FCA8E0D96DB4CE006E3EE61DAA5BD9250A80B4630A43B5D
@@ -289,14 +286,44 @@ Test-RestorePointReadability       PASS   read the older content out of the shad
 --- New-BackupDRReport.ps1
 ComputerName : runnervm4wwbs
 Domain       : 
-GeneratedAt  : 2026-12-27 20:33:43
+GeneratedAt  : 2026-12-27 21:05:44
 PowerShell   : 7.6.11
 Volume       : C:\
 MaxAgeHours  : 26
-Findings     : {[Medium, 1], [High, 0], [Low, 0]}
+Findings     : {[Medium, 1], [Low, 0], [High, 0]}
 ExitCode     : 0
 exit code: 0
 New-BackupDRReport                 PASS   report.html 7364 bytes, 1 finding(s), CSVs written
+
+--- without Windows Server Backup (the Veeam and Veritas case)
+=== Get-BackupJobReport
+
+Source            : Windows Server Backup
+LastSuccess       : 
+AgeHours          : 
+NextBackup        : 
+Versions          : 
+LastFailure       : 
+LastFailureReason : 
+Status            : Unknown
+Detail            : Windows Server Backup is not installed, so there is no job history to read. If this server is backed up by another product, such as Veeam or Veritas, that is expected: this check reads Windows Server Backup only. The VSS and target checks still apply.
+
+
+=== Test-BackupFreshness
+
+Source      : Windows Server Backup
+LastSuccess : 
+AgeHours    : 
+MaxAgeHours : 26
+Status      : UNKNOWN
+Severity    : Low
+Detail      : Windows Server Backup has no history on this machine, so this check cannot judge the age of a backup. If the server is backed up by another product, that product keeps its own record.
+
+
+freshness exit code: 0
+Get-BackupJobReport without WSB    PASS   says Unknown and names the other-product case
+Test-BackupFreshness without WSB   PASS   UNKNOWN and Low, never NEVER
+No false High without WSB          PASS   no High, no NEVER, exit code 0
 
 =============================== SUMMARY ===============================
 Check                              Result Note
@@ -311,14 +338,17 @@ Test-SystemStateRestoreWindow      PASS   reported a verdict, including Unknown 
 Test-SystemStateRestoreWindow -SystemStateBackupDate PASS   used the date it was given instead of wbadmin
 Test-RestorePointReadability       PASS   read the older content out of the shadow copy
 New-BackupDRReport                 PASS   report.html 7364 bytes, 1 finding(s), CSVs written
+Get-BackupJobReport without WSB    PASS   says Unknown and names the other-product case
+Test-BackupFreshness without WSB   PASS   UNKNOWN and Low, never NEVER
+No false High without WSB          PASS   no High, no NEVER, exit code 0
 
-10 of 10 checks passed.
+13 of 13 checks passed.
 
 
 Backup and Disaster Recovery pack: every script run on a real Windows Server
 Engine: Windows PowerShell 5.1 (5.1.20348.6016)
 Host: Microsoft Windows Server 2022 Datacenter
-Generated 2026-12-27 20:33 UTC
+Generated 2026-12-27 21:05 UTC
 
 Pack: D:\a\itopskit-proof\itopskit-proof\packs\BackupDRPack\scripts
 
@@ -344,9 +374,9 @@ The backup operation to B: is starting.
 Creating a shadow copy of the volumes specified for backup...
 Please wait while files to backup for volume Windows(C:) are identified. 
 This might take several minutes.
-Windows Server Backup is updating the existing backup to remove files that have
-been deleted from your server since the last backup. 
-This might take a few minutes.
+Creating a shadow copy of the volumes specified for backup...
+Please wait while files to backup for volume Windows(C:) are identified. 
+This might take several minutes.
 The backup of volume Windows(C:) completed successfully.
 Summary of the backup operation:
 ------------------
@@ -354,7 +384,7 @@ Summary of the backup operation:
 The backup operation successfully completed.
 The backup of volume Windows(C:) completed successfully.
 Log of files successfully backed up:
-C:\Windows\Logs\WindowsServerBackup\Backup-27-12-2026_20-33-50.log
+C:\Windows\Logs\WindowsServerBackup\Backup-27-12-2026_21-05-53.log
 Backup completed.
 
 =============================== CHECKS ===============================
@@ -391,7 +421,7 @@ At C:\Windows\system32\WindowsPowerShell\v1.0\Modules\WindowsServerBackup\window
 
 
 Source            : B:
-LastSuccess       : 12/27/2026 8:33:50 PM
+LastSuccess       : 12/27/2026 9:05:53 PM
 AgeHours          : 0
 NextBackup        : 1/1/0001 12:00:00 AM
 Versions          : 2
@@ -420,20 +450,20 @@ At C:\Windows\system32\WindowsPowerShell\v1.0\Modules\WindowsServerBackup\window
 
 
 Source      : B:
-LastSuccess : 12/27/2026 8:33:50 PM
+LastSuccess : 12/27/2026 9:05:53 PM
 AgeHours    : 0
 MaxAgeHours : 26
 Status      : OK
 Severity    : None
-Detail      : Last success 12/27/2026 20:33:50
+Detail      : Last success 12/27/2026 21:05:53
 exit code: 0
 Test-BackupFreshness               PASS   a fresh backup passes the 26 hour threshold
 
 --- Get-ShadowCopyReport.ps1
 Volume           : \\?\Volume{00d8b0dd-7e63-4aa4-a6af-4516c4cbc3a3}\
 ShadowCopies     : 2
-OldestCopy       : 12/27/2026 8:32:40 PM
-NewestCopy       : 12/27/2026 8:33:45 PM
+OldestCopy       : 12/27/2026 9:04:38 PM
+NewestCopy       : 12/27/2026 9:05:47 PM
 OldestAgeDays    : 0
 MaxGB            : 25.54
 UsedGB           : 0.15
@@ -441,10 +471,10 @@ UsedPercentOfMax : 0.6
 Status           : OK
 Detail           : 2 restore point(s)
 
-Volume           : \\?\Volume{2b28e208-0000-0000-0000-100000000000}\
+Volume           : \\?\Volume{5dd01620-0000-0000-0000-100000000000}\
 ShadowCopies     : 2
-OldestCopy       : 12/27/2026 8:33:06 PM
-NewestCopy       : 12/27/2026 8:34:02 PM
+OldestCopy       : 12/27/2026 9:05:08 PM
+NewestCopy       : 12/27/2026 9:06:08 PM
 OldestAgeDays    : 0
 MaxGB            : 1.5
 UsedGB           : 0
@@ -500,6 +530,15 @@ Critical  : False
 Status    : OK
 Detail    : State Stable
 
+Writer    : WMI Writer
+WriterId  : {a6ad56c2-b509-4e6c-bb19-49d8f43532f0}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
 Writer    : IIS Config Writer
 WriterId  : {2a40fd15-dfca-4aa8-a654-1f8c654603f6}
 State     : Stable
@@ -518,26 +557,17 @@ Critical  : False
 Status    : OK
 Detail    : State Stable
 
-Writer    : Registry Writer
-WriterId  : {afbab4a2-367d-4d15-a586-71dbb18f8485}
-State     : Stable
-LastError : No error
-Healthy   : True
-Critical  : True
-Status    : OK
-Detail    : State Stable
-
-Writer    : WMI Writer
-WriterId  : {a6ad56c2-b509-4e6c-bb19-49d8f43532f0}
-State     : Stable
-LastError : No error
-Healthy   : True
-Critical  : True
-Status    : OK
-Detail    : State Stable
-
 Writer    : SqlServerWriter
 WriterId  : {a65faa63-5ea8-4ebc-9dbd-a0c4db26912a}
+State     : Stable
+LastError : No error
+Healthy   : True
+Critical  : True
+Status    : OK
+Detail    : State Stable
+
+Writer    : Shadow Copy Optimization Writer
+WriterId  : {4dc3bdd4-ab48-4d07-adb0-3bee2926fd7f}
 State     : Stable
 LastError : No error
 Healthy   : True
@@ -554,8 +584,8 @@ Critical  : False
 Status    : OK
 Detail    : State Stable
 
-Writer    : COM+ REGDB Writer
-WriterId  : {542da469-d3e1-473c-9f4f-7847f01fc64f}
+Writer    : Registry Writer
+WriterId  : {afbab4a2-367d-4d15-a586-71dbb18f8485}
 State     : Stable
 LastError : No error
 Healthy   : True
@@ -563,8 +593,8 @@ Critical  : True
 Status    : OK
 Detail    : State Stable
 
-Writer    : Shadow Copy Optimization Writer
-WriterId  : {4dc3bdd4-ab48-4d07-adb0-3bee2926fd7f}
+Writer    : COM+ REGDB Writer
+WriterId  : {542da469-d3e1-473c-9f4f-7847f01fc64f}
 State     : Stable
 LastError : No error
 Healthy   : True
@@ -580,7 +610,7 @@ Type        : Volume
 Reachable   : True
 FreeGB      : 4.57
 TotalGB     : 5
-FreePercent : 91.5
+FreePercent : 91.4
 Status      : OK
 Detail      : Reachable with space to spare.
 exit code: 0
@@ -604,7 +634,7 @@ Domain                    :
 TombstoneDays             : 
 DeletedObjectLifetimeDays : 
 EffectiveWindowDays       : 
-NewestSystemStateBackup   : 12/25/2026 8:34:23 PM
+NewestSystemStateBackup   : 12/25/2026 9:06:26 PM
 AgeDays                   : 2
 UsedPercentOfWindow       : 
 Status                    : Unknown
@@ -614,8 +644,8 @@ Test-SystemStateRestoreWindow -SystemStateBackupDate PASS   used the date it was
 
 --- Test-RestorePointReadability.ps1
 Volume                 : C:\
-ShadowId               : {A11E82BD-477D-43F2-AC57-7EA6D87A4024}
-ShadowCreated          : 12/27/2026 8:33:45 PM
+ShadowId               : {254D8B9C-C180-4EE4-A710-DF01E589476B}
+ShadowCreated          : 12/27/2026 9:05:47 PM
 FilePath               : dr-test\proof.txt
 ShadowBytes            : 30
 ShadowHash             : 1E8DEABE25D95D433FCA8E0D96DB4CE006E3EE61DAA5BD9250A80B4630A43B5D
@@ -660,7 +690,7 @@ At C:\Windows\system32\WindowsPowerShell\v1.0\Modules\WindowsServerBackup\window
 
 ComputerName : runnervm4wwbs
 Domain       : 
-GeneratedAt  : 2026-12-27 20:34:39
+GeneratedAt  : 2026-12-27 21:06:43
 PowerShell   : 5.1.20348.6016
 Volume       : C:\
 MaxAgeHours  : 26
@@ -668,6 +698,8 @@ Findings     : {Low, Medium, High}
 ExitCode     : 0
 exit code: 0
 New-BackupDRReport                 PASS   report.html 7393 bytes, 1 finding(s), CSVs written
+
+--- without Windows Server Backup: not run under Windows PowerShell 5.1 (the module cannot be hidden in-session)
 
 =============================== SUMMARY ===============================
 Check                              Result Note

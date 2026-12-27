@@ -204,6 +204,48 @@ if ($htmlOk -and $findingsOk -and $summaryOk) {
     Add-Result 'New-BackupDRReport' 'FAIL' 'report.html, findings.csv or summary.json missing'
 }
 
+# ------------------------------------------------- a machine without Windows Server Backup
+# The Veeam and Veritas case: no Windows Server Backup module and no wbadmin, so the job history and freshness
+# checks must say Unknown with a reason instead of claiming that no backup exists. This runs under PowerShell 7
+# only: Windows PowerShell 5.1 resolves the module from $PSHOME\Modules whatever the session's module path says,
+# so it cannot be hidden in-session there. The branch itself is the same code on both engines.
+if ($PSVersionTable.PSVersion.Major -ge 6) {
+    Write-Log ''
+    Write-Log '--- without Windows Server Backup (the Veeam and Veritas case)'
+    $wrapper = Join-Path $env:TEMP 'backupdr-nowsb.ps1'
+    $noWsbOut = Join-Path $env:TEMP 'backupdr-nowsb.txt'
+    $wrapperBody = @'
+param([string]$PackRoot, [string]$OutFile)
+$dir = Join-Path $env:TEMP ('nowsb-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $dir -Force | Out-Null
+$env:PATH = $dir
+$env:PSModulePath = $dir
+$jobs = (& (Join-Path $PackRoot 'Get-BackupJobReport.ps1') 2>&1 | Out-String)
+$global:LASTEXITCODE = 0
+$fresh = (& (Join-Path $PackRoot 'Test-BackupFreshness.ps1') 2>&1 | Out-String)
+$code = if ($null -eq $LASTEXITCODE) { 0 } else { $LASTEXITCODE }
+$text = "=== Get-BackupJobReport`r`n" + $jobs + "`r`n=== Test-BackupFreshness`r`n" + $fresh + "`r`nfreshness exit code: $code"
+Set-Content -LiteralPath $OutFile -Value $text -Encoding UTF8
+'@
+    Set-Content -LiteralPath $wrapper -Value $wrapperBody -Encoding UTF8
+    $engineExe = (Get-Process -Id $PID).Path
+    & $engineExe -NoProfile -ExecutionPolicy Bypass -File $wrapper -PackRoot $packRoot -OutFile $noWsbOut | Out-Null
+    $noWsb = if (Test-Path $noWsbOut) { Get-Content -LiteralPath $noWsbOut -Raw } else { '' }
+    Write-Log $noWsb.Trim()
+
+    $o = Get-Outcome (($noWsb -match 'Status\s+:\s+Unknown') -and ($noWsb -match 'another product')) 'PASS' 'FAIL'
+    Add-Result 'Get-BackupJobReport without WSB' $o 'says Unknown and names the other-product case'
+
+    $o = Get-Outcome (($noWsb -match 'Status\s+:\s+UNKNOWN') -and ($noWsb -match 'cannot judge') -and ($noWsb -match 'Severity\s+:\s+Low')) 'PASS' 'FAIL'
+    Add-Result 'Test-BackupFreshness without WSB' $o 'UNKNOWN and Low, never NEVER'
+
+    $o = Get-Outcome (($noWsb -notmatch 'NEVER') -and ($noWsb -notmatch 'Status\s+:\s+High') -and ($noWsb -match 'freshness exit code: 0')) 'PASS' 'FAIL'
+    Add-Result 'No false High without WSB' $o 'no High, no NEVER, exit code 0'
+} else {
+    Write-Log ''
+    Write-Log '--- without Windows Server Backup: not run under Windows PowerShell 5.1 (the module cannot be hidden in-session)'
+}
+
 # ---------------------------------------------------------------- summary
 Write-Log ''
 Write-Log '=============================== SUMMARY ==============================='
