@@ -1,0 +1,517 @@
+Certificate and IIS Audit Pack - test transcripts
+============================================================
+
+Each run installs IIS, builds a lab with certificates and sites, then runs every
+script in the pack and asserts the results. Two Windows Server images, two
+PowerShell versions, same pack. All four runs report 53 passed, 0 failed.
+
+
+------------------------------------------------------------
+Windows Server 2025 - Windows PowerShell 5.1
+------------------------------------------------------------
+
+**********************
+Windows PowerShell transcript start
+Start time: 20261227071206
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\888f4b89-f337-413b-b1ce-52a25581c793.ps1'
+Process ID: 2228
+PSVersion: 5.1.26100.34029
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.34029
+BuildVersion: 10.0.26100.34029
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\a\itopskit-cert-iis-audit\itopskit-cert-iis-audit\docs\windows-5.1-transcript.txt
+ITOpsKit Certificate Expiry & IIS Binding Audit - test run
+PowerShell 5.1.26100.34029 on runnervm8z2it
+----------------------------------------------------------------------
+Waiting for the lab sites to answer...
+2026-12-27 07:12:20 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:21 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:21 [INFO] CSV written to C:\ITOpsKitCertLab\cert-output\certs.csv
+PASS  inventory returns the six lab certificates
+PASS  inventory reports about 300 days left on the valid certificate
+PASS  inventory reports the critical certificate inside 7 days
+PASS  inventory reads the DNS names on the valid certificate
+PASS  inventory reports the private key on the valid certificate
+PASS  inventory reports no private key on the public-only certificate
+PASS  inventory reports the SHA-1 signature
+PASS  inventory reports the non-exportable private key
+PASS  inventory writes certificates.csv
+2026-12-27 07:12:21 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:21 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:21 [OK] 13 finding(s) across 11 certificate(s)
+PASS  expiry findings raise CERT-002 High for the critical certificate
+PASS  expiry findings raise CERT-003 Medium for the warning certificate
+PASS  expiry findings leave the valid certificate alone
+PASS  expiry findings raise CERT-005 for the SHA-1 signature
+PASS  expiry findings raise CERT-006 for the non-exportable key
+PASS  expiry findings raise CERT-004 for the certificate without a key
+2026-12-27 07:12:21 [OK] 13 finding(s) across 11 certificate(s)
+PASS  expiry findings accept the inventory through the pipeline
+2026-12-27 07:12:21 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:22 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:24 [OK] 6 binding(s) across 6 site(s), read from applicationHost.config
+2026-12-27 07:12:24 [INFO] CSV written to C:\ITOpsKitCertLab\cert-output\bindings.csv
+PASS  binding inventory returns the six lab sites
+LAB ValidSite=[ITOpsKitLab-Valid] MissingSite=[ITOpsKitLab-Missing] SharedA=[ITOpsKitLab-SharedA]
+LAB sites seen: ITOpsKitLab-Valid, ITOpsKitLab-Warning, ITOpsKitLab-Critical, ITOpsKitLab-Missing, ITOpsKitLab-SharedA, ITOpsKitLab-SharedB
+PASS  binding inventory joins the valid site to its certificate
+PASS  binding inventory reports the days left on the binding certificate
+PASS  binding inventory flags the binding whose certificate was deleted
+PASS  binding inventory parses the port out of the binding information
+PASS  binding inventory reports SNI off on the shared port
+PASS  binding inventory writes iis-bindings.csv
+2026-12-27 07:12:24 [INFO] Probing localhost:8443
+PASS  endpoint check connects to the lab site
+PASS  endpoint check reports the presented certificate thumbprint
+PASS  endpoint check reports the days left on the presented certificate
+PASS  endpoint check reports the negotiated protocol
+PASS  endpoint check raises EP-003 for the self-signed chain
+2026-12-27 07:12:24 [INFO] Probing localhost:8443
+PASS  endpoint check stays quiet about the chain with -AllowUntrusted
+PASS  endpoint check records the chain as untrusted either way
+2026-12-27 07:12:25 [INFO] Probing localhost:8443
+PASS  endpoint check raises EP-002 when the endpoint presents another certificate
+2026-12-27 07:12:25 [INFO] Probing 127.0.0.1:8446
+PASS  endpoint check raises EP-001 for a certificate inside the critical window
+PASS  endpoint check raises EP-004 when the name is not on the certificate
+2026-12-27 07:12:25 [INFO] Probing 127.0.0.1:1
+PASS  endpoint check reports a closed port instead of throwing
+2026-12-27 07:12:27 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:27 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:27 [INFO] 11 certificate(s) inventoried
+2026-12-27 07:12:27 [OK] 13 finding(s) across 11 certificate(s)
+2026-12-27 07:12:27 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:27 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:28 [OK] 6 binding(s) across 6 site(s), read from applicationHost.config
+2026-12-27 07:12:28 [INFO] 6 HTTPS binding(s) checked
+2026-12-27 07:12:28 [INFO] Probing ITOpsKitLab-Valid (localhost:8443)
+2026-12-27 07:12:28 [INFO] Probing ITOpsKitLab-Warning (localhost:8444)
+2026-12-27 07:12:28 [INFO] Probing ITOpsKitLab-Critical (localhost:8446)
+2026-12-27 07:12:28 [INFO] Probing ITOpsKitLab-Missing (localhost:8445)
+2026-12-27 07:12:28 [INFO] Probing ITOpsKitLab-SharedA (itopskit-lab-shared-a:8447)
+2026-12-27 07:12:28 [INFO] Probing ITOpsKitLab-SharedB (itopskit-lab-shared-b:8447)
+2026-12-27 07:12:28 [INFO] Probing localhost:8443
+2026-12-27 07:12:28 [INFO] 7 endpoint(s) probed
+2026-12-27 07:12:28 [INFO] 24 finding(s) collected
+2026-12-27 07:12:29 [INFO] Report written to C:\ITOpsKitCertLab\cert-output\report.html
+2026-12-27 07:12:29 [OK] 11 certificate(s), 6 HTTPS binding(s), 24 finding(s): 6 High, 15 Medium, 3 Low
+PASS  report run exits with code 2 when High findings exist
+PASS  report writes report.html
+PASS  report writes certificates.csv
+PASS  report writes iis-bindings.csv
+PASS  report writes endpoints.csv
+PASS  report writes findings.csv
+PASS  report writes summary.json
+PASS  report HTML carries the findings table
+PASS  report HTML carries the certificate table
+PASS  report HTML names the lab site
+PASS  report HTML carries the server name
+PASS  report HTML has no external resource references
+PASS  report raises IIS-001 for the binding with no certificate
+PASS  report raises IIS-002 for the binding inside the critical window
+PASS  report raises IIS-004 for two HTTPS bindings sharing a port without SNI
+PASS  report keeps the endpoint findings
+PASS  summary counts the certificates
+PASS  summary counts at least one High finding
+PASS  summary records the HTTPS binding count
+----------------------------------------------------------------------
+RESULT: 53 passed, 0 failed
+Lab left at C:\ITOpsKitCertLab for inspection.
+EXIT CODE: 0
+**********************
+Windows PowerShell transcript end
+End time: 20261227071230
+**********************
+
+
+------------------------------------------------------------
+Windows Server 2025 - PowerShell 7
+------------------------------------------------------------
+
+**********************
+PowerShell transcript start
+Start time: 20261227071230
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\ff0c96ee-e216-4e3c-9e8e-eaaee8182ad4.ps1'
+Process ID: 2328
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is D:\a\itopskit-cert-iis-audit\itopskit-cert-iis-audit\docs\pwsh-7-transcript.txt
+ITOpsKit Certificate Expiry & IIS Binding Audit - test run
+PowerShell 7.6.11 on runnervm8z2it
+----------------------------------------------------------------------
+Waiting for the lab sites to answer...
+2026-12-27 07:12:35 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:35 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:35 [INFO] CSV written to C:\ITOpsKitCertLab\cert-output\certs.csv
+PASS  inventory returns the six lab certificates
+PASS  inventory reports about 300 days left on the valid certificate
+PASS  inventory reports the critical certificate inside 7 days
+PASS  inventory reads the DNS names on the valid certificate
+PASS  inventory reports the private key on the valid certificate
+PASS  inventory reports no private key on the public-only certificate
+PASS  inventory reports the SHA-1 signature
+PASS  inventory reports the non-exportable private key
+PASS  inventory writes certificates.csv
+2026-12-27 07:12:35 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:35 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:35 [OK] 13 finding(s) across 11 certificate(s)
+PASS  expiry findings raise CERT-002 High for the critical certificate
+PASS  expiry findings raise CERT-003 Medium for the warning certificate
+PASS  expiry findings leave the valid certificate alone
+PASS  expiry findings raise CERT-005 for the SHA-1 signature
+PASS  expiry findings raise CERT-006 for the non-exportable key
+PASS  expiry findings raise CERT-004 for the certificate without a key
+2026-12-27 07:12:35 [OK] 13 finding(s) across 11 certificate(s)
+PASS  expiry findings accept the inventory through the pipeline
+2026-12-27 07:12:35 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:35 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:36 [OK] 6 binding(s) across 6 site(s), read from applicationHost.config
+2026-12-27 07:12:36 [INFO] CSV written to C:\ITOpsKitCertLab\cert-output\bindings.csv
+PASS  binding inventory returns the six lab sites
+LAB ValidSite=[ITOpsKitLab-Valid] MissingSite=[ITOpsKitLab-Missing] SharedA=[ITOpsKitLab-SharedA]
+LAB sites seen: ITOpsKitLab-Valid, ITOpsKitLab-Warning, ITOpsKitLab-Critical, ITOpsKitLab-Missing, ITOpsKitLab-SharedA, ITOpsKitLab-SharedB
+PASS  binding inventory joins the valid site to its certificate
+PASS  binding inventory reports the days left on the binding certificate
+PASS  binding inventory flags the binding whose certificate was deleted
+PASS  binding inventory parses the port out of the binding information
+PASS  binding inventory reports SNI off on the shared port
+PASS  binding inventory writes iis-bindings.csv
+2026-12-27 07:12:37 [INFO] Probing localhost:8443
+PASS  endpoint check connects to the lab site
+PASS  endpoint check reports the presented certificate thumbprint
+PASS  endpoint check reports the days left on the presented certificate
+PASS  endpoint check reports the negotiated protocol
+PASS  endpoint check raises EP-003 for the self-signed chain
+2026-12-27 07:12:37 [INFO] Probing localhost:8443
+PASS  endpoint check stays quiet about the chain with -AllowUntrusted
+PASS  endpoint check records the chain as untrusted either way
+2026-12-27 07:12:37 [INFO] Probing localhost:8443
+PASS  endpoint check raises EP-002 when the endpoint presents another certificate
+2026-12-27 07:12:37 [INFO] Probing 127.0.0.1:8446
+PASS  endpoint check raises EP-001 for a certificate inside the critical window
+PASS  endpoint check raises EP-004 when the name is not on the certificate
+2026-12-27 07:12:37 [INFO] Probing 127.0.0.1:1
+PASS  endpoint check reports a closed port instead of throwing
+2026-12-27 07:12:39 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:39 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:39 [INFO] 11 certificate(s) inventoried
+2026-12-27 07:12:39 [OK] 13 finding(s) across 11 certificate(s)
+2026-12-27 07:12:39 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:39 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:40 [OK] 6 binding(s) across 6 site(s), read from applicationHost.config
+2026-12-27 07:12:40 [INFO] 6 HTTPS binding(s) checked
+2026-12-27 07:12:40 [INFO] Probing ITOpsKitLab-Valid (localhost:8443)
+2026-12-27 07:12:40 [INFO] Probing ITOpsKitLab-Warning (localhost:8444)
+2026-12-27 07:12:41 [INFO] Probing ITOpsKitLab-Critical (localhost:8446)
+2026-12-27 07:12:41 [INFO] Probing ITOpsKitLab-Missing (localhost:8445)
+2026-12-27 07:12:41 [INFO] Probing ITOpsKitLab-SharedA (itopskit-lab-shared-a:8447)
+2026-12-27 07:12:41 [INFO] Probing ITOpsKitLab-SharedB (itopskit-lab-shared-b:8447)
+2026-12-27 07:12:41 [INFO] Probing localhost:8443
+2026-12-27 07:12:41 [INFO] 7 endpoint(s) probed
+2026-12-27 07:12:41 [INFO] 24 finding(s) collected
+2026-12-27 07:12:41 [INFO] Report written to C:\ITOpsKitCertLab\cert-output\report.html
+2026-12-27 07:12:41 [OK] 11 certificate(s), 6 HTTPS binding(s), 24 finding(s): 6 High, 15 Medium, 3 Low
+PASS  report run exits with code 2 when High findings exist
+PASS  report writes report.html
+PASS  report writes certificates.csv
+PASS  report writes iis-bindings.csv
+PASS  report writes endpoints.csv
+PASS  report writes findings.csv
+PASS  report writes summary.json
+PASS  report HTML carries the findings table
+PASS  report HTML carries the certificate table
+PASS  report HTML names the lab site
+PASS  report HTML carries the server name
+PASS  report HTML has no external resource references
+PASS  report raises IIS-001 for the binding with no certificate
+PASS  report raises IIS-002 for the binding inside the critical window
+PASS  report raises IIS-004 for two HTTPS bindings sharing a port without SNI
+PASS  report keeps the endpoint findings
+PASS  summary counts the certificates
+PASS  summary counts at least one High finding
+PASS  summary records the HTTPS binding count
+----------------------------------------------------------------------
+RESULT: 53 passed, 0 failed
+Lab left at C:\ITOpsKitCertLab for inspection.
+EXIT CODE: 0
+**********************
+PowerShell transcript end
+End time: 20261227071241
+**********************
+
+
+------------------------------------------------------------
+Windows Server 2022 - Windows PowerShell 5.1
+------------------------------------------------------------
+
+**********************
+Windows PowerShell transcript start
+Start time: 20261227071204
+Username: runnervm4wwbs\runneradmin
+RunAs User: runnervm4wwbs\runneradmin
+Configuration Name: 
+Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\27c51467-3221-4538-b348-a9d13297aa97.ps1'
+Process ID: 3520
+PSVersion: 5.1.20348.6016
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.6016
+BuildVersion: 10.0.20348.6016
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\a\itopskit-cert-iis-audit\itopskit-cert-iis-audit\docs\windows-5.1-transcript.txt
+ITOpsKit Certificate Expiry & IIS Binding Audit - test run
+PowerShell 5.1.20348.6016 on runnervm4wwbs
+----------------------------------------------------------------------
+Waiting for the lab sites to answer...
+2026-12-27 07:12:10 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:10 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:10 [INFO] CSV written to C:\ITOpsKitCertLab\cert-output\certs.csv
+PASS  inventory returns the six lab certificates
+PASS  inventory reports about 300 days left on the valid certificate
+PASS  inventory reports the critical certificate inside 7 days
+PASS  inventory reads the DNS names on the valid certificate
+PASS  inventory reports the private key on the valid certificate
+PASS  inventory reports no private key on the public-only certificate
+PASS  inventory reports the SHA-1 signature
+PASS  inventory reports the non-exportable private key
+PASS  inventory writes certificates.csv
+2026-12-27 07:12:10 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:10 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:10 [OK] 13 finding(s) across 11 certificate(s)
+PASS  expiry findings raise CERT-002 High for the critical certificate
+PASS  expiry findings raise CERT-003 Medium for the warning certificate
+PASS  expiry findings leave the valid certificate alone
+PASS  expiry findings raise CERT-005 for the SHA-1 signature
+PASS  expiry findings raise CERT-006 for the non-exportable key
+PASS  expiry findings raise CERT-004 for the certificate without a key
+2026-12-27 07:12:10 [OK] 13 finding(s) across 11 certificate(s)
+PASS  expiry findings accept the inventory through the pipeline
+2026-12-27 07:12:10 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:10 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:12 [OK] 6 binding(s) across 6 site(s), read from applicationHost.config
+2026-12-27 07:12:12 [INFO] CSV written to C:\ITOpsKitCertLab\cert-output\bindings.csv
+PASS  binding inventory returns the six lab sites
+LAB ValidSite=[ITOpsKitLab-Valid] MissingSite=[ITOpsKitLab-Missing] SharedA=[ITOpsKitLab-SharedA]
+LAB sites seen: ITOpsKitLab-Valid, ITOpsKitLab-Warning, ITOpsKitLab-Critical, ITOpsKitLab-Missing, ITOpsKitLab-SharedA, ITOpsKitLab-SharedB
+PASS  binding inventory joins the valid site to its certificate
+PASS  binding inventory reports the days left on the binding certificate
+PASS  binding inventory flags the binding whose certificate was deleted
+PASS  binding inventory parses the port out of the binding information
+PASS  binding inventory reports SNI off on the shared port
+PASS  binding inventory writes iis-bindings.csv
+2026-12-27 07:12:12 [INFO] Probing localhost:8443
+PASS  endpoint check connects to the lab site
+PASS  endpoint check reports the presented certificate thumbprint
+PASS  endpoint check reports the days left on the presented certificate
+PASS  endpoint check reports the negotiated protocol
+PASS  endpoint check raises EP-003 for the self-signed chain
+2026-12-27 07:12:12 [INFO] Probing localhost:8443
+PASS  endpoint check stays quiet about the chain with -AllowUntrusted
+PASS  endpoint check records the chain as untrusted either way
+2026-12-27 07:12:12 [INFO] Probing localhost:8443
+PASS  endpoint check raises EP-002 when the endpoint presents another certificate
+2026-12-27 07:12:12 [INFO] Probing 127.0.0.1:8446
+PASS  endpoint check raises EP-001 for a certificate inside the critical window
+PASS  endpoint check raises EP-004 when the name is not on the certificate
+2026-12-27 07:12:12 [INFO] Probing 127.0.0.1:1
+PASS  endpoint check reports a closed port instead of throwing
+2026-12-27 07:12:14 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:14 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:14 [INFO] 11 certificate(s) inventoried
+2026-12-27 07:12:14 [OK] 13 finding(s) across 11 certificate(s)
+2026-12-27 07:12:14 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:14 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:15 [OK] 6 binding(s) across 6 site(s), read from applicationHost.config
+2026-12-27 07:12:15 [INFO] 6 HTTPS binding(s) checked
+2026-12-27 07:12:15 [INFO] Probing ITOpsKitLab-Valid (localhost:8443)
+2026-12-27 07:12:15 [INFO] Probing ITOpsKitLab-Warning (localhost:8444)
+2026-12-27 07:12:15 [INFO] Probing ITOpsKitLab-Critical (localhost:8446)
+2026-12-27 07:12:15 [INFO] Probing ITOpsKitLab-Missing (localhost:8445)
+2026-12-27 07:12:15 [INFO] Probing ITOpsKitLab-SharedA (itopskit-lab-shared-a:8447)
+2026-12-27 07:12:15 [INFO] Probing ITOpsKitLab-SharedB (itopskit-lab-shared-b:8447)
+2026-12-27 07:12:15 [INFO] Probing localhost:8443
+2026-12-27 07:12:15 [INFO] 7 endpoint(s) probed
+2026-12-27 07:12:15 [INFO] 24 finding(s) collected
+2026-12-27 07:12:16 [INFO] Report written to C:\ITOpsKitCertLab\cert-output\report.html
+2026-12-27 07:12:16 [OK] 11 certificate(s), 6 HTTPS binding(s), 24 finding(s): 6 High, 15 Medium, 3 Low
+PASS  report run exits with code 2 when High findings exist
+PASS  report writes report.html
+PASS  report writes certificates.csv
+PASS  report writes iis-bindings.csv
+PASS  report writes endpoints.csv
+PASS  report writes findings.csv
+PASS  report writes summary.json
+PASS  report HTML carries the findings table
+PASS  report HTML carries the certificate table
+PASS  report HTML names the lab site
+PASS  report HTML carries the server name
+PASS  report HTML has no external resource references
+PASS  report raises IIS-001 for the binding with no certificate
+PASS  report raises IIS-002 for the binding inside the critical window
+PASS  report raises IIS-004 for two HTTPS bindings sharing a port without SNI
+PASS  report keeps the endpoint findings
+PASS  summary counts the certificates
+PASS  summary counts at least one High finding
+PASS  summary records the HTTPS binding count
+----------------------------------------------------------------------
+RESULT: 53 passed, 0 failed
+Lab left at C:\ITOpsKitCertLab for inspection.
+EXIT CODE: 0
+**********************
+Windows PowerShell transcript end
+End time: 20261227071216
+**********************
+
+
+------------------------------------------------------------
+Windows Server 2022 - PowerShell 7
+------------------------------------------------------------
+
+**********************
+PowerShell transcript start
+Start time: 20261227071217
+Username: runnervm4wwbs\runneradmin
+RunAs User: runnervm4wwbs\runneradmin
+Configuration Name: 
+Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\c24c9ee1-498b-420e-a7c7-babdbabc5045.ps1'
+Process ID: 6080
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.20348
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is D:\a\itopskit-cert-iis-audit\itopskit-cert-iis-audit\docs\pwsh-7-transcript.txt
+ITOpsKit Certificate Expiry & IIS Binding Audit - test run
+PowerShell 7.6.11 on runnervm4wwbs
+----------------------------------------------------------------------
+Waiting for the lab sites to answer...
+2026-12-27 07:12:20 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:20 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:20 [INFO] CSV written to C:\ITOpsKitCertLab\cert-output\certs.csv
+PASS  inventory returns the six lab certificates
+PASS  inventory reports about 300 days left on the valid certificate
+PASS  inventory reports the critical certificate inside 7 days
+PASS  inventory reads the DNS names on the valid certificate
+PASS  inventory reports the private key on the valid certificate
+PASS  inventory reports no private key on the public-only certificate
+PASS  inventory reports the SHA-1 signature
+PASS  inventory reports the non-exportable private key
+PASS  inventory writes certificates.csv
+2026-12-27 07:12:20 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:20 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:20 [OK] 13 finding(s) across 11 certificate(s)
+PASS  expiry findings raise CERT-002 High for the critical certificate
+PASS  expiry findings raise CERT-003 Medium for the warning certificate
+PASS  expiry findings leave the valid certificate alone
+PASS  expiry findings raise CERT-005 for the SHA-1 signature
+PASS  expiry findings raise CERT-006 for the non-exportable key
+PASS  expiry findings raise CERT-004 for the certificate without a key
+2026-12-27 07:12:20 [OK] 13 finding(s) across 11 certificate(s)
+PASS  expiry findings accept the inventory through the pipeline
+2026-12-27 07:12:21 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:21 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:21 [OK] 6 binding(s) across 6 site(s), read from applicationHost.config
+2026-12-27 07:12:21 [INFO] CSV written to C:\ITOpsKitCertLab\cert-output\bindings.csv
+PASS  binding inventory returns the six lab sites
+LAB ValidSite=[ITOpsKitLab-Valid] MissingSite=[ITOpsKitLab-Missing] SharedA=[ITOpsKitLab-SharedA]
+LAB sites seen: ITOpsKitLab-Valid, ITOpsKitLab-Warning, ITOpsKitLab-Critical, ITOpsKitLab-Missing, ITOpsKitLab-SharedA, ITOpsKitLab-SharedB
+PASS  binding inventory joins the valid site to its certificate
+PASS  binding inventory reports the days left on the binding certificate
+PASS  binding inventory flags the binding whose certificate was deleted
+PASS  binding inventory parses the port out of the binding information
+PASS  binding inventory reports SNI off on the shared port
+PASS  binding inventory writes iis-bindings.csv
+2026-12-27 07:12:22 [INFO] Probing localhost:8443
+PASS  endpoint check connects to the lab site
+PASS  endpoint check reports the presented certificate thumbprint
+PASS  endpoint check reports the days left on the presented certificate
+PASS  endpoint check reports the negotiated protocol
+PASS  endpoint check raises EP-003 for the self-signed chain
+2026-12-27 07:12:22 [INFO] Probing localhost:8443
+PASS  endpoint check stays quiet about the chain with -AllowUntrusted
+PASS  endpoint check records the chain as untrusted either way
+2026-12-27 07:12:22 [INFO] Probing localhost:8443
+PASS  endpoint check raises EP-002 when the endpoint presents another certificate
+2026-12-27 07:12:22 [INFO] Probing 127.0.0.1:8446
+PASS  endpoint check raises EP-001 for a certificate inside the critical window
+PASS  endpoint check raises EP-004 when the name is not on the certificate
+2026-12-27 07:12:22 [INFO] Probing 127.0.0.1:1
+PASS  endpoint check reports a closed port instead of throwing
+2026-12-27 07:12:24 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:24 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:24 [INFO] 11 certificate(s) inventoried
+2026-12-27 07:12:24 [OK] 13 finding(s) across 11 certificate(s)
+2026-12-27 07:12:24 [INFO] My: 11 certificate(s)
+2026-12-27 07:12:24 [OK] 11 certificate(s) read across 1 store(s)
+2026-12-27 07:12:25 [OK] 6 binding(s) across 6 site(s), read from applicationHost.config
+2026-12-27 07:12:25 [INFO] 6 HTTPS binding(s) checked
+2026-12-27 07:12:25 [INFO] Probing ITOpsKitLab-Valid (localhost:8443)
+2026-12-27 07:12:25 [INFO] Probing ITOpsKitLab-Warning (localhost:8444)
+2026-12-27 07:12:25 [INFO] Probing ITOpsKitLab-Critical (localhost:8446)
+2026-12-27 07:12:25 [INFO] Probing ITOpsKitLab-Missing (localhost:8445)
+2026-12-27 07:12:25 [INFO] Probing ITOpsKitLab-SharedA (itopskit-lab-shared-a:8447)
+2026-12-27 07:12:25 [INFO] Probing ITOpsKitLab-SharedB (itopskit-lab-shared-b:8447)
+2026-12-27 07:12:25 [INFO] Probing localhost:8443
+2026-12-27 07:12:25 [INFO] 7 endpoint(s) probed
+2026-12-27 07:12:25 [INFO] 24 finding(s) collected
+2026-12-27 07:12:25 [INFO] Report written to C:\ITOpsKitCertLab\cert-output\report.html
+2026-12-27 07:12:25 [OK] 11 certificate(s), 6 HTTPS binding(s), 24 finding(s): 6 High, 15 Medium, 3 Low
+PASS  report run exits with code 2 when High findings exist
+PASS  report writes report.html
+PASS  report writes certificates.csv
+PASS  report writes iis-bindings.csv
+PASS  report writes endpoints.csv
+PASS  report writes findings.csv
+PASS  report writes summary.json
+PASS  report HTML carries the findings table
+PASS  report HTML carries the certificate table
+PASS  report HTML names the lab site
+PASS  report HTML carries the server name
+PASS  report HTML has no external resource references
+PASS  report raises IIS-001 for the binding with no certificate
+PASS  report raises IIS-002 for the binding inside the critical window
+PASS  report raises IIS-004 for two HTTPS bindings sharing a port without SNI
+PASS  report keeps the endpoint findings
+PASS  summary counts the certificates
+PASS  summary counts at least one High finding
+PASS  summary records the HTTPS binding count
+----------------------------------------------------------------------
+RESULT: 53 passed, 0 failed
+Lab left at C:\ITOpsKitCertLab for inspection.
+EXIT CODE: 0
+**********************
+PowerShell transcript end
+End time: 20261227071225
+**********************
+
