@@ -21,6 +21,11 @@ Three read-only checks a support engineer runs first:
 
 MIT licensed, no dependencies, no telemetry. https://www.powershellgallery.com/packages/ITOpsKit
 
+## Free sample
+
+Two of those three checks, written out as plain scripts you can read before installing anything, are free:
+https://samirwave838.gumroad.com/l/plnxky
+
 ## The packs
 
 Five packs, $19 each, $49 for all five: https://samirwave838.gumroad.com/l/itopskit-bundle
