@@ -140,6 +140,10 @@ Full transcript, including the warnings the run printed:
   no Exchange and no Entra Connect.
 - The restore proof shows a shadow copy can be read and holds earlier content. It does not test a bare-metal
   restore, a hypervisor restore, or a third-party backup product's own restore path.
+- The Backup and DR pack reads Windows Server Backup and Windows shadow copies. On a server backed up by Veeam,
+  Veritas or another product with its own repository, the job history, freshness, system state and restore proof
+  rows report `Unknown` with that reason rather than a failure. Pass `-SystemStateBackupDate` and `-Target` to make
+  the restore window and the target check exact for that server.
 - Every pack was tested on Windows Server. Windows 10 and 11 are supported for the client-side scripts, but the
   transcripts here are server runs.
 
