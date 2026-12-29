@@ -1,0 +1,41 @@
+{
+  "name": "Department share policy",
+  "roots": [
+    "D:\\Shares\\Departments"
+  ],
+  "includeFiles": false,
+  "excludePaths": [
+    "D:\\Shares\\Departments\\Profiles"
+  ],
+  "remove": [
+    { "identity": "Everyone" },
+    { "identity": "ANONYMOUS LOGON" },
+    { "identity": "Authenticated Users", "rights": "Write, Modify, FullControl" }
+  ],
+  "grant": [
+    {
+      "identity": "BUILTIN\\Users",
+      "rights": "ReadAndExecute, Synchronize",
+      "inheritance": "ContainerInherit, ObjectInherit"
+    },
+    {
+      "identity": "BUILTIN\\Administrators",
+      "rights": "FullControl",
+      "inheritance": "ContainerInherit, ObjectInherit"
+    }
+  ],
+  "preserveExplicit": [
+    "NT AUTHORITY\\SYSTEM",
+    "BUILTIN\\Administrators"
+  ],
+  "inheritance": {
+    "mode": "Enable"
+  },
+  "removeOrphanedSids": false,
+  "share": {
+    "removeIdentities": [ "Everyone" ],
+    "grant": [
+      { "identity": "BUILTIN\\Users", "access": "Change" }
+    ]
+  }
+}

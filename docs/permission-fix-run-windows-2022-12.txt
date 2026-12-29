@@ -1,0 +1,113 @@
+Permission Fix Pack: every script run against a real Windows file server tree
+Runner: windows-2022, Microsoft Windows Server 2022 Datacenter
+Generated 
+2026-12-29 11:16
+ UTC
+
+Permission Fix Pack: every script run against a real Windows file server tree
+Engine: PowerShell 7 (7.6.11)
+Host: Microsoft Windows Server 2022 Datacenter
+Generated 2026-12-29 11:15 UTC
+Pack: D:\a\itopskit-proof\itopskit-proof\packs\PermissionFixPack
+
+=============================== SETUP ===============================
+Tree: D:\a\_temp\pfp-60b2f24b\Shares
+Local groups created: True
+Folders: 26 under the root, 201 files
+Long path built: 294 characters
+Mess built: inheritance off everywhere, Everyone Full Control, explicit PFP Editors grant, deny entry, orphaned group entry, Authenticated Users Modify
+Explicit Everyone entries before: 26
+Share PFPTest created with Everyone Full Control
+Department4 permissions before the change: Everyone|orphan=False|inherited=False BUILTIN\Administrators|orphan=False|inherited=False S-1-5-21-1415638094-3867127699-1520483032-1004|orphan=True|inherited=False
+Pre-change tree hash: 574a04db8c4278a0
+
+=============================== TESTS ===============================
+Snapshot records the tree                        PASS 32 items, 1 share(s), errors 0
+Snapshot records the share                       PASS PFPTest
+Snapshot file is valid JSON                      PASS D:\a\_temp\pfp-60b2f24b\before.json
+Plan finds work to do                            PASS 97 changes: 32 remove, 31 grant, 25 inheritance, 1 orphan report, 0 error
+Plan finds the Everyone entries                  PASS 32 removals
+Plan finds the broken inheritance                PASS 25 folders to re-inherit
+Plan reports the orphaned permission             PASS 1 orphan report(s)
+Plan writes nothing                              PASS tree hash unchanged
+WhatIf writes nothing                            PASS written=0, tree hash unchanged
+WhatIf still shows the changes                   PASS 
+Apply writes the changes                         PASS 27 item(s) written, 0 failed
+Apply reports no failures                        PASS 
+Everyone is gone from every folder               PASS 0 explicit entries left
+Authenticated Users Modify is gone               PASS 0 explicit entries left
+The explicit PFP Editors grant survived          PASS 4 entries still there: 3 grants and the deny
+The excluded folder was not touched              PASS Profiles descriptor identical
+Users can read every folder                      PASS 0 folder(s) missing ReadAndExecute
+Files and content are untouched                  PASS 202 files, hashes identical
+The deny entry was left alone                    PASS PFP Editors deny still on Department3
+The orphaned permission was reported, not removed PASS Department4 still carries the deleted group SID
+The path over 260 characters is clean            PASS everyone=0 users=3, path length 294
+Share permissions were fixed                     PASS Everyone=0, Users Change=1
+A second run changes nothing                     PASS written=0: 
+Compliance passes every rule it fixed            PASS 7 PASS, 1 FAIL, of which orphan: 1
+Compliance names the orphan it was told to leave PASS Unresolvable account(s) still on 1 folder(s), first: D:\a\_temp\pfp-60b2f24b\Shares\Department4 (S-1-5-21-1415638094-3867127699-1520483032-1004)
+Change report is written                         PASS 79 changes in D:\a\_temp\pfp-60b2f24b\PermissionChangeReport.html
+Rollback restores every descriptor               PASS restored=26 failed=0 mismatch=0, hash matches before: True
+Rollback puts the share permission back          PASS Everyone Full Control restored
+A contradictory policy is refused                PASS The policy cannot be applied as written:
+An unknown right name is refused                 PASS 
+A missing account is reported                    PASS 
+
+=============================== SUMMARY ===============================
+31 checks, 31 passed, 0 failed
+
+
+Permission Fix Pack: every script run against a real Windows file server tree
+Engine: Windows PowerShell 5.1 (5.1.20348.6016)
+Host: Microsoft Windows Server 2022 Datacenter
+Generated 2026-12-29 11:16 UTC
+Pack: D:\a\itopskit-proof\itopskit-proof\packs\PermissionFixPack
+
+=============================== SETUP ===============================
+Tree: D:\a\_temp\pfp-221486bf\Shares
+Local groups created: True
+Folders: 26 under the root, 201 files
+Long path built: 294 characters
+Mess built: inheritance off everywhere, Everyone Full Control, explicit PFP Editors grant, deny entry, orphaned group entry, Authenticated Users Modify
+Explicit Everyone entries before: 26
+Share PFPTest created with Everyone Full Control
+Department4 permissions before the change: Everyone|orphan=False|inherited=False BUILTIN\Administrators|orphan=False|inherited=False S-1-5-21-1415638094-3867127699-1520483032-1006|orphan=True|inherited=False
+Pre-change tree hash: 2db5b569908ed3be
+
+=============================== TESTS ===============================
+Snapshot records the tree                        PASS 32 items, 1 share(s), errors 0
+Snapshot records the share                       PASS PFPTest
+Snapshot file is valid JSON                      PASS D:\a\_temp\pfp-221486bf\before.json
+Plan finds work to do                            PASS 97 changes: 32 remove, 31 grant, 25 inheritance, 1 orphan report, 0 error
+Plan finds the Everyone entries                  PASS 32 removals
+Plan finds the broken inheritance                PASS 25 folders to re-inherit
+Plan reports the orphaned permission             PASS 1 orphan report(s)
+Plan writes nothing                              PASS tree hash unchanged
+WhatIf writes nothing                            PASS written=0, tree hash unchanged
+WhatIf still shows the changes                   PASS 
+Apply writes the changes                         PASS 27 item(s) written, 0 failed
+Apply reports no failures                        PASS 
+Everyone is gone from every folder               PASS 0 explicit entries left
+Authenticated Users Modify is gone               PASS 0 explicit entries left
+The explicit PFP Editors grant survived          PASS 4 entries still there: 3 grants and the deny
+The excluded folder was not touched              PASS Profiles descriptor identical
+Users can read every folder                      PASS 0 folder(s) missing ReadAndExecute
+Files and content are untouched                  PASS 202 files, hashes identical
+The deny entry was left alone                    PASS PFP Editors deny still on Department3
+The orphaned permission was reported, not removed PASS Department4 still carries the deleted group SID
+The path over 260 characters is clean            PASS everyone=0 users=3, path length 294
+Share permissions were fixed                     PASS Everyone=0, Users Change=1
+A second run changes nothing                     PASS written=0: 
+Compliance passes every rule it fixed            PASS 7 PASS, 1 FAIL, of which orphan: 1
+Compliance names the orphan it was told to leave PASS Unresolvable account(s) still on 1 folder(s), first: D:\a\_temp\pfp-221486bf\Shares\Department4 (S-1-5-21-1415638094-3867127699-1520483032-1006)
+Change report is written                         PASS 79 changes in D:\a\_temp\pfp-221486bf\PermissionChangeReport.html
+Rollback restores every descriptor               PASS restored=26 failed=0 mismatch=0, hash matches before: True
+Rollback puts the share permission back          PASS Everyone Full Control restored
+A contradictory policy is refused                PASS The policy cannot be applied as written:
+An unknown right name is refused                 PASS 
+A missing account is reported                    PASS 
+
+=============================== SUMMARY ===============================
+31 checks, 31 passed, 0 failed
+
