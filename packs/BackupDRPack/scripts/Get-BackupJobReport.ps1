@@ -17,7 +17,7 @@
     One object per backup source: Source, LastSuccess, AgeHours, NextBackup, Versions, LastFailure,
     LastFailureReason, Status, Detail.
 .LINK
-    https://samirwave838.gumroad.com/l/itopskit-bundle
+    https://gumroad.com/l/itopskit-bundle
 #>
 [CmdletBinding()]
 param(

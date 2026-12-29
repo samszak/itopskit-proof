@@ -27,7 +27,7 @@
 .OUTPUTS
     Writes files to -Path and returns the summary object.
 .LINK
-    https://samirwave838.gumroad.com/l/itopskit-bundle
+    https://gumroad.com/l/itopskit-bundle
 #>
 [CmdletBinding()]
 param(

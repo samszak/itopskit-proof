@@ -86,4 +86,4 @@ Where a check cannot see the truth it says Unknown rather than passing.
 
 Commercial licence: unlimited servers in one organisation, client servers included for MSPs.
 
-Part of ITOpsKit: https://samirwave838.gumroad.com/l/itopskit-bundle
+Part of ITOpsKit: https://gumroad.com/l/itopskit-bundle

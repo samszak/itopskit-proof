@@ -23,7 +23,7 @@
     One object: Domain, TombstoneDays, DeletedObjectLifetimeDays, NewestSystemStateBackup, AgeDays, WindowDays,
     UsedPercentOfWindow, Status, Detail.
 .LINK
-    https://samirwave838.gumroad.com/l/itopskit-bundle
+    https://gumroad.com/l/itopskit-bundle
 #>
 [CmdletBinding()]
 param(

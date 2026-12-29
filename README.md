@@ -30,20 +30,20 @@ Show-ITOpsKitPack
 ## Free sample
 
 Two of those three checks, written out as plain scripts you can read before installing anything, are free:
-https://samirwave838.gumroad.com/l/plnxky
+https://gumroad.com/l/plnxky
 
 ## The packs
 
-Six packs, $19 each, $59 for all six (the six bought separately are $114): https://samirwave838.gumroad.com/l/itopskit-bundle
+Six packs, $19 each, $59 for all six (the six bought separately are $114): https://gumroad.com/l/itopskit-bundle
 
 | Pack | Scripts | What it finds |
 |---|---|---|
-| [Windows Maintenance](https://samirwave838.gumroad.com/l/zinxsgu) | 12 | Disk space, patches, services, event logs, pending reboot, temp cleanup, support bundle |
-| [Active Directory Admin](https://samirwave838.gumroad.com/l/zhjdrs) | 12 | Stale users and computers, password expiry and policy, privileged groups, leavers, bulk unlock |
-| [DHCP and DNS Reporting](https://samirwave838.gumroad.com/l/dns-dhcp-audit) | 8 | Scopes near full, zones accepting unsecured updates, stale records, dead DNS servers clients use |
-| [Certificate Expiry and IIS Binding Audit](https://samirwave838.gumroad.com/l/cert-iis-audit) | 5 | Certificates about to expire, bindings pointing at missing certificates, what each HTTPS endpoint serves |
-| [File Server Access Audit](https://samirwave838.gumroad.com/l/file-server-access-audit) | 5 | Share and NTFS permissions, deleted accounts that still hold access, who has access to what |
-| [Backup and Disaster Recovery Audit](https://samirwave838.gumroad.com/l/backup-dr-audit) | 9 | Backup job age and last failure, shadow copy age and storage, VSS writer state, target capacity, system state restore window, and a restore proof that reads a file out of a shadow copy |
+| [Windows Maintenance](https://gumroad.com/l/zinxsgu) | 12 | Disk space, patches, services, event logs, pending reboot, temp cleanup, support bundle |
+| [Active Directory Admin](https://gumroad.com/l/zhjdrs) | 12 | Stale users and computers, password expiry and policy, privileged groups, leavers, bulk unlock |
+| [DHCP and DNS Reporting](https://gumroad.com/l/dns-dhcp-audit) | 8 | Scopes near full, zones accepting unsecured updates, stale records, dead DNS servers clients use |
+| [Certificate Expiry and IIS Binding Audit](https://gumroad.com/l/cert-iis-audit) | 5 | Certificates about to expire, bindings pointing at missing certificates, what each HTTPS endpoint serves |
+| [File Server Access Audit](https://gumroad.com/l/file-server-access-audit) | 5 | Share and NTFS permissions, deleted accounts that still hold access, who has access to what |
+| [Backup and Disaster Recovery Audit](https://gumroad.com/l/backup-dr-audit) | 9 | Backup job age and last failure, shadow copy age and storage, VSS writer state, target capacity, system state restore window, and a restore proof that reads a file out of a shadow copy |
 
 Every pack is read-only where it can be and takes `-WhatIf` where it changes something. Each one writes an HTML
 report plus CSV, and exits with code 2 when a High finding exists so an RMM can alert on it.

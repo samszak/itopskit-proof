@@ -18,7 +18,7 @@
 .OUTPUTS
     One object per source: Source, LastSuccess, AgeHours, MaxAgeHours, Status, Severity, Detail.
 .LINK
-    https://samirwave838.gumroad.com/l/itopskit-bundle
+    https://gumroad.com/l/itopskit-bundle
 #>
 [CmdletBinding()]
 param(

@@ -13,7 +13,7 @@
 .OUTPUTS
     One object per writer: Writer, WriterId, State, LastError, Healthy, Critical, Status, Detail.
 .LINK
-    https://samirwave838.gumroad.com/l/itopskit-bundle
+    https://gumroad.com/l/itopskit-bundle
 #>
 [CmdletBinding()]
 param(

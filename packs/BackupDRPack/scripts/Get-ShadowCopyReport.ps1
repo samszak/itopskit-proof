@@ -24,7 +24,7 @@
     One object per source volume: Volume, ShadowCopies, OldestCopy, NewestCopy, OldestAgeDays, MaxGB, UsedGB,
     UsedPercentOfMax, Status, Detail.
 .LINK
-    https://samirwave838.gumroad.com/l/itopskit-bundle
+    https://gumroad.com/l/itopskit-bundle
 #>
 [CmdletBinding()]
 param(

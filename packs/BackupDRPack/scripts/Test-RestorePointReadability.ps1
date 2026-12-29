@@ -33,7 +33,7 @@
     One object: Volume, ShadowId, ShadowCreated, FilePath, ShadowBytes, ShadowHash, LiveHash,
     ContentDiffersFromLive, Status, Detail.
 .LINK
-    https://samirwave838.gumroad.com/l/itopskit-bundle
+    https://gumroad.com/l/itopskit-bundle
 #>
 [CmdletBinding()]
 param(

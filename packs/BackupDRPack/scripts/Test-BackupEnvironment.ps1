@@ -15,7 +15,7 @@
 .OUTPUTS
     One object per check: Check, Result, Detail, Value.
 .LINK
-    https://samirwave838.gumroad.com/l/itopskit-bundle
+    https://gumroad.com/l/itopskit-bundle
 #>
 [CmdletBinding()]
 param(
