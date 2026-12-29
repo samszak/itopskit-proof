@@ -1,0 +1,89 @@
+ITOpsKit.PermissionFixFree: the free edition run against a real Windows file server tree
+Runner: windows-2022, Microsoft Windows Server 2022 Datacenter
+Generated 
+2026-12-29 11:22
+ UTC
+
+ITOpsKit.PermissionFixFree: the free edition run against a real Windows file server tree
+Engine: PowerShell 7 (7.6.11)
+Host: Microsoft Windows Server 2022 Datacenter
+Generated 2026-12-29 11:21 UTC
+Module: D:\a\itopskit-proof\itopskit-proof\free-editions\ITopskit.PermissionFixFree
+
+=============================== SETUP ===============================
+Tree built: one Everyone folder, one Authenticated Users folder, one deleted-group entry, one deny entry, one excluded Everyone folder, and a share that gives Everyone Full Control
+
+=============================== PACKAGE ===============================
+The package has a manifest and a module file         PASS 
+No paid script is inside the package                 PASS 
+The package does not name a paid script              PASS 
+No trace of the tooling that built it                PASS 
+The module imports from a clean copy                 PASS Test-PermissionMess
+It exports exactly one command                       PASS 1 command(s)
+
+=============================== COMMAND ===============================
+It finds the Everyone folder                         PASS 1 found
+It finds the Authenticated Users folder              PASS 1 found
+It finds the folder with inheritance switched off    PASS 2 found, expected 2
+It finds the permission for the deleted group        PASS 1 found
+It finds the deny entry                              PASS 1 found
+It finds the share that gives Everyone access        PASS 1 found
+It leaves the excluded folder out                    PASS Profiles not reported
+It changes nothing                                   PASS tree hash unchanged
+The summary carries the counts                       PASS folders=6 everyone=1 deleted=1 share=1
+The summary changes nothing either                   PASS tree hash unchanged
+
+Sample of what a buyer sees:
+  DeletedAccount  D:\a\_temp\pfpfree-fbe7ee29\Shares\Orphaned
+  InheritanceOff  D:\a\_temp\pfpfree-fbe7ee29\Shares\Open
+  EveryoneWrite  D:\a\_temp\pfpfree-fbe7ee29\Shares\Open
+  DenyEntry  D:\a\_temp\pfpfree-fbe7ee29\Shares\Denied
+  InheritanceOff  D:\a\_temp\pfpfree-fbe7ee29\Shares\AuthUsers
+  AuthenticatedUsersWrite  D:\a\_temp\pfpfree-fbe7ee29\Shares\AuthUsers
+  ShareEveryone  PFPFreeTest
+
+=============================== SUMMARY ===============================
+16 checks, 16 passed, 0 failed
+
+
+ITOpsKit.PermissionFixFree: the free edition run against a real Windows file server tree
+Engine: Windows PowerShell 5.1 (5.1.20348.6016)
+Host: Microsoft Windows Server 2022 Datacenter
+Generated 2026-12-29 11:22 UTC
+Module: D:\a\itopskit-proof\itopskit-proof\free-editions\ITopskit.PermissionFixFree
+
+=============================== SETUP ===============================
+Tree built: one Everyone folder, one Authenticated Users folder, one deleted-group entry, one deny entry, one excluded Everyone folder, and a share that gives Everyone Full Control
+
+=============================== PACKAGE ===============================
+The package has a manifest and a module file         PASS 
+No paid script is inside the package                 PASS 
+The package does not name a paid script              PASS 
+No trace of the tooling that built it                PASS 
+The module imports from a clean copy                 PASS Test-PermissionMess
+It exports exactly one command                       PASS 1 command(s)
+
+=============================== COMMAND ===============================
+It finds the Everyone folder                         PASS 1 found
+It finds the Authenticated Users folder              PASS 1 found
+It finds the folder with inheritance switched off    PASS 2 found, expected 2
+It finds the permission for the deleted group        PASS 1 found
+It finds the deny entry                              PASS 1 found
+It finds the share that gives Everyone access        PASS 1 found
+It leaves the excluded folder out                    PASS Profiles not reported
+It changes nothing                                   PASS tree hash unchanged
+The summary carries the counts                       PASS folders=6 everyone=1 deleted=1 share=1
+The summary changes nothing either                   PASS tree hash unchanged
+
+Sample of what a buyer sees:
+  DeletedAccount  D:\a\_temp\pfpfree-aa42ed81\Shares\Orphaned
+  InheritanceOff  D:\a\_temp\pfpfree-aa42ed81\Shares\Open
+  EveryoneWrite  D:\a\_temp\pfpfree-aa42ed81\Shares\Open
+  DenyEntry  D:\a\_temp\pfpfree-aa42ed81\Shares\Denied
+  InheritanceOff  D:\a\_temp\pfpfree-aa42ed81\Shares\AuthUsers
+  AuthenticatedUsersWrite  D:\a\_temp\pfpfree-aa42ed81\Shares\AuthUsers
+  ShareEveryone  PFPFreeTest
+
+=============================== SUMMARY ===============================
+16 checks, 16 passed, 0 failed
+
