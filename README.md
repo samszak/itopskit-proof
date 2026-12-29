@@ -21,6 +21,12 @@ Three read-only checks a support engineer runs first:
 
 MIT licensed, no dependencies, no telemetry. https://www.powershellgallery.com/packages/ITOpsKit
 
+The module also lists the paid packs from the console, so you can read a pack page without hunting for it:
+
+```powershell
+Show-ITOpsKitPack
+```
+
 ## Free sample
 
 Two of those three checks, written out as plain scripts you can read before installing anything, are free:
