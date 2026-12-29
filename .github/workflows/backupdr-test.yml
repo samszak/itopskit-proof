@@ -57,7 +57,7 @@ jobs:
         if: always()
         shell: pwsh
         run: |
-          git config user.name "ITOpsKit"
+          git config user.name "Workbench Studio"
           git config user.email "samszak@users.noreply.github.com"
           git add docs/
           git commit -m "Add the backup and disaster recovery run on a real Windows Server" || echo "nothing to commit"
