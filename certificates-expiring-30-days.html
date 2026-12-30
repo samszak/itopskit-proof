@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find every certificate expiring in the next 30 days, across every server, in one command</title>
+<meta name="description" content="One PowerShell command to list every certificate expiring in the next 30 days on every Windows server, what it does not cover, and how to check the endpoint too.">
+<style>
+body{font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1b1b1b;max-width:44rem;margin:0 auto;padding:2rem 1.25rem}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 1rem}
+h2{font-size:1.15rem;margin:2rem 0 .5rem}
+pre{background:#0f172a;color:#e8eef7;padding:1rem;overflow-x:auto;border-radius:6px;font-size:.86rem;line-height:1.45}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+p code,li code{background:#eef1f5;padding:.1rem .3rem;border-radius:4px;font-size:.9em}
+a{color:#0b5cad}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #e3e3e3;font-size:.9rem;color:#555}
+</style>
+</head>
+<body>
+<h1>Find every certificate expiring in the next 30 days, across every server, in one command</h1>
+<p>A certificate that expires on a Sunday night does not announce itself. The site keeps answering on port 80, the monitoring checks HTTP 200 on the health endpoint, and the first person to notice is a customer on Monday morning.</p>
+<p>The check itself is one command per server, and it can be run against all of them at once.</p>
+<h2>The one-liner</h2>
+<pre><code>$servers = (Get-ADComputer -Filter 'Enabled -eq $true' -Properties Name).Name
+
+Invoke-Command -ComputerName $servers -ScriptBlock {
+    Get-ChildItem Cert:\LocalMachine\My |
+        Where-Object { $_.NotAfter -lt (Get-Date).AddDays(30) } |
+        Select-Object @{ n = 'Server';   e = { $env:COMPUTERNAME } },
+                      Subject,
+                      NotAfter,
+                      @{ n = 'DaysLeft'; e = { [int]($_.NotAfter - (Get-Date)).TotalDays } },
+                      Thumbprint
+} | Sort-Object DaysLeft | Format-Table -AutoSize</code></pre>
+<p>If the machines are not in AD, replace the first line with a list you keep yourself:</p>
+<pre><code>$servers = Get-Content .\servers.txt</code></pre>
+<h2>Why it works</h2>
+<p><code>Cert:\LocalMachine\My</code> is the local machine's Personal store. It is a normal PowerShell drive, so <code>Get-ChildItem</code> enumerates certificates and every object has <code>NotAfter</code> on it. No module to install, no certificate tooling, nothing to buy.</p>
+<p><code>Invoke-Command</code> runs that same block on each machine over WinRM and brings the objects back. Each result carries the computer name, because the block reads <code>$env:COMPUTERNAME</code> on the remote side, not on yours.</p>
+<p><code>Where-Object { $_.NotAfter -lt (Get-Date).AddDays(30) }</code> is the whole filter. Change 30 to 60 for a wider net, or to 7 when you are triaging an outage.</p>
+<h2>What you need for it to actually reach the servers</h2>
+<ul><li>WinRM enabled on the targets: <code>Enable-PSRemoting -Force</code> on each one, or by GPO in a domain.</li><li>An account that is a local administrator on the targets, because reading the machine store needs it.</li><li>The <code>ActiveDirectory</code> module on the machine you run it from, if you are using <code>Get-ADComputer</code> (RSAT).</li><li>Machines that are switched on. <code>Invoke-Command</code> skips what it cannot reach, and the errors are easy to miss if you pipe everything into <code>Format-Table</code> first. Collect them:</li></ul>
+<pre><code>$results = Invoke-Command -ComputerName $servers -ScriptBlock {
+    Get-ChildItem Cert:\LocalMachine\My |
+        Where-Object { $_.NotAfter -lt (Get-Date).AddDays(30) } |
+        Select-Object @{ n = 'Server'; e = { $env:COMPUTERNAME } }, Subject, NotAfter,
+                      @{ n = 'DaysLeft'; e = { [int]($_.NotAfter - (Get-Date)).TotalDays } }
+} -ErrorAction SilentlyContinue -ErrorVariable failed
+
+$results | Sort-Object DaysLeft | Format-Table -AutoSize
+"Unreachable: " + ($failed.TargetObject -join ', ')</code></pre>
+<h2>Three things this command does not tell you</h2>
+<p>It reads one store on each machine. That is the Personal store, and most servers also have certificates that matter in <code>LocalMachine\WebHosting</code> (IIS central certificate store) and <code>LocalMachine\Root</code>. Add them if you use them:</p>
+<pre><code>Get-ChildItem Cert:\LocalMachine\WebHosting</code></pre>
+<p>It tells you what is in the store, not what IIS is bound to. A site can be bound to a certificate that was deleted from the store, and IIS keeps the binding and serves the failure. That is a different question, and the answer lives in <code>applicationHost.config</code> (or <code>Get-WebBinding</code> with the IIS module loaded).</p>
+<p>It tells you what is in the store, not what the endpoint presents. Behind a load balancer, the certificate the client sees is often not the one on the server you just checked. The only way to know that is to connect to the endpoint and read the certificate off the wire:</p>
+<pre><code>$req = [Net.HttpWebRequest]::Create('https://www.example.com')
+$req.ServerCertificateValidationCallback = { $true }
+$req.GetResponse() | Out-Null
+$cert = [Security.Cryptography.X509Certificates.X509Certificate2]$req.ServicePoint.Certificate
+[pscustomobject]@{
+    Subject  = $cert.Subject
+    NotAfter = $cert.NotAfter
+    DaysLeft = [int]($cert.NotAfter - (Get-Date)).TotalDays
+}</code></pre>
+<p>That is the check that catches the case everyone misses: the server holding a fresh certificate while the thing in front of it still serves the old one.</p>
+<p>One caveat on that snippet: <code>ServicePoint.Certificate</code> is a .NET Framework property, so it answers in Windows PowerShell 5.1 and returns nothing in PowerShell 7. In 7 the same job is <code>System.Net.Security.SslStream</code> with a validation callback that records the certificate instead of rejecting it. I run this part in 5.1 for that reason.</p>
+<h2>Doing this every month</h2>
+<p>Run the one-liner from a scheduled task on a management box, write the output to a CSV, and compare against last month. The CSV is the part that matters: a table on a console is forgotten, a file with dates in it is a record.</p>
+<pre><code>$results | Export-Csv .\expiring-certs-$(Get-Date -Format yyyyMMdd).csv -NoTypeInformation</code></pre>
+<p>If you want the wider version of this - the IIS bindings joined to their certificates, the endpoints probed for what they actually present, the findings graded and written into one HTML report with the CSVs behind it - that is what I packaged: <a href="https://workbenchstudio.gumroad.com/l/cert-iis-audit">Certificate Expiry and IIS Binding Audit</a>. The command above is free and stays free; the pack is the rest of the job.</p>
+<footer>Workbench Studio - read-only PowerShell for Windows admins. <a href="https://workbenchstudio.gumroad.com/">Store</a> · <a href="https://github.com/samszak/itopskit-proof">Test transcripts</a></footer>
+</body>
+</html>
