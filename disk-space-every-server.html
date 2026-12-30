@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which server is about to run out of disk? One command across every server</title>
+<meta name="description" content="One PowerShell command that lists free disk space on every Windows server, sorted worst first, plus what it does not tell you about growth and mount points.">
+<style>
+body{font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1b1b1b;max-width:44rem;margin:0 auto;padding:2rem 1.25rem}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 1rem}
+h2{font-size:1.15rem;margin:2rem 0 .5rem}
+pre{background:#0f172a;color:#e8eef7;padding:1rem;overflow-x:auto;border-radius:6px;font-size:.86rem;line-height:1.45}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+p code,li code{background:#eef1f5;padding:.1rem .3rem;border-radius:4px;font-size:.9em}
+a{color:#0b5cad}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #e3e3e3;font-size:.9rem;color:#555}
+</style>
+</head>
+<body>
+<h1>Which server is about to run out of disk? One command across every server</h1>
+<p>The alert fires at 10% free. On a 4 TB data volume that is 400 GB of headroom and nobody cares. On the 60 GB system volume of the server nobody logs into, 10% is six gigabytes, and by the time the alert is read the volume is full and the print spooler, the event log and the backup agent have all stopped writing.</p>
+<p>Free space in gigabytes is the wrong number to alert on, and checking servers one at a time is the wrong way to collect it. This is the check, run against every machine at once.</p>
+<h2>The command</h2>
+<pre><code>$servers = (Get-ADComputer -Filter 'Enabled -eq $true' -Properties Name).Name
+
+Invoke-Command -ComputerName $servers -ScriptBlock {
+    Get-CimInstance Win32_LogicalDisk -Filter 'DriveType = 3' |
+        Select-Object @{ n = 'Server';  e = { $env:COMPUTERNAME } },
+                      DeviceID,
+                      @{ n = 'Label';   e = { $_.VolumeName } },
+                      @{ n = 'SizeGB';  e = { [math]::Round($_.Size / 1GB, 1) } },
+                      @{ n = 'FreeGB';  e = { [math]::Round($_.FreeSpace / 1GB, 1) } },
+                      @{ n = 'FreePct'; e = { [math]::Round(($_.FreeSpace / $_.Size) * 100, 1) } }
+} -ErrorAction SilentlyContinue -ErrorVariable unreachable |
+    Sort-Object FreePct
+
+"Unreachable: " + ($unreachable.TargetObject -join ', ')</code></pre>
+<p>If the servers are not in AD, swap the first line for a list you keep yourself:</p>
+<pre><code>$servers = Get-Content .\servers.txt</code></pre>
+<h2>Why each part is there</h2>
+<p><code>DriveType = 3</code> keeps fixed local disks and drops everything else: 2 is removable, 4 is a mapped network drive, 5 is a CD or DVD. Without that filter you get a row for every mapped drive on every server and the table stops being readable.</p>
+<p><code>Get-CimInstance</code> rather than <code>Get-WmiObject</code>. The old cmdlet only exists in Windows PowerShell 5.1, so a script built on it stops working the day the task moves to PowerShell 7. CIM works on both.</p>
+<p>Sorting on <code>FreePct</code> and not on <code>FreeGB</code> is the point of the whole thing. Percentages put a 9 GB volume at 4% above a 4 TB volume at 40%, which is the order you want to work in. Ascending sort leaves the worst volume at the top of the console, which is where you will look first.</p>
+<p><code>-ErrorVariable unreachable</code> is not optional on a real estate. Servers get switched off, renamed, or lose the firewall rule, and <code>Invoke-Command</code> writes those failures to the error stream and carries on. Without collecting them you get a clean-looking table that quietly covers 140 of your 152 servers. The last line prints the missing ones.</p>
+<h2>What it needs to reach the servers</h2>
+<ul>
+<li>WinRM listening on the targets: <code>Enable-PSRemoting -Force</code> on each, or a GPO that does it.</li>
+<li>An account that is a local administrator on the targets. Reading another machine's volumes over CIM requires it.</li>
+<li>The <code>ActiveDirectory</code> module on the machine you run it from, if you use <code>Get-ADComputer</code> (part of RSAT).</li>
+<li>Port 5985 open between you and the targets, or 5986 if you have moved to HTTPS listeners.</li>
+</ul>
+<h2>Three things this command does not tell you</h2>
+<p>It does not tell you how fast the volume is filling. A server at 11% that has been at 11% for a year is stable; a server at 30% that drops four points a week is a ticket for next month. Two runs and a date on each are enough to see the difference:</p>
+<pre><code>$results = Invoke-Command -ComputerName $servers -ScriptBlock {
+    Get-CimInstance Win32_LogicalDisk -Filter 'DriveType = 3' |
+        Select-Object @{ n = 'Server'; e = { $env:COMPUTERNAME } }, DeviceID,
+                      @{ n = 'FreeGB'; e = { [math]::Round($_.FreeSpace / 1GB, 1) } }
+} -ErrorAction SilentlyContinue
+
+$results | Export-Csv ".\diskspace-$(Get-Date -Format yyyyMMdd).csv" -NoTypeInformation</code></pre>
+<p>It does not tell you what is using the space. <code>Win32_LogicalDisk</code> reports totals, not folders. Finding the consumer is a different job, and on a file server it is usually one of four things: an old backup chain left on the data volume, IIS or Windows Update logs, a profile folder that grew after a mailbox migration, or shadow copies. Guessing at it from the free-space number wastes a maintenance window.</p>
+<p>It does not see volumes that are not mounted as drive letters. Mount points under an empty NTFS folder, cluster shared volumes, and Storage Spaces volumes without a letter do not appear in <code>Win32_LogicalDisk</code> at all, so a server can look healthy in this table while a 2 TB mount point underneath <code>C:\Data</code> is full. If you use mount points, <code>Get-Volume</code> from the Storage module covers them, at the cost of a different set of properties per server version.</p>
+<h2>Running it on a schedule</h2>
+<p>A console table is forgotten by lunchtime. Put the CSV somewhere shared, one file per run, and keep them. When a volume fills, the previous month's files tell you whether it was slow growth or a single event, and that is the difference between resizing a volume and finding the job that started writing to it.</p>
+<p>The wider version of this is what I packaged: the disk report above, plus temp cleanup that reports what it would delete before deleting it, pending-reboot checks, stopped-service repair, installed software and startup inventory, an event log digest, and one HTML report with the CSVs behind it. It is the <a href="https://workbenchstudio.gumroad.com/l/zinxsgu">Windows Maintenance Pack</a>. The command above is free and stays free; the pack is the rest of the job.</p>
+<footer>Workbench Studio - read-only PowerShell for Windows admins. <a href="https://workbenchstudio.gumroad.com/">Store</a> · <a href="https://github.com/samszak/itopskit-proof">Test transcripts</a></footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who has write access to that share? Finding broad permissions and dead accounts on a file server</title>
+<meta name="description" content="PowerShell commands to list every SMB share with its share-level permissions, find Everyone and Authenticated Users with write access, and spot access rules pointing at accounts that no longer exist.">
+<style>
+body{font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1b1b1b;max-width:44rem;margin:0 auto;padding:2rem 1.25rem}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 1rem}
+h2{font-size:1.15rem;margin:2rem 0 .5rem}
+pre{background:#0f172a;color:#e8eef7;padding:1rem;overflow-x:auto;border-radius:6px;font-size:.86rem;line-height:1.45}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+p code,li code{background:#eef1f5;padding:.1rem .3rem;border-radius:4px;font-size:.9em}
+a{color:#0b5cad}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #e3e3e3;font-size:.9rem;color:#555}
+</style>
+</head>
+<body>
+<h1>Who has write access to that share? Finding broad permissions and dead accounts on a file server</h1>
+<p>Nobody creates a share with <code>Everyone: Modify</code> on purpose in 2026. It happens the way most of these happen: a share was built in a hurry for a migration, the permission was meant to be temporary, and the ticket to tighten it was closed when the project ended.</p>
+<p>Share permissions and NTFS permissions are two different lists, on two different objects, and effective access is what survives both. If you only look at one, you are guessing. Here is how to read both off the server and see the rules that matter.</p>
+<h2>Every share, with its share-level permissions</h2>
+<pre><code>$server  = 'FS01'
+$session = New-CimSession -ComputerName $server
+
+Get-SmbShare -CimSession $session |
+    Where-Object { $_.Name -notlike '*$' } |
+    ForEach-Object {
+        [pscustomobject]@{
+            Share    = $_.Name
+            Path     = $_.Path
+            ShareAcl = (Get-SmbShareAccess -CimSession $session -Name $_.Name |
+                        ForEach-Object { "$($_.AccountName) = $($_.AccessRight)" }) -join '; '
+        }
+    } | Format-Table -Wrap
+
+Remove-CimSession $session</code></pre>
+<p><code>-notlike '*$'</code> drops the administrative shares: <code>C$</code>, <code>ADMIN$</code>, <code>IPC$</code> and the print share. They exist on every server, you did not create them, and leaving them in triples the length of the output with rows you will skip past anyway.</p>
+<p><code>Get-SmbShareAccess</code> is the share-level list, the one that shows in the share's Advanced dialog. <code>AccessRight</code> is one of Full, Change or Read, and <code>AccessControlType</code> on the same object is Allow or Deny. Deny on a share is rare and always worth reading twice, because it beats every Allow underneath it.</p>
+<h2>Then the NTFS side, looking only for broad write</h2>
+<pre><code>$root   = 'D:\Shares'
+$broad  = @('Everyone', 'BUILTIN\Users', 'NT AUTHORITY\Authenticated Users')
+$modify = [Security.AccessControl.FileSystemRights]::Modify
+
+Get-ChildItem -Path $root -Directory -Recurse -Depth 2 -ErrorAction SilentlyContinue |
+    ForEach-Object {
+        $folder = $_.FullName
+        (Get-Acl -Path $folder).Access |
+            Where-Object {
+                $_.AccessControlType -eq 'Allow' -and
+                $_.IdentityReference.Value -in $broad -and
+                ($_.FileSystemRights -band $modify)
+            } |
+            Select-Object @{ n = 'Folder';  e = { $folder } },
+                          @{ n = 'Account'; e = { $_.IdentityReference.Value } },
+                          @{ n = 'Rights';  e = { $_.FileSystemRights } },
+                          @{ n = 'Inherited'; e = { $_.IsInherited } }
+    } | Sort-Object Account | Format-Table -AutoSize</code></pre>
+<p><code>-band $modify</code> is a bitwise test, not a string match. <code>FileSystemRights</code> is a flags value, so <code>Modify</code>, <code>FullControl</code> and <code>Write</code> all have to be caught, and a plain <code>-match 'Modify'</code> misses <code>FullControl</code> entirely. <code>-band</code> asks "does this rule include the Modify bits", which is the question.</p>
+<p><code>IdentityReference.Value</code> instead of comparing the object itself: the reference is an NTAccount object, and comparing that to the string <code>'Everyone'</code> returns false even when it prints as Everyone. Reading <code>.Value</code> gives the name you can compare.</p>
+<p><code>IsInherited</code> is the column that tells you where to fix it. An inherited rule is set higher up, so changing it on the folder you are looking at does nothing useful. That is the single most common wasted hour in this job.</p>
+<h2>Rules pointing at accounts that no longer exist</h2>
+<p>When a user is deleted from AD, the ACE stays on the folder, carrying the old SID. <code>Get-Acl</code> resolves the names it can and leaves the rest as raw SIDs, so the test is simple:</p>
+<pre><code>Get-ChildItem -Path $root -Directory -Recurse -Depth 2 -ErrorAction SilentlyContinue |
+    ForEach-Object {
+        $folder = $_.FullName
+        (Get-Acl -Path $folder).Access |
+            Where-Object { $_.IdentityReference.Value -match '^S-1-5-21-' } |
+            Select-Object @{ n = 'Folder'; e = { $folder } },
+                          @{ n = 'OrphanSid'; e = { $_.IdentityReference.Value } },
+                          @{ n = 'Rights'; e = { $_.FileSystemRights } }
+    }</code></pre>
+<p>A SID in that output means the account was deleted, or the name cannot be resolved from the machine you are running this on. Those two look identical from here, which matters if you are running it against a member server that cannot reach a domain controller. Run it on the file server itself, or on a machine that can resolve the domain, before you treat a SID as an orphan.</p>
+<h2>Three things these commands do not tell you</h2>
+<p>They do not give you effective access for a person. A user is almost never named in an ACE. They are in a group, the group is nested in two more groups, and one of those has the permission. Working out what a given person can actually do on a share means expanding their group membership recursively and intersecting that with both the share and NTFS lists, taking the least permissive of the two for each identity, with Deny winning. <code>Get-Acl</code> does none of that.</p>
+<p>They do not see below the depth you asked for. <code>-Depth 2</code> is a deliberate limit, because a recursive ACL walk on a real file server with millions of files takes hours and hammers the disk. The consequence is that a badly permissioned folder four levels down is invisible here. Raise the depth on a specific branch when you have a reason to, not across the whole volume.</p>
+<p>They do not grade anything. A hundred rules where Everyone has write on a scratch share is fine; one such rule on the payroll folder is an incident. The commands produce the list, and reading the list is still your job.</p>
+<h2>Doing it as a recurring check</h2>
+<p>Run it quarterly and keep the CSV. The value is in the diff: a share that was tight last quarter and broad this quarter points at a change someone made and did not document, and that is a much easier conversation than "your permissions are a mess".</p>
+<pre><code>$out = ".\share-acl-$(Get-Date -Format yyyyMMdd).csv"
+# pipe the two Select-Object blocks above into Export-Csv -Path $out -NoTypeInformation</code></pre>
+<p>The wider version of this is what I packaged: the share inventory and ACL collection above, group-expanded effective access for a named identity with the permission's source reported, findings graded High, Medium and Low (broad write at the share level and at the NTFS root are High), an HTML report with the CSVs behind it, and an exit code of 2 when a High finding exists so a scheduled task can alert on it. It is the <a href="https://workbenchstudio.gumroad.com/l/file-server-access-audit">File Server Access Audit</a>. The commands above are free and stay free; the pack is the rest of the job.</p>
+<footer>Workbench Studio - read-only PowerShell for Windows admins. <a href="https://workbenchstudio.gumroad.com/">Store</a> · <a href="https://github.com/samszak/itopskit-proof">Test transcripts</a></footer>
+</body>
+</html>
