@@ -34,7 +34,9 @@ https://gumroad.com/l/plnxky
 
 ## The packs
 
-Six packs, $19 each, $59 for all six (the six bought separately are $114): https://gumroad.com/l/itopskit-bundle
+Six audit packs, $19 each, $59 for all six (the six bought separately are $114): https://gumroad.com/l/itopskit-bundle
+
+The PC Swap Pack is the seventh and is sold on its own, because it does a job instead of writing a report.
 
 | Pack | Scripts | What it finds |
 |---|---|---|
@@ -44,6 +46,7 @@ Six packs, $19 each, $59 for all six (the six bought separately are $114): https
 | [Certificate Expiry and IIS Binding Audit](https://gumroad.com/l/cert-iis-audit) | 5 | Certificates about to expire, bindings pointing at missing certificates, what each HTTPS endpoint serves |
 | [File Server Access Audit](https://gumroad.com/l/file-server-access-audit) | 5 | Share and NTFS permissions, deleted accounts that still hold access, who has access to what |
 | [Backup and Disaster Recovery Audit](https://gumroad.com/l/backup-dr-audit) | 9 | Backup job age and last failure, shadow copy age and storage, VSS writer state, target capacity, system state restore window, and a restore proof that reads a file out of a shadow copy |
+| [PC Swap](https://gumroad.com/l/pc-swap) | 2 | Carries a Windows profile to a new PC (files, Outlook signatures, bookmarks, mapped drives), then names every file, signature, bookmark and drive that did not arrive |
 
 Every pack is read-only where it can be and takes `-WhatIf` where it changes something. Each one writes an HTML
 report plus CSV, and exits with code 2 when a High finding exists so an RMM can alert on it.
