@@ -36,7 +36,7 @@ https://gumroad.com/l/plnxky
 
 Six audit packs, $19 each, $59 for all six (the six bought separately are $114): https://gumroad.com/l/itopskit-bundle
 
-The PC Swap Pack is the seventh and is sold on its own, because it does a job instead of writing a report.
+Two packs are sold on their own because they do a job instead of writing a report: PC Swap and Disk Cleanup.
 
 | Pack | Scripts | What it finds |
 |---|---|---|
@@ -47,11 +47,27 @@ The PC Swap Pack is the seventh and is sold on its own, because it does a job in
 | [File Server Access Audit](https://gumroad.com/l/file-server-access-audit) | 5 | Share and NTFS permissions, deleted accounts that still hold access, who has access to what |
 | [Backup and Disaster Recovery Audit](https://gumroad.com/l/backup-dr-audit) | 9 | Backup job age and last failure, shadow copy age and storage, VSS writer state, target capacity, system state restore window, and a restore proof that reads a file out of a shadow copy |
 | [PC Swap](https://gumroad.com/l/pc-swap) | 2 | Carries a Windows profile to a new PC (files, Outlook signatures, bookmarks, mapped drives), then names every file, signature, bookmark and drive that did not arrive |
+| [Disk Cleanup](https://gumroad.com/l/disk-cleanup) | 2 | Clears seven named junk locations and old user profiles, refuses junctions and system folders, and reports the bytes each target gave back |
 
 Every pack is read-only where it can be and takes `-WhatIf` where it changes something. Each one writes an HTML
 report plus CSV, and exits with code 2 when a High finding exists so an RMM can alert on it.
 
 ## What was actually run
+
+### Disk Cleanup Pack, on two real Windows images
+
+30 checks, 30 passed, on Windows Server 2022 and again on Windows Server 2025, under PowerShell 7.4.6. The run
+plants junk in the real locations on a live machine, then checks the three things that matter.
+
+The read-only report measures it and deletes nothing. The dry run measures it again, writes its journal and
+still deletes nothing. The real run removes every planted file, leaves a file sitting behind a junction in the
+same folder untouched, deletes the 200-day-old profile, keeps the 10-day-old one, keeps a profile whose folder
+is a junction, and leaves a file that is younger than the age limit alone. Then the guard rails: a target that
+is a junction is refused with the reason, an excluded target is reported as excluded, an invented target name
+is rejected before anything runs, and `cmd.exe` is still there afterwards.
+
+- Windows Server 2022: [`docs/disk-cleanup-powershell-7-windows-2022.txt`](docs/disk-cleanup-powershell-7-windows-2022.txt)
+- Windows Server 2025: [`docs/disk-cleanup-powershell-7-windows-2025.txt`](docs/disk-cleanup-powershell-7-windows-2025.txt)
 
 ### PC Swap Pack, on two real Windows images
 

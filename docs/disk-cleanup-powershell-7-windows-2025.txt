@@ -1,0 +1,54 @@
+Disk Cleanup Pack: the dry run, the real run and the guard rails
+Runner: windows-2025, Microsoft Windows Server 2025 Datacenter
+Generated 2026-12-31 22:49 UTC
+
+Disk Cleanup Pack: the dry run, the real run and the guard rails on a real Windows machine
+Engine: PowerShell 7 (7.6.11)
+Host: Microsoft Windows Server 2025 Datacenter 10.0.26100.0
+Generated 2026-12-31 22:49
+
+=============================== SETUP ===============================
+Junk planted: 11.5 MB across five targets, plus a junction and three profiles
+
+=========================== THE REPORT (READ-ONLY) ===========================
+Reported reclaimable: 673.0 MB
+The report finds the planted junk                          PASS reported 673.0 MB of 11.5 MB
+The report deletes nothing                                 PASS 6,291,456 bytes before and after
+The report names the temp folder it measured               PASS 9 files
+The report lists the fake profiles                         PASS 3 rows
+
+=============================== THE DRY RUN ===============================
+The dry run reports what it would reclaim                  PASS 673.0 MB
+The dry run leaves the junk in place                       PASS files still there
+The dry run leaves the old profile in place                PASS C:\Users\itopskit-old
+The dry run writes a journal that says it was a dry run    PASS D:\a\_temp\diskcleanup-8e7825da\journal-dry.json
+The dry run deletes nothing                                PASS 0 files deleted
+
+=============================== THE REAL RUN ===============================
+Reclaimed 673.0 MB, 78 files, 1 profiles
+The machine temp junk is gone                              PASS a.bin
+The user temp junk is gone                                 PASS c.bin
+The update cache junk is gone                              PASS d.bin
+The CBS log junk is gone                                   PASS itopskit-junk.log
+The error report junk is gone                              PASS e.txt
+The file behind the junction survived                      PASS do-not-delete.txt
+The old profile is gone                                    PASS itopskit-old
+The recent profile is untouched                            PASS itopskit-recent
+The profile that is a junction is untouched                PASS itopskit-linked
+The junction target still has its file                     PASS second check
+The journal records the real run                           PASS D:\a\_temp\diskcleanup-8e7825da\journal-real.json
+The removed list was written                               PASS one line per deleted file
+No target was refused on a normal run                      PASS 0 refused
+Every target that ran reported its size                    PASS five targets
+
+============================= THE GUARD RAILS =============================
+A second run finds the machine temp folder empty           PASS 0 KB
+A file younger than the age limit is left alone            PASS fresh.bin
+An excluded target is reported as excluded                 PASS SystemTemp
+A target that is a junction is refused                     PASS status Refused
+The refusal says why                                       PASS It is a junction or a symbolic link. Refusing to follow it.
+Windows itself is still intact after that refusal          PASS cmd.exe
+An invented target name is rejected                        PASS ValidateSet
+
+=============================== RESULT ===============================
+30 checks, 30 passed, 0 failed
