@@ -1,0 +1,45 @@
+ITOpsKit.PcSwapFree: the free edition run against two real Windows profiles
+Runner: windows-2022, Microsoft Windows Server 2022 Datacenter
+Generated 
+2026-12-31 17:23
+ UTC
+
+ITOpsKit.PcSwapFree: the free edition run against two real Windows profiles
+Engine: PowerShell 7 (7.6.11)
+Host: Microsoft Windows Server 2022 Datacenter
+Generated 2026-12-31 17:23 UTC
+Module: D:\a\itopskit-proof\itopskit-proof\free-editions\ITOpsKit.PcSwapFree
+
+=============================== SETUP ===============================
+Old profile: 5 files. New profile: 3 files.
+
+============================= THE MODULE =============================
+The module imports                                         PASS 
+Exactly one command is exported                            PASS Test-PcSwap
+The command is Test-PcSwap                                 PASS 
+No part of the paid pack is in the free package            PASS 
+
+============================== THE CHECK ==============================
+Summary: Files=3 Missing=1 Differs=1 BookmarkMissing=1 SignaturesMissing=1
+The check counts the old profile files                     PASS expected 3 (notes, Q3, desktop shortcut), got 3
+The missing desktop file is named                          PASS expected 1, got 1
+The truncated file is named as different                   PASS expected 1, got 1
+The missing bookmark URL is named                          PASS expected 1, got 1
+The missing signature is named                             PASS expected 1, got 1
+
+Items:
+  Documents\Reports\Q3.xlsx
+  Desktop\shortcut.txt
+  Signatures\main.htm
+  Edge
+  
+The missing file is named by path                          PASS 
+The missing bookmark is named by URL                       PASS 
+
+=========================== IT CHANGES NOTHING ===========================
+The old profile is untouched                               PASS 5 files before, 5 after
+The new profile is untouched                               PASS 3 files before, 3 after
+
+=============================== RESULT ===============================
+13 checks, 13 passed, 0 failed
+

@@ -1,0 +1,93 @@
+PC Swap Pack: the verifier and the copy run against two real Windows profiles
+Runner: windows-2025, Microsoft Windows Server 2025 Datacenter
+Generated 
+2026-12-31 17:23
+ UTC
+
+PC Swap Pack: the verifier and the copy run against two real Windows profiles
+Engine: PowerShell 7 (7.6.11)
+Host: Microsoft Windows Server 2025 Datacenter 10.0.26100
+Generated 2026-12-31 17:23 UTC
+
+=============================== SETUP ===============================
+Old profile: 5 files across Documents, Desktop and Pictures; 2 signature files; 3 bookmarks; 1 mapped drive
+New profile: 3 files in the same folders; 1 bookmark; no mapped drives
+
+--- The old machine, before anything runs
+  Documents\notes.txt                              414 bytes
+  Documents\plan.docx                             1000 bytes
+  Documents\Reports\Q3.xlsx                       3012 bytes
+  Desktop\shortcut.txt                              27 bytes
+  Pictures\photo.txt                              1506 bytes
+
+--- The new machine, before the copy
+  Documents\notes.txt                              414 bytes
+  Documents\plan.docx                             1000 bytes
+  Documents\Reports\Q3.xlsx                       2012 bytes
+  Desktop\                                     (folder not present)
+  Pictures\                                    (folder not present)
+
+====================== THE VERIFIER FINDS THE MESS ======================
+Summary before the copy: Files=5 Missing=2 Differs=2 BookmarkMissing=2 DrivesMissing=1 SignaturesMissing=2
+The verifier counts every file in the old profile          PASS expected 5, got 5
+Every file that is absent on the new machine is named      PASS expected 2 (the desktop shortcut and the picture), got 2
+A truncated file and a same-size different file are both reported PASS expected 2, got 2
+Two missing bookmark URLs are named                        PASS expected 2, got 2
+The missing mapped drive is named                          PASS expected 1, got 1
+Both missing signature files are named                     PASS expected 2, got 2
+
+Items named as missing:
+  Desktop\shortcut.txt
+  Pictures\photo.txt
+  Signatures\main_files\image001.txt
+  Signatures\main.htm
+  Edge
+  Edge
+  Z:
+
+The missing desktop file is named by path                  PASS 
+The missing drive is named as Z:                           PASS 
+=================== THE VERIFIER CAN STILL FAIL ===================
+A file added later is caught on the next pass              PASS expected 3, got 3
+A single bookmark URL is compared whole, not as a substring PASS expected 1, got 1
+
+=============================== THE COPY ===============================
+WhatIf copies nothing                                      PASS desktop files on the new machine: 0
+Copy result: Copied=4 Skipped=1 Conflicts=3 DrivesAdded=1
+The missing desktop file was copied                        PASS 
+The missing picture was copied                             PASS 
+A truncated file is reported and left alone, not overwritten PASS the new machine copy is still 2012 bytes, the old machine has 3012
+A file that already existed with different content is left alone PASS the new machine copy was not overwritten
+Every conflict is reported by name                         PASS expected 3 (plan.docx, the truncated spreadsheet and the bookmarks file), got 3
+The mapped drive was written into the new profile hive     PASS got 1
+The journal was written                                    PASS 
+The journal records what was copied                        PASS contains Copied entries
+
+=========================== AFTER THE COPY ===========================
+Summary after the copy: Files=5 Missing=0 Differs=2 BookmarkMissing=2 DrivesMissing=0 SignaturesMissing=0
+Nothing is missing after the copy                          PASS got 0
+No mapped drive is missing after the copy                  PASS got 0
+No signature is missing after the copy                     PASS got 0
+The differences left are exactly the conflicts we refused to overwrite PASS expected 2, got 2
+The bookmarks the new profile already had are reported, not merged PASS got 2
+
+--- The new machine, after the copy
+  Documents\notes.txt                              414 bytes
+  Documents\plan.docx                             1000 bytes
+  Documents\Reports\Q3.xlsx                       2012 bytes
+  Desktop\shortcut.txt                              27 bytes
+  Pictures\photo.txt                              1506 bytes
+The copy run returned its own verification                 PASS 
+The total of everything wrong is the three conflicts plus two bookmark URLs PASS expected 4, got 4
+
+==================== THE TRUNCATED-FILE SWITCH ====================
+Replace run: Copied=1 Conflicts=2 Replaced=1
+The truncated file is replaced when the switch is used     PASS now 3012 bytes, the old machine has 3012
+The replacement names both sizes                           PASS 2012 to 3012 bytes
+A file of the same size is still left alone with the switch on PASS the switch only replaces a strictly smaller file
+The verifier reports the replacement instead of calling it clean PASS Replaced=1
+The replaced file no longer counts as different            PASS only plan.docx is left different, got 1
+
+=============================== RESULT ===============================
+31 checks, 31 passed, 0 failed
+

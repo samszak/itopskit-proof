@@ -1,7 +1,7 @@
 # ITOpsKit
 
-I write PowerShell for Windows admins. These are read-only audit and maintenance scripts, and this repository is
-the proof behind them: the transcript of every test run, the harnesses that ran them, and the report screenshots.
+I write PowerShell for Windows admins. This repository is the proof behind the packs I sell: the transcript of
+every test run, and the report screenshots. The scripts themselves are in the packs, not here.
 
 The packs are sold on Gumroad. The free module is on the PowerShell Gallery.
 
@@ -49,6 +49,24 @@ Every pack is read-only where it can be and takes `-WhatIf` where it changes som
 report plus CSV, and exits with code 2 when a High finding exists so an RMM can alert on it.
 
 ## What was actually run
+
+### PC Swap Pack, on two real Windows images
+
+31 checks, 31 passed, on Windows Server 2022 and again on Windows Server 2025, under PowerShell 7.4.6. Two real
+profile trees, built on the runner: an old profile with five files across Documents, Desktop and Pictures, two
+Outlook signature files, three bookmarks and a mapped drive, and a new profile missing some of it.
+
+The run covers the verifier finding the mess (missing files, a truncated file, a same-size different file, two
+missing bookmark URLs, a missing mapped drive, both missing signatures), `-WhatIf` copying nothing, the copy
+leaving every conflict alone, the journal, and the verifier reading clean afterwards except for the conflicts it
+refused to overwrite. The `-ReplaceIfSmaller` switch is covered too.
+
+- Windows Server 2022: [`docs/pc-swap-powershell-7-windows-2022.txt`](docs/pc-swap-powershell-7-windows-2022.txt)
+- Windows Server 2025: [`docs/pc-swap-powershell-7-windows-2025.txt`](docs/pc-swap-powershell-7-windows-2025.txt)
+
+The free edition of the same verifier ran 13 checks with 13 passing on both images:
+[`docs/pc-swap-free-powershell-7-windows-2022.txt`](docs/pc-swap-free-powershell-7-windows-2022.txt),
+[`docs/pc-swap-free-powershell-7-windows-2025.txt`](docs/pc-swap-free-powershell-7-windows-2025.txt).
 
 ### Active Directory Admin Pack, on a live domain
 
@@ -155,15 +173,8 @@ Full transcript, including the warnings the run printed:
 
 ## Repeating a run
 
-- Active Directory: `test/ad-lab/` is the harness (answer file, `phase1.ps1`, `continue.ps1`, `collector.py`)
-  and `.github/workflows/ad-lab-vhd.yml` boots it. Put your copy of the pack at
-  `packs/ActiveDirectoryAdminPack/scripts/` and dispatch the workflow.
-- Windows Maintenance: `.github/workflows/real-windows-test.yml`, pack at `packs/WindowsMaintenancePack/scripts/`.
-- Backup and Disaster Recovery: `.github/workflows/backupdr-test.yml`, pack at `packs/BackupDRPack/scripts/`,
-  harness at `test/backupdr/Run-BackupDRTests.ps1`.
-
-The harness contains one credential, `Lab!Passw0rd2026`. It is the throwaway password for a domain controller
-that exists for about forty minutes on a runner and is then discarded. It unlocks nothing that still exists.
+The harnesses are not published: the packs are sold, and a harness is the pack. What is published is the record
+each run produced, linked in every section above. A buyer who wants a run repeated on their own image can ask.
 
 ## Licence
 
