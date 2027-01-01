@@ -3,7 +3,8 @@
 I write PowerShell for Windows admins. This repository is the proof behind the packs I sell: the transcript of
 every test run, and the report screenshots. The scripts themselves are in the packs, not here.
 
-The packs are sold on Gumroad. The free module is on the PowerShell Gallery.
+The packs are sold on Gumroad: https://workbenchstudio.gumroad.com/ 
+The free module is on the PowerShell Gallery.
 
 ## The free module
 
@@ -94,21 +95,21 @@ QEMU with KVM, promoted to the first domain controller of a fresh `lab.local` fo
 two groups, three computers, a locked account, a 30-day password age and a 5-attempt lockout policy.
 
 ```
-Script                       Mode   Result Errors Seconds
-------                       ----   ------ ------ -------
-Test-Environment             run    PASS        0       3
-Test-ADHealth                run    PASS        0       6
-Get-ADStaleUserReport        run    PASS        0       1
-Get-ADStaleComputerReport    run    PASS        0       1
-Get-ADPasswordExpiryReport   run    PASS        0       0
-Get-ADPasswordPolicyReport   run    PASS        0       0
-Get-ADPrivilegedAccessReport run    PASS        0       9
-Get-ADGroupMembershipReport  run    PASS        0       1
-Unlock-ADAccountBulk         whatif PASS        0       1
-Disable-ADStaleUser          whatif PASS        0       0
-Set-ADUserOffboarding        whatif PASS        0       0
-New-ADUserOnboarding         whatif PASS        0       1
-Sync-ADGroupMembership       whatif PASS        0       1
+Script Mode Result Errors Seconds
+------ ---- ------ ------ -------
+Test-Environment run PASS 0 3
+Test-ADHealth run PASS 0 6
+Get-ADStaleUserReport run PASS 0 1
+Get-ADStaleComputerReport run PASS 0 1
+Get-ADPasswordExpiryReport run PASS 0 0
+Get-ADPasswordPolicyReport run PASS 0 0
+Get-ADPrivilegedAccessReport run PASS 0 9
+Get-ADGroupMembershipReport run PASS 0 1
+Unlock-ADAccountBulk whatif PASS 0 1
+Disable-ADStaleUser whatif PASS 0 0
+Set-ADUserOffboarding whatif PASS 0 0
+New-ADUserOnboarding whatif PASS 0 1
+Sync-ADGroupMembership whatif PASS 0 1
 ```
 
 13 of 13 passed. Full transcript: [`docs/ad-pack-live-domain-transcripts.txt`](docs/ad-pack-live-domain-transcripts.txt).
@@ -118,19 +119,19 @@ Sync-ADGroupMembership       whatif PASS        0       1
 Every script under PowerShell 7.6 and again under Windows PowerShell 5.1: 13 scripts, 26 runs, 26 passing.
 
 ```
-Clear-PrintQueue             PowerShell 7: PASS  Windows PowerShell 5.1: PASS
-Clear-SafeTemp               PowerShell 7: PASS  Windows PowerShell 5.1: PASS
-Export-InstalledSoftware     PowerShell 7: PASS  Windows PowerShell 5.1: PASS
-Get-DiskSpaceReport          PowerShell 7: PASS  Windows PowerShell 5.1: PASS
-Get-EventLogDigest           PowerShell 7: PASS  Windows PowerShell 5.1: PASS
-Get-StartupInventory         PowerShell 7: PASS  Windows PowerShell 5.1: PASS
-Get-SystemHealthReport       PowerShell 7: PASS  Windows PowerShell 5.1: PASS
-Get-UpdateStatus             PowerShell 7: PASS  Windows PowerShell 5.1: PASS
-New-SupportBundle            PowerShell 7: PASS  Windows PowerShell 5.1: PASS
-Repair-StoppedService        PowerShell 7: PASS  Windows PowerShell 5.1: PASS
-Test-Environment             PowerShell 7: PASS  Windows PowerShell 5.1: PASS
-Test-NetworkPath             PowerShell 7: PASS  Windows PowerShell 5.1: PASS
-Test-PendingReboot           PowerShell 7: PASS  Windows PowerShell 5.1: PASS
+Clear-PrintQueue PowerShell 7: PASS Windows PowerShell 5.1: PASS
+Clear-SafeTemp PowerShell 7: PASS Windows PowerShell 5.1: PASS
+Export-InstalledSoftware PowerShell 7: PASS Windows PowerShell 5.1: PASS
+Get-DiskSpaceReport PowerShell 7: PASS Windows PowerShell 5.1: PASS
+Get-EventLogDigest PowerShell 7: PASS Windows PowerShell 5.1: PASS
+Get-StartupInventory PowerShell 7: PASS Windows PowerShell 5.1: PASS
+Get-SystemHealthReport PowerShell 7: PASS Windows PowerShell 5.1: PASS
+Get-UpdateStatus PowerShell 7: PASS Windows PowerShell 5.1: PASS
+New-SupportBundle PowerShell 7: PASS Windows PowerShell 5.1: PASS
+Repair-StoppedService PowerShell 7: PASS Windows PowerShell 5.1: PASS
+Test-Environment PowerShell 7: PASS Windows PowerShell 5.1: PASS
+Test-NetworkPath PowerShell 7: PASS Windows PowerShell 5.1: PASS
+Test-PendingReboot PowerShell 7: PASS Windows PowerShell 5.1: PASS
 ```
 
 Full transcript: [`docs/windows-maintenance-pack-run.txt`](docs/windows-maintenance-pack-run.txt).
@@ -164,10 +165,10 @@ file, then mounts the shadow copy read-only and reads the file back out of it. T
 differs from the live file, so the copy really holds the earlier content:
 
 ```
-ShadowHash             : 1E8DEABE25D95D433FCA8E0D96DB4CE006E3EE61DAA5BD9250A80B4630A43B5D
-LiveHash               : DC047964AC6BE0C3E0067BD068578BC9B9715FC771C6DE1A7812588ABFE989E4
+ShadowHash : 1E8DEABE25D95D433FCA8E0D96DB4CE006E3EE61DAA5BD9250A80B4630A43B5D
+LiveHash : DC047964AC6BE0C3E0067BD068578BC9B9715FC771C6DE1A7812588ABFE989E4
 ContentDiffersFromLive : True
-Status                 : OK
+Status : OK
 ```
 
 Full transcript, including the warnings the run printed:
@@ -176,19 +177,19 @@ Full transcript, including the warnings the run printed:
 ## What these runs do not prove
 
 - The scripts that change something ran with `-WhatIf`: they planned their changes, printed them and logged
-  them, and nothing was modified. The read-only scripts ran for real.
+ them, and nothing was modified. The read-only scripts ran for real.
 - The domain was built that morning, so it has almost no history. One user signed in during the run, and the
-  stale report correctly left that account out while flagging the three that never had.
+ stale report correctly left that account out while flagging the three that never had.
 - One domain controller, one functional level, no trusts, no fine-grained password policies beyond the default,
-  no Exchange and no Entra Connect.
+ no Exchange and no Entra Connect.
 - The restore proof shows a shadow copy can be read and holds earlier content. It does not test a bare-metal
-  restore, a hypervisor restore, or a third-party backup product's own restore path.
+ restore, a hypervisor restore, or a third-party backup product's own restore path.
 - The Backup and DR pack reads Windows Server Backup and Windows shadow copies. On a server backed up by Veeam,
-  Veritas or another product with its own repository, the job history, freshness, system state and restore proof
-  rows report `Unknown` with that reason rather than a failure. Pass `-SystemStateBackupDate` and `-Target` to make
-  the restore window and the target check exact for that server.
+ Veritas or another product with its own repository, the job history, freshness, system state and restore proof
+ rows report `Unknown` with that reason rather than a failure. Pass `-SystemStateBackupDate` and `-Target` to make
+ the restore window and the target check exact for that server.
 - Every pack was tested on Windows Server. Windows 10 and 11 are supported for the client-side scripts, but the
-  transcripts here are server runs.
+ transcripts here are server runs.
 
 ## Repeating a run
 
